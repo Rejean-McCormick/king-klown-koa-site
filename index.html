@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e8">
+  <meta name="description" content="King Klown présente le kOA Digital Ecosystem. Essayez ses scénarios et découvrez les outils pour connaître, choisir, agir et se souvenir.">
+  <title>King Klown présente le kOA Digital Ecosystem</title>
+  <link rel="alternate" hreflang="fr-CA" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="icon" href="assets/koa-favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script src="catalogue.js" defer></script>
+  <script src="site-copy-fr.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="site-header" id="haut">
+    <div class="wrap header-inner">
+      <a class="brand" href="#haut" aria-label="kOA Digital Ecosystem, accueil">
+        <img src="assets/koa-favicon.png" alt="" width="38" height="38">
+        <span>kOA <small>Digital Ecosystem</small></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="#outils">Les outils</a>
+        <a href="#scenes">Les scènes</a>
+        <a class="nav-cta" href="#parcours">Comprendre kOA <span aria-hidden="true">↓</span></a>
+      </nav>
+      <div class="language-switch" role="group" aria-label="Langue">
+        <a href="index.html" lang="fr-CA" hreflang="fr-CA" aria-label="Français" aria-current="page">FR</a>
+        <a href="en.html" lang="en" hreflang="en" aria-label="English">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" aria-labelledby="titre">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow rule">King Klown présente</p>
+          <h1 id="titre">Des outils pour <em>agir ensemble.</em></h1>
+          <p class="hero-lead">Le <strong>kOA Digital Ecosystem</strong> réunit des applications qui aident une équipe à vérifier l’information, à prendre une décision et à suivre le travail qui en découle. L’équipe garde une trace du résultat pour son prochain projet.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#parcours">Comment ça marche <span aria-hidden="true">↓</span></a>
+            <a class="button outline" href="#outils">Explorer les outils</a>
+          </div>
+        </div>
+        <figure class="hero-stage">
+          <img src="assets/king-klown-atelier.webp" alt="King Klown et ses collaborateurs examinent ensemble une carte du quartier sur une table de travail." width="1122" height="1402" fetchpriority="high">
+          <figcaption><span class="ornament" aria-hidden="true">✦</span> King Klown <span class="caption-rule" aria-hidden="true"></span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cycle section" id="parcours" aria-labelledby="cycle-title" tabindex="-1">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow rule">Comment kOA fonctionne</p>
+            <h2 id="cycle-title">De l’idée au résultat.</h2>
+          </div>
+          <p>Une association veut offrir un atelier à la bibliothèque. Elle doit vérifier les besoins, approuver le projet, réserver une salle et garder de quoi préparer la prochaine édition. Voici comment les outils se passent le relais.</p>
+        </div>
+        <ol class="cycle-list">
+          <li><span class="cycle-mark" aria-hidden="true">✧</span><h3>Connaître</h3><p>L’équipe rassemble les besoins et les disponibilités. Elle retrouve ses documents dans la Médiathèque.</p></li>
+          <li><span class="cycle-mark" aria-hidden="true">◈</span><h3>Choisir</h3><p>Le groupe approuve l’atelier dans Konnaxion. La décision et ses raisons restent consultables.</p></li>
+          <li><span class="cycle-mark" aria-hidden="true">↗</span><h3>Agir</h3><p>Dans Orgo, une personne prend en charge la réservation. La confirmation revient au dossier de décision.</p></li>
+          <li><span class="cycle-mark" aria-hidden="true">↺</span><h3>Se souvenir</h3><p>L’an prochain, l’équipe retrouve le choix de la salle, la confirmation et les notes utiles pour recommencer.</p></li>
+        </ol>
+        <a class="button primary" href="#scenes" data-open-scene="decision">Essayer le suivi de la réservation <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section id="scenes" class="scenes section" aria-labelledby="scenes-title" tabindex="-1">
+      <div class="wrap">
+        <div class="section-header stage-header">
+          <div>
+            <p class="eyebrow rule">Les outils en situation</p>
+            <h2 id="scenes-title">Essayez un cas concret.</h2>
+          </div>
+          <p>Suivez la réservation de l’atelier de la bibliothèque, ou choisissez une autre situation fictive. <a class="stage-back" href="#parcours">Revoir comment kOA fonctionne</a></p>
+        </div>
+        <div class="scene-tabs" role="tablist" aria-label="Choisir une scène">
+          <button type="button" id="tab-decision" role="tab" aria-selected="true" aria-controls="scene-decision" data-scene="decision">Suivre une décision</button>
+          <button type="button" id="tab-festival" role="tab" aria-selected="false" aria-controls="scene-festival" data-scene="festival" tabindex="-1">Vérifier une information</button>
+          <button type="button" id="tab-smartvote" role="tab" aria-selected="false" aria-controls="scene-smartvote" data-scene="smartvote" tabindex="-1">Comparer les avis</button>
+          <button type="button" id="tab-livraison" role="tab" aria-selected="false" aria-controls="scene-livraison" data-scene="livraison" tabindex="-1">Gérer un retard</button>
+          <button type="button" id="tab-lecon" role="tab" aria-selected="false" aria-controls="scene-lecon" data-scene="lecon" tabindex="-1">Préparer une leçon</button>
+        </div>
+        <div id="scene-festival" class="scene-panel" role="tabpanel" aria-labelledby="tab-festival" tabindex="0" hidden>
+          <div class="scene-copy">
+            <p class="scene-status">Scénario · Vérifier une source</p>
+            <h3>Le chiffre du festival</h3>
+            <p class="scene-brief">Vous travaillez au journal. Votre article annonce 420 visiteurs au festival. Un spectateur signale que son billet a été scanné trois fois. Vérifiez le rapport pour savoir ce que vous pouvez affirmer.</p>
+            <div class="exercise" id="festival-exercise">
+              <p class="exercise-label" id="festival-label">Titre publié</p>
+              <p class="exercise-title" id="festival-title">420 personnes au festival</p>
+              <p class="exercise-description" id="festival-detail">Le journal a cité le rapport de fréquentation. Le chiffre est aussi dans l’infolettre.</p>
+              <button class="button primary compact" id="festival-next" type="button">Vérifier le chiffre dans le rapport <span aria-hidden="true">→</span></button>
+            </div>
+            <a class="text-link" href="demos/workflow-studio.html#ksm-news-evidence/D09">Ouvrir le cas dans Workflow Studio (anglais) <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="scene-visual festival-visual">
+            <img src="assets/ksm-news-evidence.png" alt="" loading="lazy">
+            <div class="visual-caption"><span>Connaître · Se souvenir</span><strong>De la source au correctif</strong></div>
+          </div>
+        </div>
+        <div id="scene-smartvote" class="scene-panel" role="tabpanel" aria-labelledby="tab-smartvote" tabindex="0" hidden>
+          <div class="scene-copy">
+            <p class="scene-status">Scénario · SmartVote</p>
+            <h3 id="vote-title">Deux projets de pont.</h3>
+            <p class="scene-brief" id="vote-brief">Vous faites partie d’un comité qui étudie deux tracés de pont. Comparez l’appui de l’ensemble des participants avec une lecture qui tient compte de l’expérience du terrain.</p>
+            <div class="switcher vote-cases" role="group" aria-label="Situation SmartVote">
+              <button type="button" data-vote-case="bridge" aria-pressed="true">Comparer des projets</button>
+              <button type="button" data-vote-case="resources" aria-pressed="false">Découvrir des ressources</button>
+            </div>
+            <div class="exercise">
+              <p class="exercise-label">Comparer les soutiens fictifs</p>
+              <div class="switcher" role="group" aria-label="Lecture des soutiens">
+                <button type="button" data-vote-view="public" aria-pressed="true">Participation</button>
+                <button type="button" data-vote-view="advice" aria-pressed="false">Avis éclairé</button>
+              </div>
+              <p class="exercise-description vote-note" id="vote-note">La lecture de base donne la même place à chaque participation.</p>
+            </div>
+            <p class="scene-footnote">SmartVote garde les lectures distinctes. EkoH éclaire la pertinence de l’expérience sur le sujet. La procédure officielle décide de la suite.</p>
+          </div>
+          <div class="scene-visual vote-visual">
+            <p class="eyebrow">Résultats illustratifs</p>
+            <h4 id="vote-heading">Appui du public</h4>
+            <div class="vote-result" id="vote-results">
+              <div><span id="vote-name-a">Pont direct</span><strong id="vote-a">61 %</strong></div>
+              <div class="meter" aria-hidden="true"><span id="bar-a" style="--value:61%"></span></div>
+              <div><span id="vote-name-b">Pont en amont</span><strong id="vote-b">39 %</strong></div>
+              <div class="meter" aria-hidden="true"><span id="bar-b" style="--value:39%"></span></div>
+            </div>
+            <p id="vote-context">Le trajet direct séduit par sa simplicité. Ouvrez l’avis éclairé pour voir une autre lecture.</p>
+          </div>
+        </div>
+        <div id="scene-decision" class="scene-panel" role="tabpanel" aria-labelledby="tab-decision" tabindex="0">
+          <div class="scene-copy">
+            <p class="scene-status">Scénario · Konnaxion et Orgo</p>
+            <h3>La salle est-elle réservée&nbsp;?</h3>
+            <p class="scene-brief">Votre association a approuvé un atelier gratuit à la bibliothèque. Avant de l’annoncer, vous devez savoir si la salle est confirmée. Ouvrez la tâche de réservation depuis la décision.</p>
+            <div class="exercise">
+              <p class="exercise-label" id="decision-label">Konnaxion · Décision</p>
+              <p class="exercise-title" id="decision-title">Atelier gratuit à la bibliothèque</p>
+              <p class="exercise-description" id="decision-detail">L’association a approuvé l’atelier. Il faut confirmer la salle.</p>
+              <button class="button primary compact" id="decision-next" type="button">Ouvrir la tâche de réservation <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="scene-footnote">L’aller-retour entre Konnaxion et Orgo a été qualifié dans un environnement local défini.</p>
+          </div>
+          <div class="scene-visual decision-visual">
+            <p class="eyebrow">Parcours de la décision</p>
+            <ol class="decision-path">
+              <li aria-current="step"><span aria-hidden="true">◈</span><div><strong>Une décision</strong><small>Konnaxion</small></div></li>
+              <li><span aria-hidden="true">↗</span><div><strong>Du travail attribué</strong><small>Orgo</small></div></li>
+              <li><span aria-hidden="true">↺</span><div><strong>Un résultat qu’on retrouve</strong><small>Konnaxion</small></div></li>
+              <li><span aria-hidden="true">✧</span><div><strong>Une trace pour la suite</strong><small>Mémoire de projet</small></div></li>
+            </ol>
+          </div>
+        </div>
+        <div id="scene-livraison" class="scene-panel" role="tabpanel" aria-labelledby="tab-livraison" tabindex="0" hidden>
+          <div class="scene-copy">
+            <p class="scene-status">Atelier · Workflow Studio</p>
+            <h3>La table 17 attend.</h3>
+            <p class="scene-brief">Vous coordonnez une livraison de 24 tables à la bibliothèque. Le camion est à quai, mais la table 17 doit être réinspectée. Choisissez si le camion peut partir et voyez quels préparatifs restent valides.</p>
+            <div class="exercise">
+              <p class="exercise-label">Le camion se présente</p>
+              <div class="switcher delivery-options" role="group" aria-label="Décider de la suite">
+                <button type="button" data-delivery="ship" aria-pressed="false">Autoriser le départ</button>
+                <button type="button" data-delivery="hold" aria-pressed="false">Attendre l’inspection</button>
+              </div>
+              <p class="exercise-description" id="delivery-feedback">Choisissez une suite pour voir quelles tâches elle touche.</p>
+            </div>
+            <a class="text-link" href="demos/workflow-studio.html#pilote-meubles/D16">Ouvrir le cas dans Workflow Studio (anglais) <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="scene-visual delivery-visual">
+            <p class="eyebrow">Préparation du départ</p>
+            <h4>Livraison à la bibliothèque</h4>
+            <ul class="delivery-list">
+              <li><span>Emballer les 23 autres tables</span><strong>Fait</strong></li>
+              <li><span>Réserver le quai</span><strong>Fait</strong></li>
+              <li><span>Réinspecter la table 17</span><strong>À confirmer</strong></li>
+            </ul>
+            <p>Une même livraison réunit des validations indépendantes et un feu vert final.</p>
+          </div>
+        </div>
+        <div id="scene-lecon" class="scene-panel" role="tabpanel" aria-labelledby="tab-lecon" tabindex="0" hidden>
+          <div class="scene-copy">
+            <p class="scene-status">Visite illustrée · Démo Ékole 3e année</p>
+            <h3>Les invitations de Mila.</h3>
+            <p class="scene-brief">Vous préparez une activité où l’élève aide Mila à organiser sa fête. Choisissez un point de vue pour retrouver la consigne côté élève, dans la préparation de l’enseignante ou sur la carte à imprimer.</p>
+            <div class="exercise">
+              <p class="exercise-label">Voir la consigne dans trois outils</p>
+              <div class="switcher lesson-options" role="group" aria-label="Point de vue de l’activité">
+                <button type="button" data-lesson="eleve" aria-pressed="true">Élève</button>
+                <button type="button" data-lesson="atelier" aria-pressed="false">Préparation</button>
+                <button type="button" data-lesson="carte" aria-pressed="false">Carte</button>
+              </div>
+              <p class="exercise-description" id="lesson-detail">Dans Ékole, l’élève ouvre l’activité et remet son défi. Il peut retrouver la rétroaction après la revue dans Inkuisite.</p>
+            </div>
+            <p class="scene-footnote">Ékole, Akor, Inkuisite et Kamel coopèrent dans le parcours de démonstration pour Windows.</p>
+          </div>
+          <div class="scene-visual lesson-visual">
+            <img src="assets/ksm-ekole.png" alt="" loading="lazy">
+            <div class="visual-caption"><span>Ékole · Akor · Kamel</span><strong>Une consigne, plusieurs usages</strong></div>
+          </div>
+        </div>
+        <p class="sr-only" id="scene-announcement" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="outils" class="tools section" aria-labelledby="tools-title">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow rule">Le catalogue kOA</p>
+            <h2 id="tools-title">Qu’aimeriez-vous faire&nbsp;?</h2>
+          </div>
+          <p>Trouvez les outils par usage. Les fiches présentent les capacités documentées et le fonctionnement visé selon les parcours.</p>
+        </div>
+        <div class="tools-controls">
+          <div id="tool-filters" class="filters" role="group" aria-label="Filtrer par usage"></div>
+          <label class="search">
+            <span class="sr-only">Rechercher une capacité ou un outil</span>
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="tool-search" placeholder="Chercher un outil…">
+          </label>
+        </div>
+        <p class="tool-count" id="tool-count" aria-live="polite"></p>
+        <div id="tool-results" class="tool-grid"></div>
+        <noscript><p>Activez JavaScript pour filtrer le catalogue. <a href="https://github.com/Rejean-McCormick/kOA-Digital-Ecosystem/blob/main/docs/target/functional-chains/README.md">Consulter les capacités documentées</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section class="offstage" aria-labelledby="offstage-title">
+      <div class="wrap offstage-inner">
+        <div>
+          <p class="eyebrow rule">Prolonger la visite</p>
+          <h2 id="offstage-title">Essayez les ateliers.</h2>
+          <p>Deux démonstrations autonomes à ouvrir dans votre navigateur.</p>
+        </div>
+        <div class="demo-links">
+          <a href="demos/workflow-studio.html"><strong>Workflow Studio</strong><span>Répéter un rôle et gérer un imprévu. Exercices en anglais.</span><b aria-hidden="true">↗</b></a>
+          <a href="demos/wormhole.html"><strong>Wormhole</strong><span>Changer de contexte, puis retrouver sa note.</span><b aria-hidden="true">↗</b></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#haut"><img src="assets/koa-favicon.png" alt="" width="34" height="34"><span>kOA <small>Digital Ecosystem</small></span></a>
+      <nav aria-label="Documentation">
+        <a href="https://github.com/Rejean-McCormick/kOA-Digital-Ecosystem">Documentation</a>
+        <a href="https://koaliscenariomosaic.netlify.app/fr/worlds/">Mosaic</a>
+        <a href="https://rejean-mccormick.github.io/kOA-Graph/#validations">Validations</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
