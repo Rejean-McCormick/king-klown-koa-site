@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kOA · Architecture relationnelle</title>
+<style>
+:root {
+  --paper: #f7f7f2;
+  --ink: #172e2f;
+  --soft: #526965;
+  --border: #d5dfda;
+  --teal: #1e6864;
+  --gold: #f3d496;
+  --forest: #102f31;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  font-size: 16px;
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, h3, p, figure, dl, dd { margin: 0; }
+button, input, select { color: inherit; font: inherit; }
+button { cursor: pointer; background: transparent; border: none; padding: 0; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #ba7e36; outline-offset: 3px; }
+button:disabled { opacity: .45; cursor: default; }
+header {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 14px clamp(20px, 3.5vw, 60px); min-height: 78px;
+  border-bottom: 1px solid var(--border); background: white;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 61px; }
+.brand b { font-size: 28px; letter-spacing: -1.3px; }
+.brand span { padding-left: 13px; border-left: 1px solid var(--border); font-size: 14px; color: var(--soft); }
+nav { display: flex; gap: 4px; }
+nav button { padding: 10px 14px; border-radius: 9px; font-size: 15px; font-weight: 600; color: var(--soft); }
+nav button:hover { background: #edf3ef; }
+nav button[aria-current] { background: var(--teal); color: white; }
+#lookup { display: flex; align-items: center; border: 1px solid var(--border); border-radius: 10px; background: #f7f9f7; padding: 0 12px; gap: 10px; }
+#lookup input { width: 200px; padding: 11px 0; background: none; border: none; font-size: 14px; }
+#lookup input:focus-visible { outline: none; }
+#lookup:focus-within { border-color: var(--teal); box-shadow: 0 0 0 3px #1e68641a; }
+.lens { width: 15px; height: 15px; border: 1.8px solid var(--soft); border-radius: 50%; position: relative; }
+.lens::after { content: ""; position: absolute; width: 7px; height: 1.8px; background: var(--soft); bottom: -3px; right: -5px; transform: rotate(45deg); }
+main { display: grid; grid-template-columns: minmax(0,1.32fr) minmax(390px,1fr); gap: 22px; max-width: 1620px; padding: 22px clamp(20px,3.5vw,60px); margin: auto; }
+#graph {
+  display: flex; flex-direction: column;
+  height: max(736px, calc(100dvh - 122px)); min-width: 0;
+  background: radial-gradient(ellipse at 45% 42%,#204d4a 0%,#153a3b 56%,#0d292c 100%);
+  border-radius: 22px; color: #fff; overflow: hidden;
+}
+.graph-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 24px 0; }
+h1, h2 { font-family: Georgia,"Times New Roman",serif; font-weight: 400; letter-spacing: -.035em; }
+h1 { font-size: clamp(24px,2.2vw,33px); }
+#classic { border: 1px solid #ffffff52; border-radius: 22px; color: #e6f2eb; font-size: 13px; padding: 9px 15px; }
+#classic:hover, #classic[aria-pressed="true"] { color: var(--forest); background: #e5efe8; }
+#diagram { flex: 1; position: relative; margin: 12px 3% 4px; min-height: 0; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#diagram button { position: absolute; }
+.node {
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  border-radius: 50%; transform: translate(-50%,-50%);
+  width: var(--size); aspect-ratio: 1; padding: 6px;
+  border: 1px solid #a7c8bc; color: #f6fbf7; background: #193f40;
+  text-align: center; line-height: 1.2; font-weight: 600; font-size: clamp(12px,.97vw,14px);
+  box-shadow: 0 0 0 5px #0a282b50;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.node .secondary { font-weight: 400; font-size: 12px; color: #c2dbd3; margin-top: 3px; }
+.node .name { width: var(--size); padding: 0 3px; }
+.node.long .name { font-size: calc(var(--size) * .127); letter-spacing: -.025em; }
+.node.medium .name { font-size: calc(var(--size) * .14); letter-spacing: -.02em; }
+.node.pivot { border: 1.5px dashed #c6dccf; }
+.node:hover, .node.related { background: #2d605d; border-color: #e8f4ec; }
+.node.active { color: #172f30; background: var(--gold); border-color: #fff5da; box-shadow: 0 0 0 5px #f3d49630; }
+.node.active .secondary { color: #36514c; }
+.node:focus-visible, .edge:focus-visible { outline-color: white; }
+.edge {
+  display: grid; place-items: center; border-radius: 50%; width: 29px; height: 29px;
+  transform: translate(-50%,-50%); color: #d1e1d8; background: #214647;
+  font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 500;
+  border: 1px solid #8caaa391;
+}
+.edge:hover, .edge.active { color: var(--forest); background: var(--gold); border-color: #fff5da; }
+.edge.active { font-weight: 700; }
+.edge.dim { color: #98b2ad; border-color: #557a74; background: #1b3d3e; }
+.graph-foot { display: flex; justify-content: center; align-items: center; gap: 16px; font-size: 13px; color: #d8e9e4; padding: 6px 12px 16px; }
+.graph-foot span { display: flex; align-items: center; gap: 8px; }
+.graph-foot span::before { content: ""; display: block; border-radius: 50%; border: 1px solid #a7c8bc; width: 12px; height: 12px; }
+.graph-foot span:nth-child(2)::before { border-style: dashed; }
+.graph-foot span:last-child::before { border-radius: 0; height: 1px; background: #a7c8bc; border: 0; width: 18px; }
+#panel { min-width: 0; padding: clamp(20px,2.45vw,38px); border-radius: 22px; background: #fff; border: 1px solid var(--border); }
+#panel h2 { font-size: clamp(28px,2.6vw,42px); line-height: 1.1; margin: 8px 0 15px; overflow-wrap: anywhere; }
+#panel h3 { font-size: 15px; font-weight: 650; margin: 22px 0 9px; }
+#panel p, #panel dd { line-height: 1.55; font-size: 15px; }
+#panel .overline { font-size: 13px; font-weight: 600; color: var(--teal); }
+#panel .question { background: #edf4ee; padding: 16px 18px; border-left: 3px solid var(--teal); margin: 20px 0; font-size: 16px; font-weight: 500; }
+#panel .meta { color: var(--soft); font-size: 14px; }
+#panel .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.tags button { padding: 7px 12px; border-radius: 8px; font-size: 14px; background: #f0f4f1; color: #184f4b; font-weight: 500; }
+.tags button:hover { background: #d4e8e0; }
+.row {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px;
+  min-height: 45px; padding: 10px 0; border-top: 1px solid var(--border); font-size: 15px; text-align: left;
+}
+.row:hover { color: var(--teal); }
+.row .index { flex: none; font-weight: 500; color: var(--teal); font-size: 13px; }
+.row .label { flex: 1; }
+.row .arrow { color: var(--teal); font-size: 19px; }
+.row .type { font-size: 13px; color: var(--soft); text-align: right; }
+.breadcrumb { color: var(--teal); margin: 0 0 16px; font-weight: 600; font-size: 14px; }
+.breadcrumb:hover { text-decoration: underline; }
+dl { margin-top: 20px; }
+dt { font-size: 14px; font-weight: 650; color: var(--teal); margin-top: 16px; }
+dd { margin-top: 4px; }
+select { width: 100%; background: #f5f8f6; border-radius: 9px; border: 1px solid var(--border); padding: 10px 12px; margin-bottom: 16px; }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 18px 0; }
+.pager button { border-radius: 10px; padding: 10px 14px; background: var(--teal); color: #fff; font-size: 14px; }
+.pager button:hover { background: #114f4c; }
+.pager span { color: var(--soft); font-size: 14px; }
+@media (min-width: 921px) {
+  #panel { max-height: max(736px, calc(100dvh - 122px)); overflow-y: auto; scrollbar-width: thin; }
+}
+@media (max-width: 1160px) {
+  .brand span { display: none; }
+  header { gap: 12px; }
+  nav button { padding: 10px; }
+  #lookup input { width: 164px; }
+  .graph-head { padding-inline: 18px; }
+}
+@media (max-width: 920px) {
+  header { flex-wrap: wrap; gap: 10px; }
+  nav { order: 1; width: 100%; justify-content: center; }
+  main { grid-template-columns: 1fr; padding: 16px; }
+  #graph { height: 740px; }
+  #panel { scroll-margin-top: 12px; }
+}
+@media (max-width: 560px) {
+  header { padding: 10px 12px; gap: 8px; }
+  .brand img { width: 38px; }
+  .brand b { font-size: 22px; }
+  #lookup { flex: 1; min-width: 0; }
+  #lookup input { width: 0; flex: 1; }
+  nav { gap: 0; justify-content: space-between; }
+  nav button { font-size: 13px; padding: 9px 5px; }
+  main { padding: 10px; gap: 12px; }
+  #graph { height: 645px; border-radius: 16px; }
+  .graph-head { padding: 16px 12px 0; }
+  h1 { font-size: 21px; }
+  #classic { font-size: 12px; padding: 7px 10px; }
+  #diagram { margin-inline: 1%; }
+  .node { font-size: 11px; padding: 3px; }
+  .node .secondary { font-size: 10px; }
+  .edge { width: 24px; height: 24px; font-size: 11px; }
+  .graph-foot { font-size: 12px; }
+  #panel { padding: 19px; }
+}
+@media (max-width: 390px) {
+  .node { font-size: 10.5px; }
+  .edge { width: 21px; height: 21px; }
+  nav button { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgICAgdmlld0JveD0iMCAwIDIwOSA5MiIKICAgICByb2xlPSJpbWciCiAgICAgYXJpYS1sYWJlbD0iVUNLSyBzeW1ib2xlIHF1YXRyZSBicmFuY2hlcyI+CiAgPHRpdGxlPlVDS0sg4oCUIHN5bWJvbGUgc2ltcGxpZmnDqSBwb3VyIElBPC90aXRsZT4KICA8cGF0aCBmaWxsPSIjMWU2ODY0IiBkPSIKICAgICAgTSAwLjc0MiA4OC42NjAKICAgICAgQyAxLjAyMSA4Ny45MzMgMS42NDkgODcuMDU2IDMuMDA4IDg2LjI1MwogICAgICBMIDQ3LjI0OSA4NC4wMzEKICAgICAgQyA3OS4wMzcgODIuNDM1IDkxLjU1NiA4MS43OTcgOTEuNzI4IDgxLjc2NgogICAgICBDIDkyLjM0NiA4MS42NTEgOTIuOTE4IDgxLjE3MSA5My4yOTEgODAuNDUzCiAgICAgIEMgOTMuNDM5IDgwLjE2OSA5My42MjIgNzkuNjQxIDkzLjYyMyA3OS41MDAKICAgICAgQyA5My42MjMgNzkuNDIxIDg5LjU4NSA3Mi4xNTcgNzMuMDMyIDQyLjQ1OQogICAgICBDIDYxLjcwNyAyMi4xNDEgNTYuODk4IDEzLjA2OSA1Mi4wNDcgMy44NDkKICAgICAgQSAyLjEyIDIuMTIgMCAwIDEgNTUuODg3IDEuOTE5CiAgICAgIEMgNjMuODIxIDE0LjIzOSA3Mi4yNzggMjcuMDI4IDgwLjAwMyAzOC45ODIKICAgICAgQyA5Ny42NTcgNjYuMjk5IDEwMi4zOTYgNzMuNjEzIDEwMi41NDAgNzMuNzY2CiAgICAgIEMgMTAyLjk3MiA3NC4yMjQgMTAzLjU1MSA3NC41MDAgMTA0LjA3NSA3NC40OTcKICAgICAgQyAxMDQuNzMwIDc0LjQ5MyAxMDUuNDY5IDc0LjA2MyAxMDUuODc2IDczLjQ0NwogICAgICBDIDEwNS45NDMgNzMuMzQ2IDExNS43OTUgNTcuMzk5IDEyNy43NzAgMzguMDExCiAgICAgIEMgMTM5Ljc0NCAxOC42MjIgMTQ5LjU0NCAyLjkzMSAxNDkuODU5IDIuNDEyCiAgICAgIEEgMi4xMiAyLjEyIDAgMCAxIDE1My42NTEgNC40MTEKICAgICAgQyAxNTMuMzY5IDQuOTg1IDE0NS42OTMgMjEuMjM0IDEzNS4xNzQgNDEuODgyCiAgICAgIEwgMTE2LjA0OSA3OS40MjQKICAgICAgTCAxMTYuMTI4IDc5LjY5MgogICAgICBDIDExNi4yMjYgODAuMDI1IDExNi40ODYgODAuNTUxIDExNi42NzIgODAuNzk2CiAgICAgIEMgMTE2Ljg3NSA4MS4wNjMgMTE3LjI1NyA4MS40MTkgMTE3LjQ2OSA4MS41MzcKICAgICAgQyAxMTcuNTcwIDgxLjU5NCAxMTcuNzUyIDgxLjY2NSAxMTcuODc0IDgxLjY5NgogICAgICBDIDExOC4wNzUgODEuNzQ4IDEyMi4wMTkgODEuOTMwIDE2MS44NzggODMuNzIzCiAgICAgIEwgMjA1LjY2MSA4NS42OTQKICAgICAgTCAyMDUuODk3IDg1LjgyOAogICAgICBDIDIwNi44MTkgODYuMzUyIDIwNy45MDQgODcuNTM2IDIwNy45MDQgODguMjQ2CiAgICAgIEMgMjA3LjkwNCA4OC45OTAgMjA2LjYwNCA5MC4yNzQgMjA1Ljc2NCA5MC42NjAKICAgICAgTCAyMDUuNjA5IDkwLjczMQogICAgICBDIDEzOC4wNzkgOTAuNzY4IDcwLjU0OSA5MC45NDcgMy4wMTkgOTAuOTYwCiAgICAgIEMgMS42NzcgOTAuMjI2IDEuMTU0IDg5LjQxNiAwLjc0MiA4OC42NjAKICAgICAgWgogICIvPgo8L3N2Zz4K" alt=""><b>kOA</b><span>Architecture relationnelle</span></div>
+  <nav aria-label="Navigation">
+    <button data-view="node" aria-current="page">Arbre</button>
+    <button data-view="routes">Parcours</button>
+    <button data-view="cases">Cas d’usage</button>
+    <button data-view="apps">Applications</button>
+  </nav>
+  <label id="lookup"><span class="lens" aria-hidden="true"></span><input type="search" aria-label="Rechercher dans l’écosystème" placeholder="Rechercher dans kOA" autocomplete="off"></label>
+</header>
+<main>
+  <section id="graph" aria-label="Arbre des séphirot">
+    <div class="graph-head"><h1>Arbre de vie</h1><button id="classic" aria-pressed="false">Noms traditionnels</button></div>
+    <div id="diagram">
+      <canvas aria-hidden="true"></canvas>
+      <div id="edges"></div>
+      <div id="vertices"></div>
+    </div>
+    <div class="graph-foot"><span>10 fonctions</span><span>Pivot</span><span>22 relations</span></div>
+  </section>
+  <section id="panel" aria-label="Détail de la sélection" aria-live="polite"></section>
+</main>
+<script type="application/json" id="dataset">{
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Mandat",
+      "traditional": "Keter",
+      "meaning": "volonté",
+      "description": "Une personne ou une instance autorisée fixe l’objectif, le public et les conditions de réussite.",
+      "limit": "Le portail et le planificateur ne choisissent pas la finalité.",
+      "question": "Quel résultat veux-tu obtenir ?"
+    },
+    {
+      "id": 2,
+      "name": "Exploration",
+      "traditional": "Chokmah",
+      "meaning": "intuition",
+      "description": "Skope repère les sources. La Médiathèque en conserve les versions.",
+      "limit": "Une découverte ouvre une possibilité. Elle ne valide aucune affirmation.",
+      "question": "D’où vient cette idée ?"
+    },
+    {
+      "id": 3,
+      "name": "Conception",
+      "traditional": "Binah",
+      "meaning": "compréhension",
+      "description": "OrKestra compose des environnements. Kontexte décrit une situation. KeyFlow structure une saisie.",
+      "limit": "La description d’un rôle ne confère aucun droit réel.",
+      "question": "Comment structurer le projet ?"
+    },
+    {
+      "id": 0,
+      "name": "Référence admise",
+      "traditional": "Da’at",
+      "meaning": "connaissance",
+      "description": "Les responsables sémantiques déterminent la portée d’une version. Le Kit de création et le Framework Kristal encadrent le contenu.",
+      "limit": "Une version admise peut rester privée.",
+      "question": "Quelle version fait référence, et pour qui ?"
+    },
+    {
+      "id": 4,
+      "name": "Participation",
+      "traditional": "Chesed",
+      "meaning": "ouverture",
+      "description": "Konnaxion accueille les contributions et conserve les décisions collectives.",
+      "limit": "Le droit de participer ne suffit pas pour commander un travail.",
+      "question": "Qui doit pouvoir contribuer ?"
+    },
+    {
+      "id": 5,
+      "name": "Responsabilité",
+      "traditional": "Gevurah",
+      "meaning": "limite",
+      "description": "Orgo organise le travail. Konfid et les applications encadrent les accès.",
+      "limit": "Autoriser une action et l’effectuer sont deux événements distincts.",
+      "question": "Qui peut agir, dans quel cadre et jusqu’à quand ?"
+    },
+    {
+      "id": 6,
+      "name": "Jugement",
+      "traditional": "Tiferet",
+      "meaning": "harmonie",
+      "description": "SenTient prépare des interprétations. Le responsable compétent arbitre ou maintient une incertitude.",
+      "limit": "Une synthèse ne vaut pas admission sémantique.",
+      "question": "Quelle conclusion tient compte des divergences ?"
+    },
+    {
+      "id": 7,
+      "name": "Stratégie",
+      "traditional": "Netzach",
+      "meaning": "persévérance",
+      "description": "Katalyse étudie les options. Konductor peut organiser une mission bornée.",
+      "limit": "La planification ne confère aucun droit d’exécution.",
+      "question": "Quelle approche poursuivre et quand la réviser ?"
+    },
+    {
+      "id": 8,
+      "name": "Expression",
+      "traditional": "Hod",
+      "meaning": "formulation",
+      "description": "SemantiK Architect, les ressources grammaticales et Spek donnent une forme partageable au sens.",
+      "limit": "La formulation conserve les réserves et les conditions d’application.",
+      "question": "Le message conserve-t-il les nuances du sens initial ?"
+    },
+    {
+      "id": 9,
+      "name": "Mise en œuvre",
+      "traditional": "Yesod",
+      "meaning": "fondation et transmission",
+      "description": "Des équipes, ateliers ou agents produisent un résultat et le transmettent.",
+      "limit": "Une production terminée peut encore manquer son destinataire.",
+      "question": "Le destinataire a-t-il reçu le bon résultat ?"
+    },
+    {
+      "id": 10,
+      "name": "Usage et impact",
+      "traditional": "Malkuth",
+      "meaning": "manifestation",
+      "description": "L’élève, l’équipe ou le citoyen fait l’expérience du résultat. EkoH peut documenter une contribution dans son contexte.",
+      "limit": "L’usage et les effets vécus dépassent un indice de réputation.",
+      "question": "Qu’est-ce qui a changé pour la personne concernée ?"
+    }
+  ],
+  "links": [
+    {
+      "id": 11,
+      "from": 1,
+      "to": 2,
+      "description": "Le but du projet délimite les ressources que Skope recherche.",
+      "question": "Deux mandats différents peuvent-ils sélectionner des corpus différents à partir de la même question ?",
+      "source": "Cible · FC-01",
+      "direction": "→"
+    },
+    {
+      "id": 12,
+      "from": 1,
+      "to": 3,
+      "description": "OrKestra transforme une intention en proposition d’environnement de travail.",
+      "question": "Chaque composant retenu sert-il un objectif explicite ?",
+      "source": "Cible · K6",
+      "direction": "→"
+    },
+    {
+      "id": 13,
+      "from": 1,
+      "to": 6,
+      "description": "Un résultat imprévu peut remettre en cause le critère de réussite initial.",
+      "question": "L’équipe peut-elle contester le critère sans réécrire le mandat d’origine ?",
+      "source": "Hypothèse",
+      "direction": "↔"
+    },
+    {
+      "id": 14,
+      "from": 2,
+      "to": 3,
+      "description": "Les sources alimentent les ressources lexicales de diK. Les lacunes du modèle orientent la recherche suivante.",
+      "question": "Une forme locale absente du lexique donne-t-elle lieu à une demande de clarification ?",
+      "source": "Mixte · K4",
+      "direction": "↔"
+    },
+    {
+      "id": 15,
+      "from": 2,
+      "to": 6,
+      "description": "SenTient propose des lectures d’un texte. Des données structurées peuvent aussi rejoindre Kristalizer directement.",
+      "question": "Une source ambiguë garde-t-elle ses interprétations possibles ? Un corpus structuré peut-il suivre le parcours direct ?",
+      "source": "Cible · FC-03 et K4",
+      "direction": "→"
+    },
+    {
+      "id": 16,
+      "from": 2,
+      "to": 4,
+      "description": "Une équipe partage un dossier autorisé pour éclairer une discussion.",
+      "question": "Le participant peut-il retrouver la source permise et comprendre ce qui manque ?",
+      "source": "Hypothèse",
+      "direction": "→"
+    },
+    {
+      "id": 17,
+      "from": 3,
+      "to": 6,
+      "description": "Le vocabulaire et la grammaire orientent l’interprétation.",
+      "question": "Deux sens possibles restent-ils visibles lorsque le contexte est insuffisant ?",
+      "source": "Cible · K4",
+      "direction": "→"
+    },
+    {
+      "id": 18,
+      "from": 3,
+      "to": 5,
+      "description": "Kontexte décrit la situation et Kompose propose des rôles. L’enseignant décide si un travail réel doit être demandé.",
+      "question": "Une répétition pédagogique laisse-t-elle les affectations réelles intactes ?",
+      "source": "Cible · FC-10 et K5",
+      "direction": "→"
+    },
+    {
+      "id": 19,
+      "from": 4,
+      "to": 5,
+      "description": "Konnaxion conserve la décision collective. Orgo décide de l’admission du travail et rend compte du résultat.",
+      "question": "Un refus d’exécution laisse-t-il la décision intacte avec une explication accessible ?",
+      "source": "Cible · FC-07, FC-08 et FC-23",
+      "direction": "↔"
+    },
+    {
+      "id": 20,
+      "from": 4,
+      "to": 6,
+      "description": "Une objection révèle un point de vue absent de la synthèse.",
+      "question": "Peut-on retrouver le motif d’un désaccord après la décision majoritaire ?",
+      "source": "Hypothèse",
+      "direction": "↔"
+    },
+    {
+      "id": 21,
+      "from": 4,
+      "to": 7,
+      "description": "keenKonnect fournit le contexte de projet. Katalyse prépare des options et des propositions de retour.",
+      "question": "Les propositions restent-elles identifiables comme telles jusqu’à leur acceptation ?",
+      "source": "Cible · K7",
+      "direction": "↔"
+    },
+    {
+      "id": 22,
+      "from": 5,
+      "to": 6,
+      "description": "Une contrainte de droit ou de délai peut rendre une conclusion inapplicable au cas présent.",
+      "question": "Le responsable peut-il suspendre l’action tout en conservant la conclusion et sa portée ?",
+      "source": "Hypothèse",
+      "direction": "↔"
+    },
+    {
+      "id": 23,
+      "from": 5,
+      "to": 8,
+      "description": "La règle de diffusion détermine quelle version un public peut recevoir.",
+      "question": "Deux publics reçoivent-ils seulement les informations autorisées pour chacun ?",
+      "source": "Cible · FC-13 et FC-14",
+      "direction": "→"
+    },
+    {
+      "id": 24,
+      "from": 6,
+      "to": 7,
+      "description": "Un résultat incertain peut conduire à modifier l’expérience suivante.",
+      "question": "La nouvelle intention cite-t-elle les réserves de l’expérience précédente ?",
+      "source": "Mixte · K7",
+      "direction": "↔"
+    },
+    {
+      "id": 25,
+      "from": 6,
+      "to": 9,
+      "description": "Une conclusion examinée devient une demande d’action si le responsable compétent l’accepte.",
+      "question": "Une conclusion favorable sans autorisation suffit-elle à lancer une opération ? La réponse attendue est non.",
+      "source": "Cible · FC-08 et FC-15",
+      "direction": "→"
+    },
+    {
+      "id": 26,
+      "from": 6,
+      "to": 8,
+      "description": "SemantiK Architect reçoit un sens structuré approuvé et prépare sa formulation avec les ressources linguistiques.",
+      "question": "La version produite conserve-t-elle les réserves, la langue et la référence des ressources utilisées ?",
+      "source": "Cible · FC-12 et K4",
+      "direction": "→"
+    },
+    {
+      "id": 27,
+      "from": 7,
+      "to": 8,
+      "description": "En formulant un plan pour les personnes concernées, l’équipe découvre un objectif contradictoire ou une condition oubliée.",
+      "question": "Un destinataire peut-il expliquer le plan et signaler un écart avant l’exécution ?",
+      "source": "Hypothèse",
+      "direction": "↔"
+    },
+    {
+      "id": 28,
+      "from": 7,
+      "to": 9,
+      "description": "Konductor prépare un plan limité par le mandat. Le service responsable accepte ou refuse la demande d’effet.",
+      "question": "Une action hors périmètre reste-t-elle bloquée même si elle paraît utile à l’agent ?",
+      "source": "Cible · FC-15",
+      "direction": "→"
+    },
+    {
+      "id": 29,
+      "from": 7,
+      "to": 10,
+      "description": "Le résultat vécu permet de revoir les priorités du prochain cycle.",
+      "question": "Un retour défavorable change-t-il une décision identifiable ou reste-t-il une simple note ?",
+      "source": "Hypothèse",
+      "direction": "↔"
+    },
+    {
+      "id": 30,
+      "from": 8,
+      "to": 9,
+      "description": "Une formulation préparée rejoint le moteur linguistique et, si le projet le prévoit, la chaîne éditoriale.",
+      "question": "Une langue indisponible provoque-t-elle un résultat explicite plutôt qu’un texte inventé ?",
+      "source": "Cible · FC-12 et FC-13",
+      "direction": "→"
+    },
+    {
+      "id": 31,
+      "from": 8,
+      "to": 10,
+      "description": "Un support d’Ekole ou une carte Kamel rend une consigne accessible.",
+      "question": "L’élève peut-il reformuler la consigne et choisir l’action attendue ?",
+      "source": "Mixte · K5",
+      "direction": "→"
+    },
+    {
+      "id": 32,
+      "from": 9,
+      "to": 10,
+      "description": "Une activité aboutit à une expérience. Inkuisite peut conserver une tentative. L’enseignant interprète la maîtrise.",
+      "question": "Une activité achevée peut-elle aboutir à la conclusion que l’objectif d’apprentissage reste à travailler ?",
+      "source": "Mixte · K5 et FC-11",
+      "direction": "↔"
+    }
+  ],
+  "routes": [
+    {
+      "id": 1,
+      "name": "Conscience",
+      "input": "Source et contexte de collecte",
+      "rule": "Skope identifie les ressources. La Médiathèque prend en charge la conservation selon les droits applicables.",
+      "output": "Source identifiée, demande de précision ou exclusion motivée.",
+      "links": [
+        15
+      ],
+      "pivot": false
+    },
+    {
+      "id": 2,
+      "name": "Écriture",
+      "input": "Proposition structurée et références",
+      "rule": "L’extraction conserve les éléments utiles à l’interprétation. Le responsable examine les omissions.",
+      "output": "Proposition examinable ou retour à la source.",
+      "links": [
+        15,
+        17
+      ],
+      "pivot": false
+    },
+    {
+      "id": 3,
+      "name": "Loi, résolution",
+      "input": "Interprétations et motifs",
+      "rule": "SenTient peut suggérer des lectures. Le responsable de la revue tranche, maintient l’ambiguïté ou demande un complément.",
+      "output": "Interprétation retenue pour un contexte donné, cas ouvert ou refus.",
+      "links": [
+        22
+      ],
+      "pivot": false
+    },
+    {
+      "id": 4,
+      "name": "Loi, admission",
+      "input": "Version candidate et décision motivée",
+      "rule": "Le responsable sémantique admet le contenu selon un profil déterminé. Les outils Kristal vérifient et construisent la version locale.",
+      "output": "Version admise, version à revoir ou rejet.",
+      "links": [
+        22
+      ],
+      "pivot": true
+    },
+    {
+      "id": 5,
+      "name": "Incarnation",
+      "input": "Version, public et conditions d’emploi",
+      "rule": "Le responsable du contenu autorise la diffusion. La plateforme ou le lecteur applique ses propres conditions d’accès.",
+      "output": "Diffusion autorisée, accès local limité, suspension ou retrait.",
+      "links": [
+        23,
+        31
+      ],
+      "pivot": true
+    },
+    {
+      "id": 6,
+      "name": "Exécution",
+      "input": "Intention approuvée, contexte et limites de travail",
+      "rule": "Orgo accepte ou refuse le travail qui relève de son domaine. L’exécutant confirme ce qui s’est passé.",
+      "output": "Tâche et résultat constaté, refus ou effet encore indéterminé.",
+      "links": [
+        27,
+        23,
+        25,
+        28
+      ],
+      "pivot": false
+    },
+    {
+      "id": 7,
+      "name": "Ancrage",
+      "input": "Message, support ou résultat remis",
+      "rule": "Le responsable du contenu contrôle la fidélité. Le destinataire peut comprendre, agir ou signaler une difficulté.",
+      "output": "Usage observé, demande d’aide ou effet non établi.",
+      "links": [
+        20,
+        26,
+        31,
+        32
+      ],
+      "pivot": false
+    },
+    {
+      "id": 8,
+      "name": "Retour",
+      "input": "Observation, contestation ou nouvelle intention",
+      "rule": "Le responsable concerné reçoit la demande et décide de son traitement.",
+      "output": "Correction, maintien motivé, nouvelle recherche ou révision du mandat.",
+      "links": [
+        19,
+        22,
+        29,
+        32,
+        13
+      ],
+      "pivot": false
+    }
+  ],
+  "apps": [
+    {
+      "name": "Kristal",
+      "node": 0,
+      "description": "Gérer les dépôts de connaissances",
+      "input": "Un contenu et ses références de provenance.",
+      "contribution": "Organise les dépôts et les versions des Kristals.",
+      "limit": "L’auteur habilité décide de l’admission et de la diffusion.",
+      "destination": "Lecteurs de Konstellation et XKore, selon le périmètre autorisé."
+    },
+    {
+      "name": "Ekole",
+      "node": 10,
+      "description": "Suivre les cours d’Ekole Québec",
+      "input": "Cours, activités et parcours de l’élève.",
+      "contribution": "Présente les apprentissages et les situations à résoudre.",
+      "limit": "L’enseignant reste responsable du jugement pédagogique.",
+      "destination": "Élève pour l’activité et enseignant pour le suivi."
+    },
+    {
+      "name": "Konstellation",
+      "node": 10,
+      "description": "Explorer les liens entre les connaissances",
+      "input": "Une collection de Kristals et un contexte de lecture.",
+      "contribution": "Relie les documents, les concepts et leurs sources.",
+      "limit": "La navigation ne modifie pas la collection de référence.",
+      "destination": "Lecteur ou enseignant qui explore un sujet."
+    },
+    {
+      "name": "Orgo",
+      "node": 5,
+      "description": "Organiser les dossiers et les tâches",
+      "input": "Intention de travail autorisée.",
+      "contribution": "Organise les dossiers, les tâches et leurs dépendances.",
+      "limit": "La clôture d’une tâche ne valide pas un contenu.",
+      "destination": "Équipes chargées du travail et responsables du suivi."
+    },
+    {
+      "name": "EncyKlopedia",
+      "node": 2,
+      "description": "Vérifier les dossiers documentaires",
+      "input": "Des dossiers thématiques et des sources documentaires.",
+      "contribution": "Rassemble les articles, les références et les éléments de contexte.",
+      "limit": "Une notice ne valide pas à elle seule un fait.",
+      "destination": "Lecteur de l’encyclopédie ou atelier lexical diK."
+    },
+    {
+      "name": "Iconik",
+      "node": 8,
+      "description": "Préparer et approuver les visuels",
+      "input": "Concept, références et images sources.",
+      "contribution": "Compose des variantes et exporte les visuels approuvés.",
+      "limit": "Seules les versions approuvées entrent dans les exports.",
+      "destination": "Équipe éditoriale d’Ekole ou de Konstellation."
+    },
+    {
+      "name": "Klinik",
+      "node": 6,
+      "description": "Comparer des hypothèses sur des cas simulés",
+      "input": "Observations d’un cas fictif.",
+      "contribution": "Compare les hypothèses au fil des observations.",
+      "limit": "Simulation de raisonnement sans usage clinique réel.",
+      "destination": "Apprenant pour examiner les hypothèses restantes."
+    },
+    {
+      "name": "Kamel",
+      "node": 9,
+      "description": "Assembler et vérifier des jeux de cartes",
+      "input": "Une demande de composition, des rôles et des cartes.",
+      "contribution": "Assemble un jeu de cartes et prépare son rendu.",
+      "limit": "Une carte ne confère aucun droit ni résultat scolaire.",
+      "destination": "Animateur ou enseignant qui organise une activité."
+    },
+    {
+      "name": "Khorus",
+      "node": 8,
+      "description": "Travailler la voix et la justesse",
+      "input": "Exercice vocal, mélodie ou enregistrement.",
+      "contribution": "Accompagne le travail de la justesse et du rythme.",
+      "limit": "Les mesures servent à l’entraînement personnel.",
+      "destination": "Chanteur pour reprendre l’exercice."
+    },
+    {
+      "name": "Kolor",
+      "node": 8,
+      "description": "Dessiner des personnages pour Ekole",
+      "input": "Personnage, poses et palette.",
+      "contribution": "Prépare les planches et les poses individuelles.",
+      "limit": "Le visuel ne définit pas les droits associés au rôle.",
+      "destination": "Ekole ou Kontexte pour illustrer les rôles."
+    },
+    {
+      "name": "Skope",
+      "node": 2,
+      "description": "Rechercher et extraire des données Wikidata",
+      "input": "Une question de recherche et un périmètre Wikidata.",
+      "contribution": "Identifie des ressources et produit une sélection documentée.",
+      "limit": "Les données extraites restent des propositions.",
+      "destination": "Médiathèque ou Kristalizer pour une reprise encadrée."
+    },
+    {
+      "name": "diK",
+      "node": 3,
+      "description": "Compiler les données Wikidata",
+      "input": "Des références Wikidata et des formes lexicales.",
+      "contribution": "Prépare les formes, les sens et les correspondances linguistiques.",
+      "limit": "Une correspondance proposée ne fixe pas l’identité d’un concept.",
+      "destination": "SenTient et SemantiK Architect comme ressources lexicales."
+    },
+    {
+      "name": "KeyFlow",
+      "node": 3,
+      "description": "Composer des formulaires multilingues",
+      "input": "Un modèle de formulaire et les langues visées.",
+      "contribution": "Compose des champs et des blocs réutilisables.",
+      "limit": "L’aperçu ne crée aucune décision métier.",
+      "destination": "Équipe qui prépare le formulaire pour son application."
+    },
+    {
+      "name": "Katalyse",
+      "node": 7,
+      "description": "Mener un projet de recherche appliquée",
+      "input": "Question de recherche et contexte du projet.",
+      "contribution": "Documente les résultats et prépare des propositions.",
+      "limit": "La révision locale ne vaut pas acceptation par le projet.",
+      "destination": "Équipe keenKonnect pour examiner les propositions."
+    },
+    {
+      "name": "Visite Studio",
+      "node": 9,
+      "description": "Assembler des visites guidées",
+      "input": "Un parcours, des étapes et des médias.",
+      "contribution": "Compose une visite guidée et ses supports.",
+      "limit": "La visite ne modifie pas les contenus sources.",
+      "destination": "Public de la visite après validation éditoriale."
+    },
+    {
+      "name": "Atelier Images",
+      "node": 8,
+      "description": "Préparer les images des cours",
+      "input": "Consigne pédagogique et références visuelles.",
+      "contribution": "Prépare les illustrations d’un cours ou d’une visite.",
+      "limit": "La sélection finale appartient à l’équipe éditoriale.",
+      "destination": "Équipe Ekole ou atelier de visite."
+    },
+    {
+      "name": "Figure Engine",
+      "node": 8,
+      "description": "Produire des schémas éditoriaux",
+      "input": "Description structurée et modèle de figure.",
+      "contribution": "Compose un schéma vectoriel pour une publication.",
+      "limit": "Le rendu reprend les relations fournies par l’auteur.",
+      "destination": "Auteur du rapport, du livre ou du guide."
+    },
+    {
+      "name": "Wordbench",
+      "node": 3,
+      "description": "Structurer les lexiques multilingues",
+      "input": "Des entrées lexicales et des langues de travail.",
+      "contribution": "Structure les lexiques et les ressources grammaticales.",
+      "limit": "Le lexique ne tranche pas l’interprétation d’une phrase.",
+      "destination": "Ressources grammaticales pour la réalisation multilingue."
+    },
+    {
+      "name": "SemantiK",
+      "node": 3,
+      "description": "Comparer les sens du lexique albanais",
+      "input": "Entrées du lexique albanais et attestations.",
+      "contribution": "Compare les sens et prépare des suggestions lexicales.",
+      "limit": "Une suggestion ne rend pas une entrée officielle.",
+      "destination": "Responsable du lexique pour révision."
+    },
+    {
+      "name": "Koali Spaces",
+      "node": 10,
+      "description": "Ouvrir l’espace de travail intégré",
+      "input": "Un espace de travail et des applications disponibles.",
+      "contribution": "Rassemble les interfaces et donne accès aux destinations.",
+      "limit": "Chaque application reste responsable de ses droits et de ses données.",
+      "destination": "Utilisateur qui poursuit son travail dans l’application choisie."
+    },
+    {
+      "name": "kOA",
+      "node": 10,
+      "description": "Découvrir les projets de l’écosystème",
+      "input": "Une question sur l’écosystème ou ses projets.",
+      "contribution": "Présente les initiatives et les points d’accès publics.",
+      "limit": "Le portail ne définit pas le mandat d’un projet.",
+      "destination": "Visiteur qui souhaite découvrir un service."
+    },
+    {
+      "name": "Wormhole",
+      "node": 10,
+      "description": "Explorer les destinations et les parcours",
+      "input": "Un contexte de navigation et une destination recherchée.",
+      "contribution": "Propose des parcours et des aperçus de destinations.",
+      "limit": "La destination vérifie elle-même les accès. Le prototype simule les parcours.",
+      "destination": "Utilisateur qui cherche un espace ou un cours."
+    },
+    {
+      "name": "OrKestra",
+      "node": 3,
+      "description": "Composer des environnements de travail",
+      "input": "Une intention, des rôles et les ressources disponibles.",
+      "contribution": "Compose un modèle d’environnement et ses liens de travail.",
+      "limit": "Une recette ne crée aucune tâche opérationnelle.",
+      "destination": "Équipe de conception ou simulation dans Workflow Studio."
+    },
+    {
+      "name": "Médiathèque",
+      "node": 2,
+      "description": "Parcourir les collections de la médiathèque",
+      "input": "Des documents, des versions et leurs références.",
+      "contribution": "Conserve les ressources et permet de les retrouver.",
+      "limit": "La conservation ne valide pas les affirmations du document.",
+      "destination": "Auteur qui reprend une source pour un projet."
+    },
+    {
+      "name": "Médiathèque catholique",
+      "node": 2,
+      "description": "Explorer le corpus de recherche catholique",
+      "input": "Un corpus et des sources de recherche.",
+      "contribution": "Organise les documents pour la consultation et l’analyse.",
+      "limit": "L’accès local ne confère aucun droit de redistribution.",
+      "destination": "Chercheur autorisé à consulter le corpus."
+    },
+    {
+      "name": "LattiK",
+      "node": 2,
+      "description": "Cartographier les sources de connaissance",
+      "input": "Des relations entre sources et concepts.",
+      "contribution": "Propose des cartes qui orientent la recherche.",
+      "limit": "Les cartes ne remplacent pas les sources originales.",
+      "destination": "Équipe qui sélectionne de nouvelles pistes documentaires."
+    },
+    {
+      "name": "Pathos",
+      "node": 2,
+      "description": "Explorer le référentiel médical dans l’atelier Pathos",
+      "input": "Des ressources médicales et des correspondances candidates.",
+      "contribution": "Prépare un référentiel documenté pour l’atelier de simulation.",
+      "limit": "Le référentiel ne porte aucune décision clinique individuelle.",
+      "destination": "Atelier Pathos et parcours simulés de Klinik."
+    },
+    {
+      "name": "Arketype",
+      "node": 3,
+      "description": "Créer un Kristal à partir d’un modèle",
+      "input": "Un objectif de représentation et un modèle de référence.",
+      "contribution": "Propose une structure de départ pour un Kristal.",
+      "limit": "Le choix du modèle ne valide pas le contenu.",
+      "destination": "Auteur qui prépare un espace de connaissance."
+    },
+    {
+      "name": "Kontexte",
+      "node": 3,
+      "description": "Composer des scénarios pédagogiques",
+      "input": "Une situation pédagogique, des rôles et des consignes.",
+      "contribution": "Structure la mission et les perspectives des participants.",
+      "limit": "La situation ne crée pas d’affectation opérationnelle.",
+      "destination": "Kompose ou enseignant qui prépare l’activité."
+    },
+    {
+      "name": "Kompose",
+      "node": 3,
+      "description": "Composer des missions à partir de rôles",
+      "input": "Un scénario de Kontexte et des rôles disponibles.",
+      "contribution": "Propose une répartition des équipes et des rôles.",
+      "limit": "La proposition demande une approbation avant toute affectation.",
+      "destination": "Enseignant ou équipe de préparation avec Akor."
+    },
+    {
+      "name": "Workflow Studio",
+      "node": 3,
+      "description": "Simuler un parcours de travail",
+      "input": "Un parcours de travail et ses conditions.",
+      "contribution": "Simule les décisions, transmissions et reprises possibles.",
+      "limit": "Les simulations ne créent aucune tâche réelle.",
+      "destination": "Équipe qui révise son parcours ou son modèle OrKestra."
+    },
+    {
+      "name": "Design kOA",
+      "node": 3,
+      "description": "Explorer les composants d’interface",
+      "input": "Des exigences d’interface et les références visuelles communes.",
+      "contribution": "Présente les composants et règles de présentation.",
+      "limit": "Les composants ne déterminent pas les droits métier.",
+      "destination": "Équipe qui développe une interface kOA."
+    },
+    {
+      "name": "Kit de création Kristal",
+      "node": 0,
+      "description": "Préparer des modèles de connaissances",
+      "input": "Des sources et une proposition de structure sémantique.",
+      "contribution": "Prépare un espace de création et les artefacts candidats.",
+      "limit": "L’auteur compétent décide de l’admission et de la publication.",
+      "destination": "Responsable de la collection ou atelier de compilation."
+    },
+    {
+      "name": "Kristal Framework",
+      "node": 0,
+      "description": "Consulter les conventions des Kristals",
+      "input": "Un modèle de connaissance et ses identifiants.",
+      "contribution": "Définit les conventions d’identité et de validité sémantique.",
+      "limit": "La conformité d’un modèle ne vaut pas autorisation de publication.",
+      "destination": "Outils de création, de compilation et de lecture."
+    },
+    {
+      "name": "Kontainer",
+      "node": 9,
+      "description": "Regrouper les ressources dans un fichier Kristal",
+      "input": "Une collection de fichiers et les règles d’accès choisies.",
+      "contribution": "Prépare un conteneur portable pour les ressources.",
+      "limit": "L’emballage ne change ni le sens ni les droits du contenu.",
+      "destination": "Destinataire autorisé à ouvrir le conteneur."
+    },
+    {
+      "name": "XKore",
+      "node": 10,
+      "description": "Explorer plusieurs graphes de connaissances",
+      "input": "Un ou plusieurs graphes dans un périmètre de lecture.",
+      "contribution": "Compare les perspectives et les liens entre concepts.",
+      "limit": "Une comparaison ne vaut pas validation des contenus.",
+      "destination": "Lecteur qui souhaite approfondir un dossier."
+    },
+    {
+      "name": "Konstellation Full",
+      "node": 10,
+      "description": "Ouvrir le lecteur complet de la fédération",
+      "input": "La fédération sélectionnée sur le poste.",
+      "contribution": "Permet l’exploration détaillée des graphes et des documents.",
+      "limit": "La lecture dépend d’une sélection locale valide.",
+      "destination": "Chercheur ou auteur qui examine les relations."
+    },
+    {
+      "name": "Konnaxion",
+      "node": 4,
+      "description": "Participer aux communautés et aux délibérations",
+      "input": "Proposition et participants admis dans un monde.",
+      "contribution": "Organise la délibération et conserve la décision collective.",
+      "limit": "La décision ne crée pas à elle seule une tâche.",
+      "destination": "Orgo, après autorisation d’une intention de travail."
+    },
+    {
+      "name": "Kosmark",
+      "node": 4,
+      "description": "Composer les univers et les mondes",
+      "input": "Manifestes et archives d’univers et de mondes.",
+      "contribution": "Compose le catalogue local et prépare les packs.",
+      "limit": "L’import d’une archive ne la publie pas.",
+      "destination": "Konnaxion Worlds pour le chargement local."
+    },
+    {
+      "name": "Konnaxion Worlds",
+      "node": 4,
+      "description": "Gérer les mondes de Konnaxion",
+      "input": "Pack de monde et règles d’accès.",
+      "contribution": "Gère les versions du monde et l’isolation des participants.",
+      "limit": "Un monde Konnaxion reste distinct d’un monde Orgo.",
+      "destination": "Konnaxion pour les activités de la communauté."
+    },
+    {
+      "name": "Akor",
+      "node": 4,
+      "description": "Préparer les missions pédagogiques en équipe",
+      "input": "Mission pédagogique, rôles et équipe.",
+      "contribution": "Prépare une mission collective et ses intentions de travail.",
+      "limit": "Les affectations réelles exigent une autorisation.",
+      "destination": "Ekole pour la mission, Orgo pour le travail autorisé."
+    },
+    {
+      "name": "Orgo Worlds",
+      "node": 5,
+      "description": "Gérer les contextes de travail d’Orgo",
+      "input": "Contexte de travail et membres autorisés.",
+      "contribution": "Gère les versions et les droits du monde opérationnel.",
+      "limit": "Les droits d’un monde Konnaxion ne se transfèrent pas.",
+      "destination": "Orgo pour l’exécution des tâches."
+    },
+    {
+      "name": "Konfid",
+      "node": 5,
+      "description": "Gérer les accès et les autorisations",
+      "input": "Identité, contexte et politique d’accès.",
+      "contribution": "Évalue les autorisations et les risques.",
+      "limit": "Chaque application reste responsable de ses actions métier.",
+      "destination": "Service concerné pour appliquer la décision d’accès."
+    },
+    {
+      "name": "Koali Control",
+      "node": 5,
+      "description": "Piloter l’environnement local",
+      "input": "Profil de plateforme et ressources locales.",
+      "contribution": "Pilote les paramètres et le cycle de vie de l’environnement.",
+      "limit": "Le choix du profil ne publie aucun contenu.",
+      "destination": "Environnement kOA Linux et services locaux."
+    },
+    {
+      "name": "Capsule Manager",
+      "node": 5,
+      "description": "Gérer les capsules de Konnaxion",
+      "input": "Capsule Konnaxion et cible de déploiement.",
+      "contribution": "Prépare le déploiement et le routage des capsules.",
+      "limit": "L’agent de la cible exécute les opérations privilégiées.",
+      "destination": "Agent de déploiement Konnaxion."
+    },
+    {
+      "name": "Interaction Kernel",
+      "node": 5,
+      "description": "Relier les services et leurs échanges",
+      "input": "Commande, événement ou demande structurée.",
+      "contribution": "Définit le format des échanges et des reçus.",
+      "limit": "Le contrat doit être adopté par les deux parties.",
+      "destination": "Service destinataire, par exemple Orgo."
+    },
+    {
+      "name": "UCKK Ops",
+      "node": 5,
+      "description": "Administrer les espaces de cours",
+      "input": "Code validé et données de cours à appliquer.",
+      "contribution": "Pilote les opérations Moodle et la médiathèque.",
+      "limit": "Une opération technique ne valide pas un cours.",
+      "destination": "Moodle local ou portail UCKK selon l’opération."
+    },
+    {
+      "name": "SenTient",
+      "node": 6,
+      "description": "Rapprocher les entités et les interprétations",
+      "input": "Texte, ressources lexicales et indices de contexte.",
+      "contribution": "Propose des interprétations en conservant les ambiguïtés.",
+      "limit": "L’admission relève du responsable sémantique.",
+      "destination": "Kristalizer pour préparer une version candidate."
+    },
+    {
+      "name": "SemantiK Architect",
+      "node": 8,
+      "description": "Analyser les structures sémantiques",
+      "input": "Sens à exprimer, langue et contexte de communication.",
+      "contribution": "Planifie la formulation et choisit les ressources lexicales.",
+      "limit": "La formulation doit respecter le sens fourni.",
+      "destination": "Moteur grammatical GF pour réaliser le texte."
+    },
+    {
+      "name": "Pont d’information",
+      "node": 9,
+      "description": "Rapprocher les sources et les concepts",
+      "input": "Source externe et règles de correspondance.",
+      "contribution": "Prépare une adaptation au format Kristal avec sa provenance.",
+      "limit": "Les connexions externes restent inactives dans le profil documenté.",
+      "destination": "Responsable du contenu pour examen de la correspondance."
+    },
+    {
+      "name": "Konductor",
+      "node": 7,
+      "description": "Planifier et orchestrer des missions",
+      "input": "Mandat, objectifs et limites d’action.",
+      "contribution": "Planifie les étapes et encadre le travail des agents.",
+      "limit": "Toute action externe exige une autorisation explicite.",
+      "destination": "Équipe responsable ou service autorisé pour exécution."
+    },
+    {
+      "name": "Scénarios Koali",
+      "node": 2,
+      "description": "Explorer des scénarios de travail",
+      "input": "Situation de travail et rôles proposés.",
+      "contribution": "Présente des exemples d’usage et des parcours.",
+      "limit": "Un scénario décrit une possibilité sans activer un service.",
+      "destination": "Équipe qui prépare son propre parcours."
+    },
+    {
+      "name": "Karacter",
+      "node": 8,
+      "description": "Concevoir des personnages et des histoires",
+      "input": "Univers fictif, personnages et relations.",
+      "contribution": "Conçoit les profils et les récits des personnages.",
+      "limit": "Un profil fictif ne confère aucun rôle réel.",
+      "destination": "Auteur ou atelier visuel pour illustrer le récit."
+    },
+    {
+      "name": "Defluens",
+      "node": 8,
+      "description": "Composer des messages multilingues",
+      "input": "Intention de communication et ressources linguistiques.",
+      "contribution": "Orchestre la production de messages multilingues.",
+      "limit": "Le sens de départ appartient à l’auteur du contenu.",
+      "destination": "Lecteur ou équipe éditoriale pour révision."
+    },
+    {
+      "name": "Spek",
+      "node": 8,
+      "description": "Préparer des modèles de publication",
+      "input": "Contenu structuré et modèle éditorial.",
+      "contribution": "Compose des documents multilingues et leurs aperçus.",
+      "limit": "La diffusion exige une décision distincte.",
+      "destination": "Responsable de publication pour validation."
+    },
+    {
+      "name": "SwarmCraft",
+      "node": 9,
+      "description": "Piloter la rédaction d’un récit",
+      "input": "Un projet narratif, un plan et des chapitres de référence.",
+      "contribution": "Organise les étapes de rédaction et de révision.",
+      "limit": "Les assistants ne décident pas de la version finale du récit.",
+      "destination": "Auteur ou équipe éditoriale."
+    },
+    {
+      "name": "Kristalizer",
+      "node": 3,
+      "description": "Transformer les ressources en Kristals",
+      "input": "Des données structurées ou des interprétations candidates.",
+      "contribution": "Prépare les correspondances et les contenus candidats.",
+      "limit": "La préparation ne confère pas l’autorité d’admission.",
+      "destination": "Kit de création Kristal et responsable du contenu."
+    },
+    {
+      "name": "Kompiler",
+      "node": 9,
+      "description": "Compiler les contenus structurés",
+      "input": "Une structure et des ressources à assembler.",
+      "contribution": "Compile les contenus dans une forme exploitable.",
+      "limit": "La compilation ne donne aucun droit de publication.",
+      "destination": "Outils de lecture et de distribution autorisés."
+    },
+    {
+      "name": "Konstellation Publisher",
+      "node": 9,
+      "description": "Préparer une publication de Konstellation",
+      "input": "Une version préparée et un contexte de publication.",
+      "contribution": "Simule la préparation d’une diffusion de Konstellation.",
+      "limit": "L’atelier ne déclenche pas de publication publique.",
+      "destination": "Responsable qui décide de la suite du processus."
+    },
+    {
+      "name": "UCKK Publisher",
+      "node": 9,
+      "description": "Préparer la publication des cours",
+      "input": "Une collection de cours et les ressources associées.",
+      "contribution": "Prépare les contenus destinés à l’université.",
+      "limit": "La préparation ne remplace pas la décision de diffusion.",
+      "destination": "Équipe du campus responsable de la publication."
+    },
+    {
+      "name": "SemantiK Runtime",
+      "node": 9,
+      "description": "Orchestrer les traitements linguistiques",
+      "input": "Des versions de ressources et des composants linguistiques.",
+      "contribution": "Coordonne leur préparation et leur activation.",
+      "limit": "L’orchestrateur ne décide pas du sens des énoncés.",
+      "destination": "Services de réalisation multilingue."
+    },
+    {
+      "name": "Ekole Pastorale",
+      "node": 10,
+      "description": "Suivre les parcours de pastorale",
+      "input": "Ressources pastorales et parcours thématiques.",
+      "contribution": "Organise les cours et les activités de formation.",
+      "limit": "La mise en contexte relève de l’accompagnateur.",
+      "destination": "Apprenants et responsables du parcours pastoral."
+    },
+    {
+      "name": "Kalendar",
+      "node": 10,
+      "description": "Organiser le calendrier familial et scolaire",
+      "input": "Calendrier scolaire et organisation familiale.",
+      "contribution": "Compose un calendrier de garde et de congés imprimable.",
+      "limit": "Les choix familiaux restent sur l’appareil.",
+      "destination": "Parents et personnes chargées de l’organisation."
+    },
+    {
+      "name": "Inkuisite",
+      "node": 10,
+      "description": "Réaliser des exercices et des évaluations",
+      "input": "Exercice, barème et réponse de l’élève.",
+      "contribution": "Enregistre la tentative et applique les règles de correction.",
+      "limit": "Les réponses ouvertes exigent une revue humaine.",
+      "destination": "Enseignant pour interpréter la maîtrise."
+    },
+    {
+      "name": "UCKK",
+      "node": 10,
+      "description": "Accéder aux cours de l’université",
+      "input": "Cours et ressources retenus pour le campus.",
+      "contribution": "Organise la consultation et les activités dans Moodle.",
+      "limit": "Le campus n’admet pas les connaissances au nom de Kristal.",
+      "destination": "Étudiants et équipes pédagogiques."
+    },
+    {
+      "name": "Université Cité Chrétienne",
+      "node": 10,
+      "description": "Explorer les auteurs, les œuvres et les concepts",
+      "input": "Une question sur un auteur, une œuvre ou un concept.",
+      "contribution": "Relie les œuvres, les auteurs et les ressources de référence.",
+      "limit": "Le parcours de lecture ne modifie pas les contenus publiés.",
+      "destination": "Lecteur qui poursuit sa recherche documentaire."
+    },
+    {
+      "name": "Kin City",
+      "node": 10,
+      "description": "Parcourir la ville virtuelle",
+      "input": "Un lieu ou une activité à découvrir.",
+      "contribution": "Donne une forme spatiale aux fonctions de l’écosystème.",
+      "limit": "Un lieu virtuel ne confère pas d’accès aux services associés.",
+      "destination": "Visiteur ou apprenant qui découvre un domaine."
+    },
+    {
+      "name": "Kor",
+      "node": 10,
+      "description": "Accéder à l’application mobile Android",
+      "input": "Un contexte personnel et les actions autorisées par les services.",
+      "contribution": "Présente sur mobile les actions disponibles et les réponses.",
+      "limit": "Les droits et les états opérationnels restent chez leurs responsables.",
+      "destination": "Personne qui répond ou reprend une tâche dans son contexte."
+    },
+    {
+      "name": "Ariane",
+      "node": 7,
+      "description": "Explorer les relations entre documents",
+      "input": "Une interface et ses états de navigation.",
+      "contribution": "Cartographie les transitions et propose un chemin d’action.",
+      "limit": "Chaque action reste soumise aux autorisations de l’interface.",
+      "destination": "Opérateur qui examine ou prépare une navigation."
+    },
+    {
+      "name": "kOA Linux",
+      "node": 5,
+      "description": "Ouvrir la console Linux de l’environnement",
+      "input": "Profil de plateforme et composants à assembler.",
+      "contribution": "Prépare l’environnement Linux et ses versions.",
+      "limit": "L’admission technique ne décide pas de la diffusion des contenus.",
+      "destination": "Services autorisés du poste ou du serveur."
+    },
+    {
+      "name": "Portail documentaire",
+      "node": 2,
+      "description": "Consulter la documentation kOA",
+      "input": "Une question sur un produit ou un parcours.",
+      "contribution": "Rassemble les guides et les références publiques.",
+      "limit": "Les guides décrivent une architecture et ses versions.",
+      "destination": "Lecteur qui cherche le bon document ou le responsable d’un produit."
+    },
+    {
+      "name": "King Klown",
+      "node": 8,
+      "description": "Découvrir les créations de King Klown",
+      "input": "Œuvres et créations de l’auteur.",
+      "contribution": "Présente les créations et leur univers narratif.",
+      "limit": "Les récits relèvent de la création artistique.",
+      "destination": "Public qui explore les œuvres."
+    }
+  ],
+  "cases": [
+    {
+      "name": "Ekole",
+      "summary": "Une mission en boulangerie permet de distinguer la réussite de l’équipe et la compréhension de chaque élève.",
+      "links": [
+        18,
+        31,
+        32
+      ],
+      "apps": [
+        "Kontexte",
+        "Kompose",
+        "Akor",
+        "Kamel",
+        "Ekole",
+        "Inkuisite",
+        "Orgo"
+      ],
+      "steps": [
+        {
+          "name": "Préparer la mission",
+          "description": "Kontexte décrit la situation. Kompose propose des rôles complémentaires et Kamel peut en faire des cartes.",
+          "node": 3
+        },
+        {
+          "name": "Préserver la participation",
+          "description": "Le livreur est absent. L’enseignante choisit une reprise en binôme, un autre rôle ou un exercice individuel.",
+          "node": 4
+        },
+        {
+          "name": "Décider de la portée",
+          "description": "La simulation reste locale. Pour créer une tâche réelle dans Orgo, il faut une décision distincte.",
+          "node": 5
+        },
+        {
+          "name": "Observer l’apprentissage",
+          "description": "Inkuisite peut conserver une tentative. L’enseignante vérifie si l’élève comprend les dépendances entre les rôles.",
+          "node": 10
+        }
+      ]
+    },
+    {
+      "name": "Katalyse",
+      "summary": "Une méthode de reprise accélère le travail, mais certains participants la comprennent moins bien. Trois responsables peuvent tirer des conclusions différentes du même bilan.",
+      "links": [
+        21,
+        24,
+        29
+      ],
+      "apps": [
+        "Konnaxion",
+        "Katalyse",
+        "Kristal"
+      ],
+      "steps": [
+        {
+          "name": "Fixer l’intention",
+          "description": "L’équipe souhaite reprendre une mission malgré une absence et garder les participants informés.",
+          "node": 1
+        },
+        {
+          "name": "Comparer les résultats",
+          "description": "Katalyse prépare une proposition qui conserve à la fois le gain de temps et la difficulté de compréhension.",
+          "node": 6
+        },
+        {
+          "name": "Adapter la stratégie",
+          "description": "Konstruct peut proposer un nouvel essai avec une consigne plus claire. Stockage peut conserver la méthode et les références autorisées.",
+          "node": 7
+        },
+        {
+          "name": "Préciser la portée",
+          "description": "Kompendio peut attendre une comparaison indépendante avant de recommander la méthode. La diffusion demeure une décision distincte.",
+          "node": 0
+        }
+      ]
+    },
+    {
+      "name": "Konnaxion et Orgo",
+      "summary": "Une communauté souhaite améliorer la traversée près d’une école. Le mandat autorise une inspection du lieu.",
+      "links": [
+        19,
+        22,
+        25,
+        32
+      ],
+      "apps": [
+        "Konnaxion",
+        "Interaction Kernel",
+        "Orgo"
+      ],
+      "steps": [
+        {
+          "name": "Décider ensemble",
+          "description": "Konnaxion conserve la décision collective et le périmètre de la demande.",
+          "node": 4
+        },
+        {
+          "name": "Accepter le travail",
+          "description": "Dans la cible kOA, si le contrat est adopté, Interaction Kernel peut transmettre l’intention. Orgo accepte ou refuse le travail.",
+          "node": 5
+        },
+        {
+          "name": "Constater le résultat",
+          "description": "L’équipe inspecte le lieu. Si le retour se perd, elle vérifie l’état de la demande avant toute reprise.",
+          "node": 9
+        },
+        {
+          "name": "Vérifier l’effet",
+          "description": "L’inspection documente le problème. Une intervention supplémentaire et son effet sur la sécurité restent à examiner.",
+          "node": 10
+        }
+      ]
+    },
+    {
+      "name": "Formulation multilingue",
+      "summary": "Une commission recommande de suspendre un projet si le budget est dépassé. Le message doit conserver la condition et la nature de la recommandation.",
+      "links": [
+        15,
+        17,
+        26,
+        30,
+        31
+      ],
+      "apps": [
+        "SenTient",
+        "Skope",
+        "diK",
+        "Kristalizer",
+        "SemantiK Architect",
+        "Spek"
+      ],
+      "steps": [
+        {
+          "name": "Retrouver la source",
+          "description": "Repérer le passage exact, le contexte et la version du rapport.",
+          "node": 2
+        },
+        {
+          "name": "Interpréter la proposition",
+          "description": "SenTient peut proposer une lecture. La commission recommande une mesure et le dépassement du budget reste incertain.",
+          "node": 6
+        },
+        {
+          "name": "Vérifier la portée",
+          "description": "Le responsable détermine ce qui peut être retenu pour l’usage prévu.",
+          "node": 0
+        },
+        {
+          "name": "Formuler le message",
+          "description": "SemantiK Architect prépare une formulation fidèle à partir du sens approuvé. La condition reste explicite.",
+          "node": 8
+        },
+        {
+          "name": "Interroger le lecteur",
+          "description": "Le lecteur distingue la recommandation de la décision et peut retrouver la source autorisée.",
+          "node": 10
+        }
+      ]
+    }
+  ]
+}</script>
+<script>
+const { nodes, links, apps, routes, cases } = JSON.parse(document.getElementById('dataset').textContent);
+const get = id => document.getElementById(id);
+const node = id => nodes.find(item => item.id === id);
+const panel = get('panel');
+const diagram = get('diagram');
+const search = document.querySelector('#lookup input');
+const classic = get('classic');
+const canvas = diagram.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const views = { node: nodes, link: links, app: apps, route: routes, case: cases };
+const collections = { apps: 'Applications', routes: 'Parcours', cases: 'Cas d’usage' };
+const labels = { node: 'Fonction', app: 'Application', link: 'Relation', route: 'Parcours', case: 'Cas d’usage' };
+let traditional = false;
+let state;
+let selected = [];
+let currentNode;
+let filter = '';
+const el = (tag, cls, text) => {
+  const element = document.createElement(tag);
+  element.className = cls;
+  element.textContent = text;
+  return element;
+};
+function button(label, cls, action) {
+  const control = el('button', cls, label);
+  control.onclick = action;
+  return control;
+}
+function open(type, id, step = 0) {
+  const hash = [type, id, step || undefined].filter(v => v !== undefined).join('/');
+  if (location.hash !== '#' + hash) history.pushState(null, '', '#' + hash);
+  search.value = '';
+  render();
+  if (window.innerWidth <= 920) panel.scrollIntoView({block:'start'});
+}
+const linkName = l => [node(l.from).name, l.direction, node(l.to).name].join(' ');
+const key = (type, item) => type === 'app' || type === 'case' ? item.name : item.id;
+const choose = (type, item) => () => open(type, key(type, item));
+
+const vertices = new Map();
+const edges = new Map();
+for (const n of nodes) {
+  const control = button('', n.id ? 'node' : 'node pivot', choose('node', n));
+  control.append(el('span', 'name', n.name), el('span', 'secondary', n.traditional));
+  if (n.id === 5) control.classList.add('long');
+  if (n.id === 4 || n.id === 2) control.classList.add('medium');
+  control.title = n.question;
+  vertices.set(n.id, control);
+  get('vertices').append(control);
+}
+for (const l of links) {
+  const control = button(l.id, 'edge', choose('link', l));
+  control.title = l.id + ' · ' + linkName(l);
+  control.setAttribute('aria-label', control.title);
+  edges.set(l.id, control);
+  get('edges').append(control);
+}
+
+// Le pivot se superpose à l’axe central. Ses parcours sont indiqués dans le détail.
+const positions = {
+  1:[.5,.078], 2:[.83,.23], 3:[.17,.23], 0:[.5,.324],
+  4:[.83,.422], 5:[.17,.422], 6:[.5,.519],
+  7:[.83,.615], 8:[.17,.615], 9:[.5,.73], 10:[.5,.92]
+};
+const offsets = {13:.285, 14:.34, 15:.44, 17:.44, 27:.34, 29:.68, 31:.68};
+function place(element, x, y) {
+  element.style.left = x + 'px';
+  element.style.top = y + 'px';
+}
+function draw() {
+  const w = diagram.clientWidth, h = diagram.clientHeight;
+  const scale = window.devicePixelRatio;
+  canvas.width = w * scale;
+  canvas.height = h * scale;
+  ctx.scale(scale, scale);
+  diagram.style.setProperty('--size', Math.min(w*.29, h*.136, 114) + 'px');
+  const point = id => [positions[id][0] * w, positions[id][1] * h];
+  for (const [id, control] of vertices) {
+    place(control, ...point(id));
+    control.lastElementChild.hidden = !traditional;
+    control.classList.toggle('active', currentNode === id);
+    control.classList.toggle('related', selected.some(l => l.from === id || l.to === id));
+    control.setAttribute('aria-pressed', currentNode === id);
+  }
+  for (const l of links) {
+    const [x,y] = point(l.from), [a,b] = point(l.to);
+    const active = selected.includes(l);
+    const dim = selected.length && !active;
+    const control = edges.get(l.id);
+    control.classList.toggle('active', active);
+    control.classList.toggle('dim', Boolean(dim));
+    control.setAttribute('aria-pressed', state.type === 'link' && state.item === l);
+    const t = offsets[l.id] ?? .5;
+    place(control, x + (a-x)*t, y + (b-y)*t);
+    ctx.strokeStyle = active ? '#f3d496' : dim ? '#62868172' : '#8db7ae';
+    ctx.lineWidth = active ? 2.6 : 1.4;
+    ctx.beginPath();
+    ctx.moveTo(x,y);
+    ctx.lineTo(a,b);
+    ctx.stroke();
+  }
+}
+new ResizeObserver(draw).observe(diagram);
+
+function heading(label, title, detail) {
+  panel.append(el('div', 'overline', label), el('h2', '', title));
+  if (detail) panel.append(el('p', '', detail));
+}
+function fields(entries) {
+  const list = el('dl','','');
+  for (const [label, value] of entries) list.append(el('dt','',label),el('dd','',value));
+  panel.append(list);
+}
+function tags(title, type, items) {
+  if (!items.length) return;
+  panel.append(el('h3','',title));
+  const group = el('div','tags','');
+  for (const item of items) group.append(button(item.name, '', choose(type,item)));
+  panel.append(group);
+}
+function rows(type, items, title) {
+  if (!items.length) return;
+  if (title) panel.append(el('h3','',title));
+  for (const item of items) {
+    const row = button('', 'row', choose(type, item));
+    if (type === 'link') row.append(el('span','index',item.id));
+    row.append(el('span','label',type === 'link' ? linkName(item) : item.name));
+    if (type === 'app') row.append(el('span','type',node(item.node).name));
+    row.append(el('span','arrow','›'));
+    panel.append(row);
+  }
+}
+function back(type) {
+  panel.append(button('‹ ' + collections[type], 'breadcrumb', () => open(type)));
+}
+function details(n) {
+  const pivot = n.id === 0;
+  const members = apps.filter(a => a.node === n.id);
+  const label = pivot ? 'Pivot' : 'Fonction';
+  heading(traditional ? label + ' · ' + n.traditional + ' · ' + n.meaning : label, n.name, n.description);
+  panel.append(el('p','question',n.question),el('p','meta',n.limit));
+  tags('Applications associées', 'app', members);
+  if (pivot) {
+    rows('route', routes.filter(r => r.pivot), 'Parcours liés au pivot');
+  } else {
+    rows('link', selected, 'Relations');
+  }
+  rows('case', cases.filter(c => c.steps.some(s => s.node === n.id)), 'Cas d’usage');
+}
+function relation(l) {
+  heading('Relation ' + l.id, linkName(l), l.description);
+  const status = {
+    Cible: 'Capacité décrite dans les documents de kOA.',
+    Hypothèse: 'Relation proposée pour l’analyse.',
+    Mixte: 'Transfert documenté et boucle de retour proposée.'
+  };
+  panel.append(el('p','question',l.question),el('p','meta',l.source + ' · ' + status[l.source.split(' · ')[0]]));
+  tags('Fonctions reliées','node',[node(l.from), node(l.to)]);
+  rows('route',routes.filter(r => r.links.includes(l.id)), 'Parcours associés');
+  rows('case',cases.filter(c => c.links.includes(l.id)), 'Cas d’usage');
+}
+function application(a) {
+  back('apps');
+  heading('Application',a.name,a.description);
+  tags('Fonction principale','node',[node(a.node)]);
+  fields([['Entrée',a.input],['Contribution',a.contribution],['Limite',a.limit],['Destination',a.destination]]);
+  rows('case',cases.filter(c => c.apps.includes(a.name)), 'Cas d’usage');
+}
+function route(r) {
+  back('routes');
+  heading('Parcours',r.name);
+  fields([['Entrée',r.input],['Règle de décision',r.rule],['Résultat',r.output]]);
+  if (r.pivot) tags('Pivot','node',[node(0)]);
+  rows('link',selected,'Relations mobilisées');
+  rows('case',cases.filter(c => c.links.some(id => r.links.includes(id))), 'Cas partageant une relation');
+}
+function scenario(c, index) {
+  back('cases');
+  heading('Cas d’usage', c.name, c.summary);
+  const step = c.steps[index];
+  const pager = el('div','pager','');
+  const prev = button('‹ Précédent','',()=>open('case',c.name,index-1));
+  const next = button('Suivant ›','',()=>open('case',c.name,index+1));
+  prev.disabled = index === 0;
+  next.disabled = index === c.steps.length-1;
+  pager.append(prev,el('span','','Étape ' + (index+1) + ' / ' + c.steps.length),next);
+  panel.append(pager,el('h3','',step.name),el('p','',step.description));
+  tags('À cette étape','node',[node(step.node)]);
+  tags('Applications du cas','app',c.apps.map(name => apps.find(a => a.name === name)));
+  rows('link',selected,'Relations du cas');
+}
+function catalog(type) {
+  heading('Répertoire',collections[type]);
+  if (type === 'apps') {
+    const selector = el('select','','');
+    selector.setAttribute('aria-label','Filtrer par fonction');
+    selector.add(new Option('Toutes les fonctions',''));
+    for (const n of nodes) selector.add(new Option(n.name,n.id));
+    selector.value = filter;
+    selector.onchange = () => { filter = selector.value; render(); };
+    panel.append(selector);
+    rows('app',apps.filter(a => !filter || String(a.node) === filter));
+  } else if (type === 'routes') {
+    rows('route',routes);
+  } else {
+    rows('case',cases);
+  }
+}
+const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('’',"'");
+function results(query) {
+  heading('Recherche',query);
+  const term = normalize(query);
+  const groups = Object.entries(views).map(([type, items]) => {
+    const matches = items.filter(item => {
+      const fields = [item.name, item.description, item.summary, item.traditional, item.meaning];
+      if (type === 'link') fields.push(linkName(item), item.id, item.source, item.question);
+      if (type === 'app') fields.push(node(item.node).name, item.contribution);
+      if (type === 'route') fields.push(item.rule, item.output);
+      return normalize(fields.join(' ')).includes(term);
+    });
+    return [type, matches];
+  });
+  if (!groups.some(([,items]) => items.length)) panel.append(el('p','meta','Aucun résultat. Essaie un autre terme.'));
+  for (const [type, matches] of groups) rows(type, matches, labels[type]);
+}
+function render() {
+  const [type, id, step] = location.hash.slice(1).split('/');
+  const item = Object.hasOwn(views,type) && views[type].find(x => encodeURIComponent(key(type,x)) === id);
+  state = item ? {type, item} : Object.hasOwn(collections,type) ? {type} : {type:'node',item:node(6)};
+  const index = state.type === 'case' && state.item.steps[step] ? Number(step) : 0;
+  const query = search.value.trim();
+  const tab = {link:'node',route:'routes',case:'cases',app:'apps'}[state.type] ?? state.type;
+  for (const control of document.querySelectorAll('nav button')) {
+    if (!query && tab === control.dataset.view) control.setAttribute('aria-current','page');
+    else control.removeAttribute('aria-current');
+  }
+  panel.replaceChildren();
+  panel.scrollTop = 0;
+  selected = [];
+  currentNode = undefined;
+  const value = state.item;
+  if (query) results(query);
+  else if (!value) catalog(state.type);
+  else if (state.type === 'node') {
+    currentNode = value.id;
+    selected = links.filter(l => l.from === value.id || l.to === value.id);
+    details(value);
+  } else if (state.type === 'link') {
+    selected = [value];
+    relation(value);
+  } else if (state.type === 'app') {
+    currentNode = value.node;
+    application(value);
+  } else {
+    selected = value.links.map(id => links.find(l => l.id === id));
+    if (state.type === 'case') {
+      currentNode = value.steps[index].node;
+      scenario(value,index);
+    } else {
+      if (value.pivot) currentNode = 0;
+      route(value);
+    }
+  }
+  draw();
+}
+classic.onclick = () => {
+  traditional = !traditional;
+  classic.setAttribute('aria-pressed',traditional);
+  render();
+};
+for (const control of document.querySelectorAll('nav button')) {
+  control.onclick = () => {
+    filter = '';
+    open(control.dataset.view,control.dataset.view === 'node' ? currentNode ?? 6 : undefined);
+  };
+}
+search.oninput = render;
+search.onkeydown = event => {
+  if (event.key === 'Enter') {
+    const first = panel.querySelector('.row');
+    if (first && panel.querySelectorAll('.row').length === 1) first.click();
+    else panel.scrollIntoView({block:'start'});
+  }
+};
+window.onpopstate = () => {
+  search.value = '';
+  render();
+};
+render();
+
+</script>
+</body>
+</html>

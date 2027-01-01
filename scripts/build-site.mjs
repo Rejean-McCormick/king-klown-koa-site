@@ -18,6 +18,7 @@ const publicFiles = [
   "assets/king-klown-atelier.webp",
   "assets/ksm-news-evidence.png",
   "assets/ksm-ekole.png",
+  "demos/explorateur.html",
   "demos/workflow-studio.html",
   "demos/wormhole.html",
 ];

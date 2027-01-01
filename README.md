@@ -16,9 +16,9 @@ King Klown présente le **kOA Digital Ecosystem**, un ensemble d’outils pour v
 
 ### Visiter hors ligne
 
-Ouvrez [index.html](index.html) pour le français ou [en.html](en.html) pour l’anglais directement dans un navigateur. Les scènes, le catalogue et les deux démos incluses fonctionnent hors ligne avec JavaScript activé. Les liens vers la documentation et les validations publiques nécessitent Internet.
+Ouvrez [index.html](index.html) pour le français ou [en.html](en.html) pour l’anglais directement dans un navigateur. Les scènes, le catalogue et les trois démos incluses fonctionnent hors ligne avec JavaScript activé. Les liens vers la documentation et les validations publiques nécessitent Internet.
 
-Les scènes et leurs données sont fictives. Les fiches du catalogue précisent la portée des capacités présentées. [Workflow Studio](demos/workflow-studio.html) permet de jouer un rôle et de gérer un imprévu. Ses exercices détaillés sont en anglais. [Wormhole](demos/wormhole.html) montre comment changer de contexte puis retrouver sa note.
+Les scènes et leurs données sont fictives. Les fiches du catalogue précisent la portée des capacités présentées. [L’explorateur de l’architecture relationnelle](demos/explorateur.html#link/11) ouvre la relation entre le mandat et l’exploration. [Workflow Studio](demos/workflow-studio.html) permet de jouer un rôle et de gérer un imprévu. Ses exercices détaillés sont en anglais. [Wormhole](demos/wormhole.html) montre comment changer de contexte puis retrouver sa note.
 
 ### Illustration
 
@@ -38,9 +38,9 @@ King Klown introduces the **kOA Digital Ecosystem**, a collection of tools that 
 
 ### Visit offline
 
-Open [en.html](en.html) for English or [index.html](index.html) for French directly in your browser. The scenarios, catalogue, and two bundled demos work offline with JavaScript enabled. Links to public documentation and validation results require an internet connection.
+Open [en.html](en.html) for English or [index.html](index.html) for French directly in your browser. The scenarios, catalogue, and three bundled demos work offline with JavaScript enabled. Links to public documentation and validation results require an internet connection.
 
-The scenarios and their data are fictional. Each catalogue entry describes the scope of the capability it presents. [Workflow Studio](demos/workflow-studio.html) lets you take on a role and respond to an unexpected change. Its detailed exercises are in English. [Wormhole](demos/wormhole.html) shows how to switch contexts and find your note again.
+The scenarios and their data are fictional. Each catalogue entry describes the scope of the capability it presents. [The relational architecture explorer](demos/explorateur.html#link/11) opens the link between mandate and exploration in French. [Workflow Studio](demos/workflow-studio.html) lets you take on a role and respond to an unexpected change. Its detailed exercises are in English. [Wormhole](demos/wormhole.html) shows how to switch contexts and find your note again.
 
 ### Illustration
 

@@ -78,6 +78,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; margin: 0; letter-
 .ornament { color: var(--gold); font: normal .95rem var(--sans); }
 .caption-rule { width: 35px; height: 1px; background: var(--gold); opacity: .8; }
 
+.cycle-actions { display: flex; flex-wrap: wrap; gap: 11px; }
 .cycle { background: var(--white); border-block: 1px solid var(--line); }
 .cycle-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 23px; padding: 0; list-style: none; border-block: 1px solid var(--line); }
 .cycle-list li { padding: 22px clamp(13px, 2vw, 25px); }
