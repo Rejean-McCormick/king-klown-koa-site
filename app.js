@@ -177,8 +177,5 @@ for (const id of ["all", ...categories.map((category) => category.id)]) {
   filterRow.append(button);
 }
 
-search.addEventListener("input", () => {
-  activeFilter = "all";
-  renderTools();
-});
+search.addEventListener("input", renderTools);
 renderTools();

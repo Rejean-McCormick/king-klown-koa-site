@@ -80,7 +80,7 @@ export default function MythosPage() {
       </div>
 
       {/* MODULE GRID */}
-      <section className="grid md:grid-cols-2 gap-8 mb-8">
+      <section className="grid md:grid-cols-2 gap-8 mb-20">
         {MYTHOS_MODULES.map((mod) => (
           <a
             key={mod.title}
@@ -106,13 +106,6 @@ export default function MythosPage() {
           </a>
         ))}
       </section>
-
-      <p className="mb-10 text-[var(--muted)]">
-        Pour prolonger la lecture, découvrez
-        {" "}<a href="/koali/mythos/communs-vivants/" className="font-semibold">
-          Les communs vivants
-        </a>, une réflexion sur l’Éthérisme et kOA.
-      </p>
 
       {/* NAVIGATION FOOTER */}
       <div className="flex justify-between pt-10 border-t border-slate-200">

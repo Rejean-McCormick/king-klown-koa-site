@@ -224,7 +224,7 @@
 }
 
 .paths p,
-:is(.garden, .garden-notes) p:not(.eyebrow) {
+.garden p:not(.eyebrow) {
   color: var(--muted);
   font-weight: 400;
   line-height: 1.65;
@@ -253,7 +253,7 @@
   margin: .4em 0;
 }
 
-:is(.garden, .garden-notes) a {
+.garden a {
   display: inline-flex;
   align-items: center;
   gap: .5rem;
@@ -263,15 +263,15 @@
   margin-top: .5rem;
 }
 
-:is(.garden, .garden-notes) details {
+.garden details {
   border-top: 1px solid var(--line);
 }
 
-:is(.garden, .garden-notes) details:last-child {
+.garden details:last-child {
   border-bottom: 1px solid var(--line);
 }
 
-:is(.garden, .garden-notes) summary {
+.garden summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -283,26 +283,26 @@
   list-style: none;
 }
 
-:is(.garden, .garden-notes) summary::-webkit-details-marker {
+.garden summary::-webkit-details-marker {
   display: none;
 }
 
-:is(.garden, .garden-notes) summary::after {
+.garden summary::after {
   content: "+";
   color: var(--teal-dark);
   font-size: 1.4rem;
   font-weight: 400;
 }
 
-:is(.garden, .garden-notes) details[open] summary::after {
+.garden details[open] summary::after {
   content: "−";
 }
 
-:is(.garden, .garden-notes) details p + p {
+.garden details p + p {
   margin-top: .75rem;
 }
 
-:is(.garden, .garden-notes) details a {
+.garden details a {
   margin-bottom: .6rem;
 }
 

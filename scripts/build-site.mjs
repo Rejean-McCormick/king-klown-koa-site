@@ -8,6 +8,9 @@ const output = join(root, "dist");
 const publicFiles = [
   "index.html",
   "en.html",
+  "etherisme.html",
+  "etherism.html",
+  "etherisme.css",
   "style.css",
   "app.js",
   "catalogue.js",

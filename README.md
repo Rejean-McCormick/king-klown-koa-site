@@ -6,6 +6,10 @@
 
 King Klown présente le **kOA Digital Ecosystem**, un ensemble d’outils pour vérifier l’information, prendre des décisions en groupe, suivre le travail qui en découle et garder une trace des résultats. Le site propose un catalogue consultable des **24 capacités cibles** décrites dans le [dépôt de coordination kOA](https://github.com/Rejean-McCormick/kOA-Digital-Ecosystem/blob/main/docs/target/functional-chains/README.md).
 
+### L’Éthérisme cosmique
+
+[Éthérisme cosmique](etherisme.html) présente la religion personnelle de Réjean McCormick, son fondateur et seul membre autorisé. Cette lecture fait partie de l’univers de King Klown.
+
 ### Cinq scènes à essayer
 
 1. **Suivre une décision**. Vérifier si la salle de la bibliothèque est réservée en suivant le dossier de Konnaxion à Orgo.
@@ -27,6 +31,10 @@ Le [portrait d’accueil](assets/king-klown-atelier.webp) montre King Klown et s
 ## English
 
 King Klown introduces the **kOA Digital Ecosystem**, a collection of tools that help teams check information, make decisions together, track the work that follows, and keep a record of the outcome. The site includes a searchable catalogue of the **24 target capabilities** described in the [kOA coordination repository](https://github.com/Rejean-McCormick/kOA-Digital-Ecosystem/blob/main/docs/target/functional-chains/README.md).
+
+### Cosmic Etherism
+
+[Cosmic Etherism](etherism.html) introduces the personal religion of Réjean McCormick, its founder and only permitted member. This reading is part of King Klown’s universe.
 
 ### Five scenarios to try
 

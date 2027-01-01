@@ -4,3 +4,8 @@
 
 [build.processing.html]
   pretty_urls = false
+
+[[redirects]]
+  from = "/koali/mythos/communs-vivants/"
+  to = "/etherisme.html"
+  status = 301

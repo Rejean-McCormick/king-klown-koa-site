@@ -44,7 +44,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex="0"]:focus
 .brand > span { font-family: var(--serif); font-size: 29px; line-height: .92; letter-spacing: -.06em; font-weight: 700; }
 .brand small { display: block; font: 650 10px/1.1 var(--sans); letter-spacing: .095em; text-transform: uppercase; margin-top: 5px; }
 .site-header nav, .site-footer nav { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(17px, 3.1vw, 43px); }
-.site-header nav { margin-left: auto; }
+.site-header nav { margin-left: auto; gap: clamp(14px, 2vw, 32px); }
 .site-header nav a, .site-footer nav a { text-decoration: none; font-size: .88rem; font-weight: 680; }
 .site-header nav a:hover, .site-footer nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .site-header .nav-cta { background: var(--stage); color: white; padding: .62rem .92rem; border-radius: 5px; }
@@ -187,7 +187,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; margin: 0; letter-
   .site-header nav { gap: 11px; }
   .site-header nav a { font-size: .8rem; }
   .site-header .nav-cta { padding: .5rem .6rem; }
-  .nav-cta span { display: none; }
+  .site-header .nav-cta { display: none; }
   .hero { padding: 25px 0 30px; }
   .hero-grid { grid-template-columns: 1fr; gap: 23px; }
   .hero-copy { padding: 7px 0 0; }
@@ -212,16 +212,17 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; margin: 0; letter-
   .site-footer nav { gap: 12px 20px; }
 }
 
-@media (max-width: 580px) {
+@media (max-width: 960px) {
   .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 12px; padding-block: 10px; }
   .header-inner > nav { grid-area: 2 / 1 / 3 / 3; margin: 0; gap: 8px 17px; }
+  .header-inner > nav a { display: inline-flex; align-items: center; min-height: 40px; }
   .header-inner > .language-switch { grid-area: 1 / 2; }
 }
 
 @media (max-width: 420px) {
   .brand { gap: 7px; }
   .brand img { width: 32px; height: 32px; }
-  .brand > span { font-size: 26px; }
+  .brand > span { font-size: clamp(21px, 6.4vw, 26px); }
   .brand small { font-size: 8px; }
   .site-header nav { gap: 8px; }
   .hero-actions { gap: 7px; }

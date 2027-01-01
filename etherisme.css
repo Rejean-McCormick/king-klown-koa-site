@@ -1,0 +1,150 @@
+.cosmic .site-header nav [aria-current="page"] {
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+.cosmos {
+  color: #fcf8ee;
+  background: radial-gradient(ellipse at 74% 52%, #17434b, transparent 50%), #0b202b;
+  overflow: hidden;
+}
+
+.cosmos-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 5%;
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+.cosmos .eyebrow,
+.cosmos h1 em,
+.read-on {
+  color: #f3d496;
+}
+
+.cosmos h1 {
+  font-size: clamp(3.2rem, 6.8vw, 6.4rem);
+  margin: .25em 0 .32em;
+}
+
+.cosmos h1 em {
+  display: block;
+  font-weight: inherit;
+}
+
+.cosmos-lead,
+.precept {
+  max-width: 49ch;
+  color: #e1e9e8;
+  font-size: clamp(1.05rem, 1.45vw, 1.22rem);
+}
+
+.precept {
+  padding-left: 1.2rem;
+  border-left: 2px solid var(--gold);
+  margin-block: 1.6rem;
+}
+
+.precept strong {
+  color: #fff8e9;
+  font-weight: 650;
+}
+
+.read-on {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .7rem;
+  text-underline-offset: .3em;
+}
+
+.cosmos a:focus-visible {
+  outline-color: #f3d496;
+}
+
+.orbit {
+  width: min(90%, 26rem);
+  aspect-ratio: 1;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  position: relative;
+  border: 1px solid #dcbc87;
+  border-radius: 50%;
+  color: #f3d496;
+  font: italic clamp(6rem, 12vw, 11rem)/1 var(--serif);
+  background: radial-gradient(circle, #2e6a6c66, transparent 66%);
+  box-shadow: 0 0 0 .08em #10313b, 0 0 0 calc(.08em + 1px) #dab7756b;
+}
+
+.orbit::before,
+.orbit::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid #dcbc8799;
+  inset: -12% 32%;
+  transform: rotate(49deg);
+}
+
+.orbit::after {
+  transform: rotate(-49deg);
+}
+
+.orbit span {
+  position: relative;
+  z-index: 1;
+  background: radial-gradient(circle, #19434a 30%, transparent 71%);
+  padding: .22em .35em;
+}
+
+.reflection {
+  max-width: 42rem;
+  padding-block: clamp(3rem, 6vw, 5rem);
+  font-size: clamp(1.06rem, 1.45vw, 1.18rem);
+  line-height: 1.75;
+}
+
+.reflection h2 {
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: .55em;
+}
+
+.reflection section + section {
+  margin-top: 2.6rem;
+  padding-top: 2.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.reflection p + p {
+  margin-top: 1.2em;
+}
+
+.signature {
+  font: italic 1.5rem var(--serif);
+  color: var(--teal-dark);
+}
+
+.cosmic .footer-inner a {
+  text-underline-offset: .25em;
+}
+
+@media (max-width: 760px) {
+  .cosmos-inner {
+    grid-template-columns: 1fr;
+    padding-block: 2.5rem 3rem;
+    gap: 2.75rem;
+  }
+
+  .cosmos h1 {
+    font-size: clamp(2.85rem, 13vw, 4.75rem);
+  }
+
+  .orbit {
+    width: min(52vw, 14rem);
+    font-size: 5.5rem;
+  }
+}
