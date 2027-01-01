@@ -181,7 +181,7 @@ window.koaCatalogue = [
       {
         titre: "Garder une trace des vérifications",
         resultat: "Retrouvez ce qui a été examiné, sur quelle version et à quelle date.",
-        outils: ["kOADiag", "kOA-Audit", "Diagnostics des applications"],
+        outils: ["kOA-Diag", "kOA-Audit", "Diagnostics des applications"],
         fc: "FC-18",
       },
       {

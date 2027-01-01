@@ -181,7 +181,7 @@ window.koaCatalogue = [
       {
         titre: "Keep a record of what was checked",
         resultat: "Find out what was reviewed, which version was checked, and when.",
-        outils: ["kOADiag", "kOA-Audit", "Application diagnostics"],
+        outils: ["kOA-Diag", "kOA-Audit", "Application diagnostics"],
         fc: "FC-18",
       },
       {
