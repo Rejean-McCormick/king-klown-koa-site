@@ -17,15 +17,15 @@ const GUIDES = [
   {
     title: "FAQ",
     subtitle: "Questions Fréquentes",
-    desc: "Les réponses aux doutes les plus courants sur le fonctionnement de la tribu.",
+    desc: "Le rôle de l’IA, la place des personnes et les premiers gestes à essayer.",
     href: "/koali/reperes/faq/",
     icon: <HelpCircle className="w-6 h-6 text-purple-600" />,
     color: "bg-purple-50 border-purple-200"
   },
   {
-    title: "Pont Technique",
+    title: "Du récit à la technique",
     subtitle: "Pour les Développeurs",
-    desc: "Documentation sur les modèles de données, les APIs et l'architecture logicielle.",
+    desc: "Les métaphores de Koali et les documents de référence des systèmes kOA.",
     href: "/koali/reperes/pont-technique/",
     icon: <Terminal className="w-6 h-6 text-slate-600" />,
     color: "bg-slate-50 border-slate-200"
@@ -43,7 +43,7 @@ export default function ReperesHubPage() {
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-slate-900">Repères</h1>
         </div>
         <p className="text-xl text-slate-600 max-w-3xl leading-relaxed">
-          Naviguer dans un système complexe demande des cartes. Retrouvez ici les outils pour comprendre et contribuer.
+          Un terme vous intrigue ? Retrouvez sa définition et les projets kOA auxquels il fait référence.
         </p>
       </div>
 
@@ -60,6 +60,9 @@ export default function ReperesHubPage() {
           </a>
         ))}
       </div>
+      <nav className="mt-8" aria-label="Autres lectures">
+        <a href="/koali/parcours/">Parcours de lecture →</a>
+      </nav>
     </main>
   );
 }

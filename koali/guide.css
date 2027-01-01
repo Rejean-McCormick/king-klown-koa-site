@@ -2,29 +2,389 @@
 @tailwind components;
 @tailwind utilities;
 
-.koali main { overflow-wrap: anywhere; }
-.koali-home { padding-block: clamp(2rem, 5vw, 4.5rem); }
-.koali-intro { display: grid; grid-template-columns: 1.25fr 1fr; gap: 5vw; align-items: center; }
-.koali-intro h1, .koali-guide h1 { color: var(--stage); font: 700 clamp(3.5rem, 8vw, 6rem)/1 var(--serif); }
-.koali-intro blockquote { margin-block: 1.5rem; font: 1.55rem/1.45 var(--serif); color: var(--teal-dark); }
-.koali-intro p, .koali-guide p { margin-block: 1rem; font-size: 1.06rem; }
-.koali-intro img { border-radius: 1rem; width: 100%; aspect-ratio: 5/4; object-fit: cover; }
-.koali-start { display: inline-block; color: white; background: var(--stage); padding: .85rem 1.3rem; margin-top: .75rem; border-radius: .4rem; font-weight: 650; }
-.koali-start:hover { background: var(--teal-dark); }
-.koali-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
-.koali-choices a { border: 1px solid var(--line); padding: 1.5rem; border-radius: .6rem; background: var(--white); }
-.koali-choices a:hover { border-color: var(--teal); }
-.koali-choices h2, .koali-guide h2 { font: bold 1.5rem/1.2 var(--serif); margin-bottom: .6rem; }
-.koali-choices p { color: var(--muted); }
-.koali-guide h2 { margin-top: 2rem; }
-.koali-guide a, .koali-footer a { color: var(--teal-dark); text-decoration: underline; text-underline-offset: .2em; }
-.koali-guide li { margin-block: .5rem; }
+.book {
+  --koa-line: var(--line);
+  --koa-text: var(--ink);
+  --koa-muted: var(--muted);
+  --koa-focus: var(--teal-dark);
+  --koa-surface: var(--white);
+  margin-block: 1.5rem 3rem;
+  overflow-wrap: anywhere;
+}
 .koali-footer { padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
 .koali main pre, .koali main table { max-width: 100%; overflow-x: auto; }
 .koali main table { display: block; }
 @media (max-width: 800px) {
-  .koali-intro, .koali-choices { grid-template-columns: 1fr; }
-  .koali-intro img { aspect-ratio: 16/10; }
   .koali .header-inner { flex-wrap: wrap; padding: 1rem 0; gap: 1rem; }
   .koali .header-inner nav { width: 100%; gap: 1rem; }
+}
+
+.book {
+  color: var(--ink);
+}
+
+.book a {
+  text-decoration: none;
+}
+
+.book a:hover {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.book nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.5rem;
+}
+
+.book nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--teal-dark);
+  font-weight: 600;
+}
+
+.book .chapters {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.chapters a[aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+.book main:not(.guide) {
+  padding-top: 2.5rem;
+}
+
+.book main:not(.guide) > header,
+.book main:not(.guide) > div:first-child {
+  margin-bottom: 2.5rem;
+}
+
+.book main :is(h1, h2) {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+
+.book main:not(.guide) h1 {
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+}
+
+.book main:not(.guide) a {
+  color: var(--teal-dark);
+}
+
+.book main:not(.guide) a:has(h3) {
+  color: inherit;
+}
+
+.book main:not(.guide) > div:last-child {
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.book main:not(.guide) p {
+  line-height: 1.65;
+}
+
+.book main:not(.guide) .text-sm {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.book main:not(.guide) .rounded-2xl,
+.book main:not(.guide) .rounded-xl {
+  border-radius: .75rem;
+  box-shadow: none;
+}
+
+.book .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: .75rem;
+  background: #04272a;
+  color: #fff9e9;
+  display: flex;
+  align-items: center;
+  min-height: min(45vw, 34rem);
+}
+
+.book .hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  object-fit: cover;
+  object-position: 70% center;
+}
+
+.book .copy {
+  width: 46%;
+  padding: 3rem 0 3rem 5%;
+}
+
+.eyebrow {
+  color: var(--teal-dark);
+  font-size: .8rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+
+.book .hero .eyebrow {
+  color: #f2cd86;
+}
+
+.book .guide h1 {
+  color: inherit;
+  font-size: clamp(4.4rem, 8vw, 7.25rem);
+  line-height: 1;
+  margin: .12em 0 .2em;
+}
+
+.lead {
+  max-width: 36ch;
+  font-size: clamp(1.08rem, 1.55vw, 1.35rem);
+  line-height: 1.5;
+}
+
+.book .hero .start {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  margin-top: 1.7rem;
+  padding: .75rem 1.25rem;
+  border-radius: .4rem;
+  background: #f2cd86;
+  color: #082d30;
+  font-weight: 650;
+}
+
+.book .hero .start:hover {
+  background: #ffe6b6;
+  text-decoration: none;
+}
+
+.book .hero .start:focus-visible {
+  outline-color: white;
+}
+
+.guide .paths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  padding: 2.5rem 0;
+}
+
+.book .paths a {
+  display: block;
+  min-height: auto;
+  padding: .25rem 2.25rem;
+}
+
+.paths a:first-child {
+  padding-left: 1rem;
+}
+
+.paths a:last-child {
+  padding-right: 1rem;
+}
+
+.paths a + a {
+  border-left: 1px solid var(--line);
+}
+
+.paths a:hover {
+  text-decoration: none;
+}
+
+.book .paths a:hover h2 {
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.book .paths h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  color: var(--ink);
+  margin: .55rem 0;
+  font-size: clamp(1.7rem, 2.4vw, 2.2rem);
+}
+
+.paths p,
+.garden p:not(.eyebrow) {
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.paths small {
+  display: block;
+  margin-top: .6rem;
+  font-size: .86rem;
+}
+
+.garden {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 6%;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  padding: clamp(1.3rem, 4vw, 3.5rem);
+  scroll-margin-top: 6rem;
+}
+
+.book .garden h2 {
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  line-height: 1.12;
+  margin: .4em 0;
+}
+
+.garden a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  min-height: 44px;
+  margin-top: .5rem;
+}
+
+.garden details {
+  border-top: 1px solid var(--line);
+}
+
+.garden details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.garden summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  gap: .5rem;
+  padding: 1rem 0;
+  font-weight: 600;
+  font-size: 1.125rem;
+  list-style: none;
+}
+
+.garden summary::-webkit-details-marker {
+  display: none;
+}
+
+.garden summary::after {
+  content: "+";
+  color: var(--teal-dark);
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+.garden details[open] summary::after {
+  content: "−";
+}
+
+.garden details p + p {
+  margin-top: .75rem;
+}
+
+.garden details a {
+  margin-bottom: .6rem;
+}
+
+.guide .more {
+  margin-top: 1.5rem;
+  justify-content: center;
+}
+
+
+
+
+@media (max-width: 960px) {
+  .book .copy {
+    width: 50%;
+  }
+
+  .book .hero img {
+    object-position: 60% center;
+    mask-image: linear-gradient(to right, transparent 32%, black 57%);
+  }
+
+  .book .paths a {
+    padding-inline: 1.25rem;
+  }
+}
+
+@media (max-width: 760px) {
+
+  .book main:not(.guide) {
+    padding-inline: .25rem;
+  }
+
+  .book .hero {
+    display: block;
+  }
+
+  .book .hero img {
+    position: relative !important;
+    height: auto !important;
+    aspect-ratio: 1.25;
+    object-position: right;
+    mask-image: linear-gradient(black 78%, transparent);
+  }
+
+  .book .copy {
+    width: 100%;
+    padding: 0 1.4rem 1.8rem;
+  }
+
+  .book .guide h1 {
+    font-size: clamp(3.3rem, 15vw, 5rem);
+  }
+
+  .guide .paths,
+  .garden {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .guide .paths {
+    padding: .5rem 0;
+  }
+
+  .book .paths a,
+  .paths a:first-child,
+  .paths a:last-child {
+    padding: 1.3rem .4rem;
+  }
+
+  .paths a + a {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .garden > div:first-child {
+    margin-bottom: 1rem;
+  }
+
+  .guide .more {
+    justify-content: start;
+  }
+
+  .book .chapters {
+    gap: 0 1rem;
+  }
 }

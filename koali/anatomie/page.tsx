@@ -1,140 +1,89 @@
-import {
-  Shield,
-  Ear,
-  BrainCircuit,
-  Mic2,
-  BookOpen,
-  Heart,
-  ArrowRight
-} from 'lucide-react';
+import { ArrowRight, BrainCircuit, Ear, Gem, Shield, Heart, Mic2 } from "lucide-react";
 
 export const metadata = {
-  title: "Anatomie de Koali",
-  description: "Carte anatomique : Corps, Sens, Esprit, Mémoire, Voix et Âme.",
+  title: "Anatomie de Koali — kOA",
+  description: "Les organes de Koali et les responsabilités des systèmes qu’ils représentent.",
 };
 
-const ORGANS = [
+const organs = [
   {
-    category: "Infrastructure (Le Squelette)",
-    items: [
-      {
-        name: "Orgo",
-        role: "Le Corps",
-        desc: "Système fermé, peau hermétique et homéostasie. Il gère l'exécution et la survie.",
-        href: "/koali/anatomie/corps/orgo/",
-        icon: <Shield className="w-6 h-6 text-emerald-600" />,
-        color: "bg-emerald-50 border-emerald-100"
-      },
-      {
-        name: "Architect",
-        role: "La Voix",
-        desc: "Le larynx algorithmique. Il transforme le mesh sémantique en phrases linéaires.",
-        href: "/koali/anatomie/voix/architect/",
-        icon: <Mic2 className="w-6 h-6 text-blue-600" />,
-        color: "bg-blue-50 border-blue-100"
-      }
-    ]
+    name: "SenTient",
+    role: "Les oreilles",
+    description: "Une phrase peut avoir plusieurs sens. SenTient explore comment proposer des interprétations à examiner.",
+    href: "/koali/anatomie/sens/sentient/",
+    icon: Ear,
   },
   {
-    category: "Sens (L'Interface)",
-    items: [
-      {
-        name: "SenTient",
-        role: "Les Oreilles",
-        desc: "Système immunitaire du langage. Il filtre, déconstruit et nettoie l'entrée.",
-        href: "/koali/anatomie/sens/sentient/",
-        icon: <Ear className="w-6 h-6 text-amber-600" />,
-        color: "bg-amber-50 border-amber-100"
-      }
-    ]
+    name: "Konnaxion",
+    role: "Le parlement",
+    description: "Les participants confrontent leurs arguments, décident selon leurs règles et gardent une trace du choix.",
+    href: "/koali/anatomie/esprit/konnaxion/",
+    icon: BrainCircuit,
   },
   {
-    category: "Cognition (Le Cerveau)",
-    items: [
-      {
-        name: "Konnaxion",
-        role: "L'Esprit Social",
-        desc: "Le parlement intérieur. Apprendre, débattre, pondérer et juger.",
-        href: "/koali/anatomie/esprit/konnaxion/",
-        icon: <BrainCircuit className="w-6 h-6 text-purple-600" />,
-        color: "bg-purple-50 border-purple-100"
-      },
-      {
-        name: "Kristal",
-        role: "La Connaissance",
-        desc: "États, sources et traces : la connaissance reste consultable et vérifiable.",
-        href: "https://www.initkoa.org/technology/kristal",
-        icon: <BookOpen className="w-6 h-6 text-indigo-600" />,
-        color: "bg-indigo-50 border-indigo-100"
-      },
-      {
-        name: "SwarmCraft",
-        role: "La mémoire narrative",
-        desc: "Suivre la continuité d’un récit, de son intention aux scènes qui le composent.",
-        href: "/koali/anatomie/memoire/swarmcraft/",
-        icon: <BookOpen className="w-6 h-6 text-emerald-600" />,
-        color: "bg-emerald-50 border-emerald-100"
-      },
-      {
-        name: "Âme Artificielle",
-        role: "La Personnalité",
-        desc: "Graphe psycho-causal : croyances, souvenirs, états affectifs et réactions simulées.",
-        href: "/koali/anatomie/ame/ame-artificielle/",
-        icon: <Heart className="w-6 h-6 text-rose-600" />,
-        color: "bg-rose-50 border-rose-100"
-      }
-    ]
-  }
+    name: "Orgo",
+    role: "Le corps",
+    description: "Qui fait quoi et pour quand ? Orgo organise les dossiers, les responsabilités et le suivi des tâches.",
+    href: "/koali/anatomie/corps/orgo/",
+    icon: Shield,
+  },
+  {
+    name: "Kristal",
+    role: "La mémoire",
+    description: "Une observation garde sa source, son contexte et son degré de validation. On peut la retrouver et la réexaminer.",
+    href: "https://www.initkoa.org/technology/kristal",
+    icon: Gem,
+  },
+  {
+    name: "SemantiK Architect",
+    role: "La voix",
+    description: "Comment raconter la même chose en plusieurs langues tout en préservant les nuances et les incertitudes ?",
+    href: "/koali/anatomie/voix/architect/",
+    icon: Mic2,
+  },
+  {
+    name: "SwarmCraft",
+    role: "La mémoire narrative",
+    description: "Comment garder la continuité d’un récit, de son intention aux scènes qui le composent ?",
+    href: "/koali/anatomie/memoire/swarmcraft/",
+    icon: Gem,
+  },
+  {
+    name: "Âme Artificielle",
+    role: "La vie intérieure",
+    description: "Une piste de recherche à part explore la simulation des croyances, des souvenirs et des réactions d’un personnage.",
+    href: "/koali/anatomie/ame/ame-artificielle/",
+    icon: Heart,
+  },
 ];
 
 export default function AnatomiePage() {
   return (
-    <main className="max-w-5xl mx-auto px-6 py-12">
-
-      {/* HEADER */}
-      <div className="mb-16 border-b border-gray-200 pb-8">
-        <h1 className="text-4xl font-serif font-bold text-slate-900 mb-4">Anatomie de Koali</h1>
-        <p className="text-xl text-slate-600 max-w-3xl leading-relaxed">
-          Ne lisez pas ceci comme une documentation technique. Lisez ceci comme un atlas médical.
-          Chaque module est un organe avec une fonction biologique précise.
+    <main className="max-w-5xl mx-auto px-2 py-12">
+      <header>
+        <h1>Anatomie de Koali</h1>
+        <p className="text-xl max-w-3xl mt-4">
+          Dans le récit, la communauté prend corps. Chaque organe évoque un rôle dans l’écosystème kOA.
+          Les personnes gardent le pouvoir de décider.
         </p>
-      </div>
-
-      {/* ORGANS LIST */}
-      <div className="space-y-16">
-        {ORGANS.map((section) => (
-          <section key={section.category}>
-            <h2 className="text-2xl font-bold text-slate-800 mb-6 border-b border-slate-100 pb-2">
-              {section.category}
-            </h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              {section.items.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className={`group block p-6 rounded-xl border transition-all duration-300 hover:shadow-md ${item.color}`}
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 bg-white rounded-lg shadow-sm">
-                        {item.icon}
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900">{item.name}</h3>
-                        <span className="text-xs font-bold uppercase tracking-wider opacity-60">{item.role}</span>
-                      </div>
-                    </div>
-                    <ArrowRight className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-1 text-slate-400 group-hover:text-slate-900" />
-                  </div>
-                  <p className="text-slate-700 text-sm leading-relaxed">
-                    {item.desc}
-                  </p>
-                </a>
-              ))}
+      </header>
+      <div className="grid md:grid-cols-2 gap-x-10">
+        {organs.map(({ name, role, description, href, icon: Icon }) => (
+          <a key={name} href={href} className="block border-t border-[var(--koa-line)] py-6">
+            <div className="flex items-center gap-3 text-[var(--koa-focus)]">
+              <Icon size={22} aria-hidden />
+              <span>{role}</span>
+              <ArrowRight className="ml-auto" size={20} aria-hidden />
             </div>
-          </section>
+            <h2 className="mt-3 mb-2">{name}{name === "Kristal" && " (EN)"}</h2>
+            <p className="text-[var(--koa-muted)]">{description}</p>
+          </a>
         ))}
       </div>
+      <nav className="border-t border-[var(--koa-line)] pt-5" aria-label="Pour approfondir">
+        <a href="/koali/reperes/pont-technique/">Du récit à la documentation →</a>
+        <a href="https://www.initkoa.org/fr/portfolio">Atlas des systèmes kOA →</a>
+      </nav>
     </main>
   );
 }

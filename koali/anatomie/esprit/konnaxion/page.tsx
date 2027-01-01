@@ -26,7 +26,7 @@ const CHAMBERS = [
     color: "bg-blue-50 border-blue-200"
   },
   {
-    title: "2. Ethikos (Le Doute)",
+    title: "2. ethiKos (Le Doute)",
     subtitle: "L'Espace du Tiraillement",
     desc: "Là où l'on hésite. Transformer le conflit en débats structurés (Korum) et consultations publiques.",
     href: "/koali/anatomie/esprit/konnaxion/ethikos/",
@@ -36,7 +36,7 @@ const CHAMBERS = [
   {
     title: "3. Kollective (Le Verdict)",
     subtitle: "Conscience & Jugement",
-    desc: "Là où l'on tranche. EkoH pèse la réputation et Smart Vote décide via consensus pondéré.",
+    desc: "Là où l'on tranche. EkoH pèse la réputation et SmartVote soutient les procédures de vote du groupe.",
     href: "/koali/anatomie/esprit/konnaxion/kollective/",
     icon: <Gavel className="w-6 h-6 text-amber-600" />,
     color: "bg-amber-50 border-amber-200"
@@ -61,9 +61,9 @@ const CHAMBERS = [
 
 const PSYCHE_FUNCTIONS = [
   { label: "Apprendre / Stocker", mapTo: "KonnectED" },
-  { label: "Douter / Débattre", mapTo: "Ethikos" },
+  { label: "Douter / Débattre", mapTo: "ethiKos" },
   { label: "Juger / Trancher", mapTo: "Kollective" },
-  { label: "Exécuter / Bâtir", mapTo: "KeenKonnect" },
+  { label: "Collaborer / Bâtir", mapTo: "KeenKonnect" },
   { label: "Relier / Aimer", mapTo: "Kreative" }
 ];
 
@@ -84,12 +84,12 @@ export default function KonnaxionHubPage() {
 
         <p className="text-xl text-slate-600 max-w-3xl leading-relaxed">
           Si Orgo est le corps, Konnaxion est la <strong>psyché</strong>.
-          C’est l’endroit où Koali ne réagit pas seulement par réflexe. Elle hésite, elle apprend, elle pèse le pour et le contre, elle agit et elle se souvient.
+          C’est l’endroit où Koali ne réagit pas seulement par réflexe. Les participants débattent et consignent leur décision. Dans le jardin, ils choisissent un essai de potager. Orgo prend ensuite en charge le suivi du travail.
         </p>
 
         <div className="mt-8 bg-purple-50 border-l-4 border-purple-500 p-6 rounded-r-lg">
           <strong className="block text-purple-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "La perception sans parlement devient panique. L’action sans mémoire devient répétition. Konnaxion est l'endroit où Koali devient responsable."

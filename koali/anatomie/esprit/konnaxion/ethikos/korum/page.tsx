@@ -42,9 +42,9 @@ const FEATURES = [
 ];
 
 const MODELS = [
-  "EthikosTopic (Le Sujet)",
-  "EthikosStance (La Position)",
-  "EthikosArgument (La Justification)"
+  "ethiKosTopic (Le Sujet)",
+  "ethiKosStance (La Position)",
+  "ethiKosArgument (La Justification)"
 ];
 
 export default function KorumPage() {
@@ -69,7 +69,7 @@ export default function KorumPage() {
 
         <div className="mt-8 bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg">
           <strong className="block text-blue-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "Entre le oui et le non, il y a l’humain. Korum protège cet espace."
@@ -84,7 +84,7 @@ export default function KorumPage() {
           <h2 className="text-2xl font-bold text-white">La Forge du Désaccord</h2>
         </div>
         <p className="mb-6 leading-relaxed">
-          Korum n'est pas le tribunal (ça c'est Smart Vote). Korum est l'espace de <strong>suspension</strong> avant le verdict. C'est là où l'on accepte de ne pas savoir encore, de changer d'avis, de nuancer sa position sans se trahir.
+          Korum n'est pas le tribunal (ça c'est SmartVote). Korum est l'espace de <strong>suspension</strong> avant le verdict. C'est là où l'on accepte de ne pas savoir encore, de changer d'avis, de nuancer sa position sans se trahir.
         </p>
         <div className="grid grid-cols-7 text-center text-xs font-mono font-bold mt-8 gap-1">
           <div className="p-2 bg-rose-900/50 text-rose-300 rounded">-3</div>
@@ -138,7 +138,7 @@ export default function KorumPage() {
       {/* NAVIGATION FOOTER */}
       <div className="flex justify-between pt-10 border-t border-slate-200 mt-12">
         <a href="/koali/anatomie/esprit/konnaxion/ethikos/" className="text-slate-500 hover:text-slate-900 font-medium flex items-center gap-2 transition-colors">
-          ← Retour à Ethikos
+          ← Retour à ethiKos
         </a>
         <a href="/koali/anatomie/esprit/konnaxion/ethikos/konsultations/" className="text-blue-600 hover:text-blue-800 font-bold flex items-center gap-2 transition-colors">
           Voir Konsultations (L'Appel) →

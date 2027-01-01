@@ -10,7 +10,7 @@ import {
 
 export const metadata = {
   title: "Kollective Intelligence — Conscience & Jugement",
-  description: "L'endroit où l'on tranche. EkoH (Conscience) et Smart Vote (Jugement).",
+  description: "L'endroit où l'on tranche. EkoH (Conscience) et SmartVote (Jugement).",
 };
 
 const ORGANS = [
@@ -23,9 +23,9 @@ const ORGANS = [
     color: "bg-amber-50 border-amber-200"
   },
   {
-    title: "Smart Vote (Le Jugement)",
+    title: "SmartVote (Le Jugement)",
     subtitle: "Décision & Consensus Pondéré",
-    desc: "Comment décider ? Smart Vote utilise le poids d'EkoH pour trancher. Il cherche le consensus qualifié, pas la tyrannie de la majorité.",
+    desc: "Comment décider ? SmartVote utilise le poids d'EkoH pour trancher. Il cherche le consensus qualifié, pas la tyrannie de la majorité.",
     href: "/koali/anatomie/esprit/konnaxion/kollective/smart-vote/",
     icon: <Vote className="w-6 h-6 text-indigo-600" />,
     color: "bg-indigo-50 border-indigo-200"
@@ -48,13 +48,13 @@ export default function KollectiveHubPage() {
         </div>
 
         <p className="text-xl text-slate-600 max-w-3xl leading-relaxed">
-          Après le savoir (KonnectED) et le débat (Ethikos), il faut bien finir par <strong>trancher</strong>.
+          Après le savoir (KonnectED) et le débat (ethiKos), il faut bien finir par <strong>trancher</strong>.
           Kollective Intelligence est le siège du verdict.
         </p>
 
         <div className="mt-8 bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg">
           <strong className="block text-indigo-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "Une décision sans conscience est une chute. Une conscience sans décision est une paralysie."
@@ -117,7 +117,7 @@ export default function KollectiveHubPage() {
           <li className="flex items-start gap-3">
             <Gavel className="w-5 h-5 text-indigo-500 mt-0.5" />
             <div>
-              <strong className="block text-white text-sm">L'Acte (Smart Vote)</strong>
+              <strong className="block text-white text-sm">L'Acte (SmartVote)</strong>
               <span className="text-slate-400 text-xs">"Je décide maintenant, avec le poids de ce savoir."</span>
             </div>
           </li>
@@ -127,7 +127,7 @@ export default function KollectiveHubPage() {
       {/* NAVIGATION FOOTER */}
       <div className="flex justify-between pt-10 border-t border-slate-200 mt-12">
         <a href="/koali/anatomie/esprit/konnaxion/ethikos/" className="text-slate-500 hover:text-slate-900 font-medium flex items-center gap-2 transition-colors">
-          ← Retour à Ethikos
+          ← Retour à ethiKos
         </a>
         <a href="/koali/anatomie/esprit/konnaxion/kollective/ekoh/" className="text-amber-600 hover:text-amber-800 font-bold flex items-center gap-2 transition-colors">
           Explorer EkoH (Conscience) →

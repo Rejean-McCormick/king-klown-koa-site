@@ -16,8 +16,8 @@ export const metadata = {
 const MYTHOS_MODULES = [
   {
     title: "King Klown",
-    subtitle: "Le Démiurge Masqué",
-    desc: "Il n'est pas la machine. Il est la main qui l'oriente vers l'humain. Comprendre la distinction entre l'outil et l'auteur.",
+    subtitle: "Le passeur masqué",
+    desc: "Comment mettre une idée en scène pour que chacun puisse l’éprouver ? King Klown prête son masque à l’expérience.",
     href: "/koali/mythos/king-klown/",
     icon: <Crown className="w-8 h-8 text-amber-600" />,
     color: "bg-amber-50 border-amber-200 hover:border-amber-400"
@@ -25,7 +25,7 @@ const MYTHOS_MODULES = [
   {
     title: "Prométhée",
     subtitle: "Le Feu Volé",
-    desc: "Le mythe fondateur : voler la puissance abstraite (la tech) pour la rendre habitable par l'humain (l'expérience).",
+    desc: "Le feu est aux humains. Au pied du rocher où Prométhée est enchaîné, King Klown lui pose la question de l’usage.",
     href: "/koali/mythos/promethee/",
     icon: <Flame className="w-8 h-8 text-orange-600" />,
     color: "bg-orange-50 border-orange-200 hover:border-orange-400"
@@ -41,7 +41,7 @@ const MYTHOS_MODULES = [
   {
     title: "Serments",
     subtitle: "Les Pactes",
-    desc: "Les promesses de King Klown : ne jamais mentir sur la mécanique, toujours revenir à l'expérience, éthique sans prêche.",
+    desc: "Le pacte de Koali. Dire la vérité sur la mécanique, préserver le mystère et revenir à l’expérience.",
     href: "/koali/mythos/serments/",
     icon: <Scroll className="w-8 h-8 text-emerald-600" />,
     color: "bg-emerald-50 border-emerald-200 hover:border-emerald-400"
@@ -71,7 +71,7 @@ export default function MythosPage() {
         <div className="mt-8 bg-slate-50 border-l-4 border-purple-600 p-6 rounded-r-lg">
           <div className="flex items-center gap-2 mb-2 text-purple-800 font-bold uppercase tracking-widest text-xs">
             <Sparkles className="w-4 h-4" />
-            Sceau de King Klown
+            Le fil du récit
           </div>
           <p className="text-slate-800 font-serif italic text-lg">
             "La vérité a besoin d’une forme. Sans forme, la vérité passe comme le vent."
@@ -109,8 +109,8 @@ export default function MythosPage() {
 
       {/* NAVIGATION FOOTER */}
       <div className="flex justify-between pt-10 border-t border-slate-200">
-        <a href="/koali/" className="text-slate-500 hover:text-slate-900 font-medium flex items-center gap-2 transition-colors">
-          ← Retour à l'Accueil Koali
+        <a href="/koali/original/" className="text-slate-500 hover:text-slate-900 font-medium flex items-center gap-2 transition-colors">
+          ← Retour à Koali
         </a>
         <a href="/koali/initiation/" className="text-purple-600 hover:text-purple-800 font-bold flex items-center gap-2 transition-colors">
           Commencer l'Initiation →

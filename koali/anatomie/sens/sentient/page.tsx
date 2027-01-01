@@ -14,7 +14,7 @@ import {
 
 export const metadata = {
   title: "SenTient — Les Oreilles & L'Immunité",
-  description: "Le système immunitaire du langage. Déconstruit le texte humain (linéaire) en concepts (mesh) sûrs et structurés.",
+  description: "Une piste de recherche sur l’interprétation du langage et la vérification des hypothèses.",
 };
 
 const PIPELINE_STEPS = [
@@ -35,7 +35,7 @@ const PIPELINE_STEPS = [
   },
   {
     step: "4. Mesh (Structure)",
-    desc: "Le mot devient un ID unique (Wikidata). Ce n'est plus du langage, c'est de la donnée pure.",
+    desc: "Les interprétations possibles restent liées à leur source pour que quelqu’un puisse les examiner.",
     icon: <Database className="w-6 h-6 text-emerald-500" />
   }
 ];
@@ -55,7 +55,7 @@ const LAYERS = [
   },
   {
     title: "Couche 3 : Le Greffier (État)",
-    desc: "Enregistrement auditable. Le 'sens' devient stable et exportable.",
+    desc: "Le témoignage, le contexte et les hypothèses restent consultables.",
     icon: <ShieldCheck className="w-5 h-5 text-slate-600" />,
     color: "bg-slate-50 border-slate-200"
   }
@@ -84,7 +84,7 @@ export default function SenTientPage() {
 
         <div className="mt-8 bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-lg">
           <strong className="block text-amber-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "Les mots ne sont pas des vérités. Les mots sont des vecteurs. SenTient est l'anticorps."
@@ -96,7 +96,7 @@ export default function SenTientPage() {
       <section className="mb-20">
         <h2 className="text-2xl font-bold text-slate-900 mb-8 flex items-center gap-2">
           <ShieldCheck className="w-6 h-6 text-emerald-600" />
-          Le Pacte d'Immunité
+          Du mot à l’hypothèse
         </h2>
         <div className="grid md:grid-cols-2 gap-8">
           <div className="prose prose-slate text-slate-600">
@@ -104,26 +104,26 @@ export default function SenTientPage() {
               Sans SenTient, Koali avalerait le monde "tel quel". Et le monde est plein d'ambiguïtés, de charges émotionnelles et de poisons sociaux.
             </p>
             <p>
-              SenTient garantit la <strong>Souveraineté</strong>. Il permet à Orgo de fonctionner sans dépendre d'APIs externes (Google, OpenAI) pour comprendre le texte. Le sens est traité en local, dans la bulle.
+              SenTient explore la manière de proposer des interprétations à partir de sources. Dans le jardin, la personne qui a vu l’eau monter peut préciser ce qu’elle entend par « ici ».
             </p>
           </div>
           <div className="bg-slate-900 text-slate-300 p-6 rounded-2xl border border-slate-700">
             <h3 className="text-white font-bold mb-4 flex items-center gap-2">
               <Lock className="w-5 h-5 text-emerald-400" />
-              Pourquoi c'est vital ?
+              Trois questions à poser
             </h3>
             <ul className="space-y-3 text-sm">
               <li className="flex gap-2">
                 <span className="text-emerald-500 font-bold">✓</span>
-                <span>Contre l'ambiguïté (Les identités qui se mélangent)</span>
+                <span>De quoi parle la personne ?</span>
               </li>
               <li className="flex gap-2">
                 <span className="text-emerald-500 font-bold">✓</span>
-                <span>Contre le bruit (Mots creux, signatures)</span>
+                <span>Quelle information manque ?</span>
               </li>
               <li className="flex gap-2">
                 <span className="text-emerald-500 font-bold">✓</span>
-                <span>Contre la dépendance (Souveraineté des données)</span>
+                <span>Qui peut vérifier l’interprétation ?</span>
               </li>
             </ul>
           </div>

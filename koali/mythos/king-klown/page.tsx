@@ -10,8 +10,8 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: "King Klown — Le Démiurge Masqué",
-  description: "Celui qui rend Koali lisible. Prométhée masqué, gardien de la dualité et auteur hors-champ.",
+  title: "King Klown — Le passeur masqué",
+  description: "Comment King Klown donne corps aux idées de kOA en les mettant en scène.",
 };
 
 const LAWS = [
@@ -45,17 +45,17 @@ export default function KingKlownPage() {
         </div>
 
         <p className="text-xl text-slate-600 max-w-3xl leading-relaxed">
-          Il n'est pas un module. Il n'est pas une app. Il est <strong>celui qui l'a appelée</strong>.<br/>
-          C'est le Démiurge hors-champ — Prométhée au manteau fractal, qui vole le feu du sens pour l'offrir aux humains sans jamais leur mentir sur la mécanique.
+          Imagine la scène. Deux voisins se disputent un bout de terre. L’un y voit un verger, l’autre un potager.
+          King Klown entre en scène, une botte pleine de boue. <strong>Qui se souvient de la dernière crue ?</strong>
         </p>
 
         <div className="mt-8 bg-slate-900 text-amber-50 p-6 rounded-lg border-l-4 border-amber-500 shadow-xl">
           <div className="flex items-center gap-2 mb-2 text-amber-500 font-bold uppercase tracking-widest text-xs">
             <Sparkles className="w-4 h-4" />
-            Sceau de King Klown
+            La question du passeur
           </div>
           <p className="font-serif italic text-lg">
-            "Je ne suis pas la machine. Je suis la main qui l'oriente vers l'humain."
+            Que devient une idée quand on la met à l’épreuve ?
           </p>
         </div>
       </div>
@@ -64,30 +64,30 @@ export default function KingKlownPage() {
       <section className="mb-16">
         <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
           <ShieldAlert className="w-6 h-6 text-red-600" />
-          Ne pas confondre (Distinction Sacrée)
+          L’auteur et le personnage
         </h2>
 
         <div className="grid md:grid-cols-2 gap-6">
           <div className="p-6 bg-slate-50 border border-slate-200 rounded-xl">
             <h3 className="font-bold text-slate-900 mb-2 flex items-center gap-2">
               <Fingerprint className="w-5 h-5 text-slate-500" />
-              KingClown (Tech)
+              Réjean McCormick
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Un nœud conceptuel dans le moteur <strong>Âme Artificielle (EL)</strong>. C'est le placeholder universel représentant "l'être humain" pour forcer l'IA à ancrer son sens (ex: "KingClown ressent..."). C'est une empreinte <strong>dans</strong> le code.
+              Réjean McCormick crée le personnage de King Klown. Dans Koali, il prête aux systèmes de kOA les organes d’un être vivant.
             </p>
-            <a href="/koali/anatomie/ame/ame-artificielle/" className="text-xs font-bold text-primary mt-4 inline-block hover:underline">
-              Voir l'Âme Artificielle →
+            <a href="/koali/anatomie/" className="text-xs font-bold text-primary mt-4 inline-block hover:underline">
+              Explorer l’anatomie →
             </a>
           </div>
 
           <div className="p-6 bg-amber-50 border border-amber-200 rounded-xl">
             <h3 className="font-bold text-amber-900 mb-2 flex items-center gap-2">
               <Drama className="w-5 h-5 text-amber-700" />
-              King Klown (Mythe)
+              King Klown sur scène
             </h3>
             <p className="text-sm text-amber-800 leading-relaxed">
-              Le Démiurge / L'Auteur. C'est la <strong>main extérieure</strong> qui rend l'ensemble "lisible et engageant". Il n'est pas dans le système, il est la voix qui raconte le système.
+              Le clown déplace le débat. La boue au fond de sa botte rend soudain visible ce que les deux voisins avaient oublié de demander. À eux de vérifier où l’eau s’accumule.
             </p>
           </div>
         </div>
@@ -112,7 +112,7 @@ export default function KingKlownPage() {
 
         <div className="bg-slate-50 p-8 rounded-2xl border border-slate-200">
           <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-6">
-            Sa Mission Réelle
+            Du récit à l’action
           </h3>
           <ul className="space-y-4">
             <li className="flex gap-3">
@@ -121,11 +121,11 @@ export default function KingKlownPage() {
             </li>
             <li className="flex gap-3">
               <div className="mt-1 min-w-4 min-h-4 w-4 h-4 rounded-full bg-slate-300 flex items-center justify-center text-[10px] font-bold text-white">2</div>
-              <p className="text-sm text-slate-700">Traduire le code de Réjean McCormick en <strong>expérience</strong>.</p>
+              <p className="text-sm text-slate-700">Mettre une idée à l’épreuve d’une <strong>situation</strong>.</p>
             </li>
             <li className="flex gap-3">
               <div className="mt-1 min-w-4 min-h-4 w-4 h-4 rounded-full bg-slate-300 flex items-center justify-center text-[10px] font-bold text-white">3</div>
-              <p className="text-sm text-slate-700">Donner une carte et une voix au pilote (Le Je).</p>
+              <p className="text-sm text-slate-700">Rendre la parole à celles et ceux qui vont agir.</p>
             </li>
           </ul>
         </div>
@@ -135,11 +135,11 @@ export default function KingKlownPage() {
       <section className="mb-16">
         <h2 className="text-2xl font-bold text-slate-900 mb-8 flex items-center gap-2">
           <BookOpen className="w-6 h-6 text-indigo-600" />
-          Les Trois Lois de King Klown
+          Les trois engagements de Koali
         </h2>
         <div className="grid gap-4">
           {LAWS.map((law) => (
-            <div key={law.title} className="p-6 bg-white border border-slate-200 rounded-xl hover:shadow-sm transition-shadow">
+            <div key={law.title} className="p-6 bg-white border border-slate-200 rounded-xl">
               <h3 className="text-lg font-bold text-slate-900 mb-2">{law.title}</h3>
               <p className="text-slate-600 text-sm">{law.desc}</p>
             </div>

@@ -63,7 +63,7 @@ export default function KontactPage() {
 
         <div className="mt-8 bg-pink-50 border-l-4 border-pink-500 p-6 rounded-r-lg">
           <strong className="block text-pink-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "Un nom sur une liste est une donnée. Un lien entre deux noms est une histoire. Kontact n'enregistre pas les gens, il enregistre les liens."
@@ -86,7 +86,7 @@ export default function KontactPage() {
             <span>Ne peut pas router une tâche s'il ne connaît pas la compétence de la personne.</span>
           </li>
           <li className="flex gap-3">
-            <span className="text-indigo-400 font-bold">Smart Vote :</span>
+            <span className="text-indigo-400 font-bold">SmartVote :</span>
             <span>Ne peut pas pondérer un vote s'il ne connaît pas la réputation (EkoH) du profil.</span>
           </li>
           <li className="flex gap-3">

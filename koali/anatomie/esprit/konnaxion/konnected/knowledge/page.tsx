@@ -82,7 +82,7 @@ export default function KnowledgePage() {
 
         <div className="mt-8 bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg">
           <strong className="block text-blue-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "Le chaos devient connaissance quand il accepte d’être indexé. La connaissance devient sagesse quand elle revient au bon moment."
@@ -142,9 +142,9 @@ export default function KnowledgePage() {
           Parce que sans Knowledge :
         </p>
         <ul className="list-disc pl-5 space-y-2 text-slate-700 mb-6">
-          <li>L'esprit débat sur du vide (Ethikos).</li>
+          <li>L'esprit débat sur du vide (ethiKos).</li>
           <li>La conscience pèse des intuitions sans matière (EkoH).</li>
-          <li>Le jugement tranche sans apprendre (Smart Vote).</li>
+          <li>Le jugement tranche sans apprendre (SmartVote).</li>
         </ul>
         <p className="font-medium text-slate-800">
           Knowledge est la "terre" du parlement intérieur.

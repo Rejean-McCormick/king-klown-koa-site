@@ -69,7 +69,7 @@ export default function EkohPage() {
 
         <div className="mt-8 bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-lg">
           <strong className="block text-amber-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "La gloire passée est une fumée. EkoH mesure le feu présent. Si tu arrêtes d’alimenter le feu, tu perds ta chaleur."
@@ -149,7 +149,7 @@ export default function EkohPage() {
           Ce n'est pas un Crédit Social
         </h3>
         <p className="text-rose-800 text-sm">
-          EkoH ne bloque pas l'accès aux droits fondamentaux. Il module seulement l'influence dans les décisions collectives (Smart Vote) et la visibilité dans les débats (Korum). C'est un outil de méritocratie, pas de contrôle.
+          EkoH ne bloque pas l'accès aux droits fondamentaux. Il module seulement l'influence dans les décisions collectives (SmartVote) et la visibilité dans les débats (Korum). C'est un outil de méritocratie, pas de contrôle.
         </p>
       </section>
 
@@ -159,7 +159,7 @@ export default function EkohPage() {
           ← Retour à Kollective
         </a>
         <a href="/koali/anatomie/esprit/konnaxion/kollective/smart-vote/" className="text-indigo-600 hover:text-indigo-800 font-bold flex items-center gap-2 transition-colors">
-          Voir Smart Vote (Le Jugement) →
+          Voir SmartVote (Le Jugement) →
         </a>
       </div>
 

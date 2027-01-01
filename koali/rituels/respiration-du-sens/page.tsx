@@ -16,22 +16,22 @@ export const metadata = {
 const BREATH_CYCLE = [
   {
     step: "1. Inspirer",
-    role: "Capture (SenTient)",
-    desc: "Le signal entre. On ne le juge pas, on l'accueille. Le chaos (email, alerte) entre dans la bulle sans être bloqué.",
+    role: "Écouter",
+    desc: "Un voisin dit que le jardin est toujours inondé. Accueille ses mots. Où l’eau est-elle montée ? Quand ?",
     icon: <Wind className="w-6 h-6 text-sky-500" />,
     color: "bg-sky-50 border-sky-200"
   },
   {
     step: "2. Retenir",
-    role: "Structure (Orgo/Konnaxion)",
-    desc: "La pause sacrée. On extrait l'oxygène. Le signal est nettoyé, classé et relié à un contexte avant toute réaction.",
+    role: "Vérifier",
+    desc: "La pause sacrée. Sur la carte, distingue les traces de la crue de l’hiver dernier des relevés d’humidité du printemps.",
     icon: <Filter className="w-6 h-6 text-indigo-500" />,
     color: "bg-indigo-50 border-indigo-200"
   },
   {
     step: "3. Expirer",
-    role: "Action (Architect)",
-    desc: "Le mouvement. Maintenant que le sens est clair, on agit. Une réponse, une tâche ou une création.",
+    role: "Agir",
+    desc: "Le mouvement. Il manque une mesure pour l’été. Propose au groupe de revenir en août, au même endroit.",
     icon: <Zap className="w-6 h-6 text-amber-500" />,
     color: "bg-amber-50 border-amber-200"
   }
@@ -53,16 +53,16 @@ export default function RespirationDuSensPage() {
         </div>
 
         <p className="text-xl text-slate-600 max-w-3xl leading-relaxed">
-          Le monde est bruyant. Si Koali avale tout sans rythme, elle s'étouffe.
+          Le monde est bruyant. Si Koali avale tout sans rythme, il s'étouffe.
           Le remède n'est pas de se boucher les oreilles, c'est de <strong>respirer</strong>.
         </p>
 
         <div className="mt-8 bg-sky-50 border-l-4 border-sky-500 p-6 rounded-r-lg">
           <strong className="block text-sky-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Le souffle de Koali
           </strong>
           <p className="text-slate-800 italic">
-            "L’information n’est pas le savoir. L’information est du bruit. Le sens est ce qui reste quand le bruit s’est tu."
+            L’information n’est pas encore le savoir. Entre les deux, il y a le temps de comprendre.
           </p>
         </div>
       </div>
@@ -75,7 +75,7 @@ export default function RespirationDuSensPage() {
         </h2>
         <div className="grid md:grid-cols-3 gap-6">
           {BREATH_CYCLE.map((cycle) => (
-            <div key={cycle.step} className={`p-6 rounded-xl border ${cycle.color} hover:shadow-md transition-all relative overflow-hidden`}>
+            <div key={cycle.step} className={`p-6 rounded-xl border ${cycle.color} relative overflow-hidden`}>
               <div className="mb-4 bg-white p-3 rounded-full w-fit shadow-sm relative z-10">
                 {cycle.icon}
               </div>
@@ -98,23 +98,23 @@ export default function RespirationDuSensPage() {
         <div className="bg-slate-900 text-slate-300 p-8 rounded-2xl border border-slate-700 shadow-xl">
           <div className="flex items-center gap-3 mb-6">
             <Cpu className="w-6 h-6 text-sky-400" />
-            <h2 className="text-xl font-bold text-white">Pour la Machine</h2>
+            <h2 className="text-xl font-bold text-white">Dans kOA</h2>
           </div>
           <p className="mb-4 text-sm leading-relaxed">
-            C'est une architecture asynchrone stricte. On ne traite jamais au moment de la réception.
+            Chaque étape pose une question différente. Que dit le témoignage ? Que sait-on du terrain ? Qui reviendra mesurer ?
           </p>
-          <ul className="space-y-3 text-sm font-mono">
+          <ul className="space-y-3 text-sm">
             <li className="flex gap-3">
-              <span className="text-sky-400">1. Ingest:</span>
-              <span>Webhook receives &rarr; 200 OK &rarr; Queue.</span>
+              <span className="text-sky-400">SenTient</span>
+              <span>Propose une interprétation du témoignage à vérifier.</span>
             </li>
             <li className="flex gap-3">
-              <span className="text-indigo-400">2. Process:</span>
-              <span>Worker picks up &rarr; Normalize &rarr; Context.</span>
+              <span className="text-indigo-400">Kristal</span>
+              <span>Conserve les observations, leurs sources et la question ouverte.</span>
             </li>
             <li className="flex gap-3">
-              <span className="text-amber-400">3. Dispatch:</span>
-              <span>Trigger Workflow &rarr; Execute Task.</span>
+              <span className="text-amber-400">Orgo</span>
+              <span>Organise la tâche une fois le suivi décidé.</span>
             </li>
           </ul>
         </div>
@@ -123,13 +123,13 @@ export default function RespirationDuSensPage() {
         <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
           <div className="flex items-center gap-3 mb-6">
             <PauseCircle className="w-6 h-6 text-indigo-600" />
-            <h2 className="text-xl font-bold text-slate-900">Pour l'Humain</h2>
+            <h2 className="text-xl font-bold text-slate-900">À ton tour</h2>
           </div>
           <p className="mb-4 text-sm text-slate-600 leading-relaxed">
-            Quand une info stressante arrive, tu as le choix entre être une machine réflexe ou une conscience.
+            Un message t’inquiète. Avant de répondre, relis-le en distinguant ce que tu sais de ce que tu imagines.
           </p>
           <div className="p-4 bg-indigo-50 rounded-lg text-indigo-900 text-sm font-medium border border-indigo-100">
-            Le Rituel : Attends 10 secondes. Ne réponds pas. Demande-toi "Où ça va ?". Puis, seulement, agis.
+            Attends dix secondes. Demande-toi ce qui manque pour comprendre. Quelle question peux-tu poser ?
           </div>
         </div>
 
@@ -140,7 +140,6 @@ export default function RespirationDuSensPage() {
         <a href="/koali/anatomie/sens/sentient/" className="text-slate-500 hover:text-slate-900 font-medium flex items-center gap-2 transition-colors">
           ← Les Sens (SenTient)
         </a>
-        {/* Fixed broken link: 'cycle-vital' was removed, pointing to the next valid ritual */}
         <a href="/koali/rituels/parlement-interieur/" className="text-sky-600 hover:text-sky-800 font-bold flex items-center gap-2 transition-colors">
           Le Parlement Intérieur (Le Choix) →
         </a>

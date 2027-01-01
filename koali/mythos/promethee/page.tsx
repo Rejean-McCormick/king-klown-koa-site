@@ -10,23 +10,23 @@ import {
 
 export const metadata = {
   title: "Prométhée — Le Feu Volé",
-  description: "Le mythe fondateur : transformer une architecture abstraite en expérience habitable. Don, dette et responsabilité.",
+  description: "Prométhée a donné le feu. King Klown l’interroge sur la responsabilité de celui qui transmet un savoir.",
 };
 
 const THE_FIRE = [
   {
     step: "1. Le Mesh (L'Idée)",
-    desc: "La pensée brute, en réseau, simultanée et complexe. C'est l'architecture interne (Konnaxion, Kristal).",
+    desc: "Dans un Kristal, une observation garde ses liens avec ses sources, son contexte et les questions encore ouvertes.",
     icon: <Cpu className="w-6 h-6 text-slate-600" />
   },
   {
     step: "2. Le Vol (La Traduction)",
-    desc: "Le geste de Prométhée. Transformer ce réseau incompréhensible en une ligne narrative claire.",
+    desc: "Le geste de Prométhée. Choisir un chemin dans ce réseau pour en faire un récit que quelqu’un pourra suivre.",
     icon: <ArrowRight className="w-6 h-6 text-orange-500" />
   },
   {
     step: "3. Le Linéaire (L'Expérience)",
-    desc: "Ce qui est rendu à l'humain : une voix (Architect) et une histoire.",
+    desc: "SemantiK Architect explore le passage d’une structure de sens à une phrase dans la langue du lecteur.",
     icon: <Hand className="w-6 h-6 text-emerald-600" />
   }
 ];
@@ -34,12 +34,12 @@ const THE_FIRE = [
 const THE_PRICE = [
   {
     title: "La Responsabilité",
-    desc: "Quand on donne le pouvoir de décider (Smart Vote) ou d'influencer (EkoH), on doit offrir la trace, l'audit et les limites. Sinon, le feu devient incendie.",
+    desc: "Qui décide ? Selon quelles règles ? Quand une décision engage un groupe, chacun doit pouvoir en retrouver les raisons. Sinon, le feu devient incendie.",
     icon: <Scale className="w-5 h-5 text-indigo-600" />
   },
   {
     title: "Le Risque de la Fiction",
-    desc: "La métaphore peut mentir. C'est pourquoi King Klown impose une loi : ne pas maquiller la mécanique. Le mythe est une lentille, pas un masque.",
+    desc: "La métaphore peut mentir. Le pacte de Koali tient en une exigence. Ne jamais maquiller la mécanique.",
     icon: <AlertTriangle className="w-5 h-5 text-amber-600" />
   },
   {
@@ -70,10 +70,10 @@ export default function PrometheePage() {
 
         <div className="mt-8 bg-orange-50 border-l-4 border-orange-500 p-6 rounded-r-lg">
           <strong className="block text-orange-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            L’étincelle et l’ombre
           </strong>
           <p className="text-slate-800 italic">
-            "Je ne donne pas la magie. Je donne l'usage. Et j'assume le prix."
+            Prométhée est enchaîné. Le feu est déjà aux humains. King Klown vient lui demander qui leur apprendra à s’en servir.
           </p>
         </div>
       </div>
@@ -84,7 +84,7 @@ export default function PrometheePage() {
           Quel est le feu, ici ?
         </h2>
         <p className="text-slate-600 mb-8">
-          Le feu, ce n'est pas "l'IA". Le feu, c'est la capacité de transformer une puissance abstraite en forme habitable. C'est le passage complet :
+          Ici, le feu est la capacité de transformer une puissance abstraite en forme habitable. Suivons une idée jusqu’à la parole.
         </p>
 
         <div className="grid md:grid-cols-3 gap-6">
@@ -108,7 +108,7 @@ export default function PrometheePage() {
             Parce que l'architecture brute est souvent inhumaine. Elle est vraie, mais illisible.
           </p>
           <p>
-            Le vol prométhéen consiste à ne pas changer la mécanique, mais à changer la <strong>forme d'accès</strong> à la mécanique. C'est le pacte de ce site : King Klown traduit le code de Réjean McCormick en images, en rites et en voix.
+            Le vol prométhéen consiste à ne pas changer la mécanique, mais à changer la <strong>forme d'accès</strong> à la mécanique. Dans Koali, King Klown donne aux idées de kOA des images, des rites et des voix.
           </p>
         </div>
         <div className="bg-slate-900 text-slate-300 p-8 rounded-2xl">
@@ -117,7 +117,7 @@ export default function PrometheePage() {
             Le feu n'est utile que si quelqu'un le porte. Dans ce mythe, celui qui porte le feu, c'est <strong>Le Je</strong>.
           </p>
           <p className="mt-4">
-            King Klown ne te dit pas quoi faire. Il te donne des rites simples : respirer du sens, tenir conseil, bâtir.
+            À toi d’en faire l’expérience. Commence par <a href="/koali/rituels/respiration-du-sens/" className="underline">respirer le sens</a>, puis tiens conseil.
           </p>
           {/* LINK UPDATED: 'une-journee' (ghost page) replaced with main Rituels index */}
           <a href="/koali/rituels/" className="mt-6 inline-flex items-center text-orange-400 hover:text-orange-300 font-bold">

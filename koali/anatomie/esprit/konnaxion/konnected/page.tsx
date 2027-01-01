@@ -57,7 +57,7 @@ export default function KonnectedHubPage() {
 
           <div className="mt-8 bg-slate-900/50 border-l-4 border-blue-500 p-6 rounded-r-lg">
             <strong className="block text-blue-400 font-bold uppercase tracking-widest text-xs mb-2">
-              Sceau de King Klown
+              Dans le récit
             </strong>
             <p className="text-slate-300 italic">
               "Sans apprentissage, pas de discernement. Sans preuves, pas de confiance. KonnectED est la matière première de l'esprit."
@@ -127,7 +127,7 @@ export default function KonnectedHubPage() {
             ← Retour à Konnaxion
           </a>
           <a href="/koali/anatomie/esprit/konnaxion/ethikos/" className="text-purple-400 hover:text-purple-300 font-bold flex items-center gap-2 transition-colors">
-            Aller vers Ethikos (Débattre) →
+            Aller vers ethiKos (Débattre) →
           </a>
         </div>
 

@@ -81,7 +81,7 @@ export default function KonsultationsPage() {
 
         <div className="mt-8 bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-lg">
           <strong className="block text-emerald-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "Une consultation n’est pas un micro tendu. C’est une dette : si tu demandes la voix, tu dois montrer l’impact."

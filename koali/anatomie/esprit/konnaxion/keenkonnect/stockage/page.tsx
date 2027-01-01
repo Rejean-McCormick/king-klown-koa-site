@@ -63,7 +63,7 @@ export default function StockagePage() {
 
         <div className="mt-8 bg-cyan-50 border-l-4 border-cyan-500 p-6 rounded-r-lg">
           <strong className="block text-cyan-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "Posséder, c'est souvent bloquer. Partager, c'est multiplier. Stockage est l'art de garder les choses disponibles sans qu'elles soient volées."

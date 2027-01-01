@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: "Architect — La Voix",
+  title: "SemantiK Architect — La Voix",
   description: "Le larynx algorithmique. Transformer le mesh sémantique en phrases linéaires.",
 };
 
@@ -28,7 +28,7 @@ const VOICE_LAYERS = [
   },
   {
     layer: "3. Lexique (Matière)",
-    desc: "Les mots eux-mêmes (lemas, traits, drapeaux). C'est la chair qui habille le squelette.",
+    desc: "Les mots eux-mêmes (lemmes, traits, marques). C'est la chair qui habille le squelette.",
     icon: <Book className="w-5 h-5 text-amber-500" />,
     color: "bg-amber-50 border-amber-200"
   },
@@ -51,7 +51,7 @@ export default function ArchitectPage() {
             <Mic2 className="w-10 h-10 text-blue-700" />
           </div>
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-slate-900">
-            Architect
+            SemantiK Architect
           </h1>
         </div>
 
@@ -62,7 +62,7 @@ export default function ArchitectPage() {
 
         <div className="mt-8 bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg">
           <strong className="block text-blue-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "Une idée sans voix est une étoile dans une gorge fermée. Architect est l'ouverture."
@@ -124,7 +124,7 @@ export default function ArchitectPage() {
       <section className="bg-emerald-50 p-8 rounded-2xl border border-emerald-100 mb-16">
         <h3 className="text-lg font-bold text-emerald-900 mb-2">L'Oreille Interne (QA Factory)</h3>
         <p className="text-emerald-800 text-sm leading-relaxed">
-          Architect possède sa propre boucle de rétroaction. Il utilise des milliers de tests de régression pour s'assurer que la voix ne déraille pas. C'est la capacité de s'entendre parler et de corriger le timbre.
+          Dans le jardin, « la terre pourrait sécher en août » exprime une hypothèse. La voix doit préserver cette incertitude, quelle que soit la langue choisie.
         </p>
       </section>
 

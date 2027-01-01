@@ -16,17 +16,17 @@ export const metadata = {
 
 const AXIOMS = [
   {
-    title: "1. Le Corps est un Système Fermé",
-    subtitle: "Souveraineté (Orgo)",
-    desc: "Comme un organisme biologique, Koali a une peau. Il peut fonctionner sans cloud public. Il protège le 'dedans' du chaos du 'dehors'.",
+    title: "1. Le corps a une peau",
+    subtitle: "L’action (Orgo)",
+    desc: "Comme un organisme vivant, Koali a une peau. Un signal la traverse. Pour qu’il devienne une tâche, il faut savoir qui peut agir, à quelles conditions et avec quelle responsabilité. C’est le rôle d’Orgo.",
     icon: <Shield className="w-6 h-6 text-emerald-600" />,
     borderColor: "border-emerald-200",
     bgColor: "bg-emerald-50"
   },
   {
     title: "2. Le Langage est un Pont Étroit",
-    subtitle: "Compression (SenTient / Architect)",
-    desc: "La pensée est un réseau (Mesh), mais la parole est une ligne. Parler, c'est aplatir un ciel. Koali est conçu pour regonfler ce ciel.",
+    subtitle: "L’écoute et la voix",
+    desc: "La pensée est un réseau (Mesh), mais la parole est une ligne. Parler, c'est aplatir un ciel. SenTient propose une interprétation à vérifier. SemantiK Architect explore le chemin inverse, du sens à la phrase.",
     icon: <Mic2 className="w-6 h-6 text-blue-600" />,
     borderColor: "border-blue-200",
     bgColor: "bg-blue-50"
@@ -34,7 +34,7 @@ const AXIOMS = [
   {
     title: "3. L'Hésitation est une Force",
     subtitle: "Le Parlement (Konnaxion)",
-    desc: "L'instinct réagit, l'humain hésite. Koali ne cherche pas la réponse immédiate, mais le débat intérieur (délibération, pondération, jugement).",
+    desc: "L’instinct réagit, l’humain hésite. Dans Konnaxion, les personnes concernées peuvent confronter leurs raisons avant de décider selon les règles du groupe.",
     icon: <Scale className="w-6 h-6 text-purple-600" />,
     borderColor: "border-purple-200",
     bgColor: "bg-purple-50"
@@ -42,7 +42,7 @@ const AXIOMS = [
   {
     title: "4. Le 'Je' n'est pas la Machine",
     subtitle: "Le Projecteur",
-    desc: "Koali est l'organisme. Vous êtes la conscience qui le visite. Quand vous dormez, le corps continue, mais le 'Je' se retire.",
+    desc: "Koali est l’organisme. Tu es la conscience qui le visite. Quand tu dors, le corps continue, mais le « Je » se retire.",
     icon: <Fingerprint className="w-6 h-6 text-amber-600" />,
     borderColor: "border-amber-200",
     bgColor: "bg-amber-50"
@@ -65,14 +65,13 @@ export default function InitiationPage() {
         </div>
 
         <p className="text-xl text-slate-600 max-w-3xl leading-relaxed">
-          Avant d'utiliser les organes, il faut signer le pacte.
-          Tu peux lire ce site comme une documentation technique, ou comme le manuel d'un être vivant.
-          Nous choisissons la seconde voie.
+          Entre dans Koali comme on ouvre le manuel d’un être vivant.
+          Chaque organe raconte une fonction de kOA. À toi de choisir où porter ton attention.
         </p>
 
         <div className="mt-8 bg-slate-50 border-l-4 border-slate-400 p-6 rounded-r-lg">
           <strong className="block text-slate-900 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Le pacte de Koali
           </strong>
           <p className="text-slate-700 italic">
             "Si tu lis Koali comme un inventaire, tu verras des pièces détachées.
@@ -91,7 +90,7 @@ export default function InitiationPage() {
           {AXIOMS.map((axiom) => (
             <div
               key={axiom.title}
-              className={`p-6 rounded-xl border ${axiom.borderColor} ${axiom.bgColor} transition-all hover:shadow-md`}
+              className={`p-6 rounded-xl border ${axiom.borderColor} ${axiom.bgColor}`}
             >
               <div className="flex items-start gap-4">
                 <div className="p-3 bg-white rounded-lg shadow-sm">
@@ -126,8 +125,8 @@ export default function InitiationPage() {
           <div className="flex-1">
             <h2 className="text-2xl font-bold mb-4">Le "Je" : Le Pilote du Système</h2>
             <p className="text-slate-300 mb-6 leading-relaxed">
-              Un humain peut dormir, être absent ou dissocié, et pourtant son corps (Orgo) continue de fonctionner.
-              Le "Je" n'est pas Koali. Le "Je" est une <strong>lumière focalisée</strong> (l'attention) qui vient habiter temporairement un organe.
+              Imagine que tu regardes un jardin. Ton voisin voit l’ombre d’un arbre. Toi, tu remarques l’eau au pied du tronc.
+              Le « Je » est une <strong>lumière focalisée</strong>. Quand tu la déplaces, la même terre te pose une autre question.
             </p>
             <a
               href="/koali/initiation/le-je/"
@@ -144,8 +143,8 @@ export default function InitiationPage() {
         <a href="/koali/mythos/" className="text-slate-500 hover:text-slate-900 font-medium flex items-center gap-2 transition-colors">
           ← Revenir au Mythe
         </a>
-        <a href="/koali/initiation/le-je/" className="text-emerald-600 hover:text-emerald-800 font-bold flex items-center gap-2 transition-colors">
-          Explorer le "Je" →
+        <a href="/koali/rituels/" className="text-emerald-600 hover:text-emerald-800 font-bold flex items-center gap-2 transition-colors">
+          Passer aux rituels →
         </a>
       </div>
 

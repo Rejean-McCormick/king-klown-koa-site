@@ -9,6 +9,20 @@ import tailwind from "tailwindcss";
 const wiki = "https://rejean-mccormick.github.io/Omni-Wiki-Rejean-King-Klown/";
 const escape = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 
+function chapterLinks(route) {
+  if (["/koali/", "/koali/en/"].includes(route)) return "";
+  const chapters = [
+    ["original", "Manifeste"], ["mythos", "Mythos"], ["initiation", "Initiation"],
+    ["rituels", "Rituels"], ["anatomie", "Anatomie"], ["reperes", "Repères"]
+  ];
+  const links = chapters.map(([slug, label]) => {
+    const href = "/koali/" + slug + "/";
+    const current = route === href ? ' aria-current="page"' : route.startsWith(href) ? ' aria-current="location"' : "";
+    return '<a href="' + href + '"' + current + '>' + label + '</a>';
+  });
+  return '<nav class="chapters" aria-label="Chapitres de Koali">' + links.join("") + '</nav>';
+}
+
 function documentFor(route, metadata, content) {
   const en = route === "/koali/en/";
   const home = en ? "/en.html" : "/";
@@ -39,7 +53,10 @@ function documentFor(route, metadata, content) {
       </nav>
     </div>
   </header>
-  ${content}
+  <div class="wrap book">
+    ${chapterLinks(route)}
+    ${content}
+  </div>
   <footer class="wrap koali-footer">
     <a href="${home}">King Klown</a>
     <a href="${wiki}Rejean-en/">${en ? "Technical documentation" : "Documentation technique (EN)"}</a>

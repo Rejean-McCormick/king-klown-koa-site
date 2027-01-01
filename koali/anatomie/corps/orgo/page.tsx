@@ -11,25 +11,25 @@ import {
 
 export const metadata = {
   title: "Orgo — Le Corps",
-  description: "Le système nerveux autonome. Peau hermétique, réflexes, survie.",
+  description: "Du signal à la tâche, comment Orgo organise le travail du groupe.",
 };
 
 const BIOLOGICAL_FUNCTIONS = [
   {
     title: "La Peau (Frontière)",
-    desc: "Orgo est une bulle hermétique. Il peut survivre sans internet, sans cloud, sans dépendance externe. Il protège le 'dedans' du chaos du 'dehors'.",
+    desc: "Dans la métaphore, la peau délimite le groupe. Dans Orgo, les rôles et les règles précisent qui peut intervenir sur un dossier.",
     icon: <Shield className="w-6 h-6 text-emerald-600" />,
     color: "bg-emerald-50 border-emerald-200"
   },
   {
     title: "Système Nerveux (Réflexes)",
-    desc: "Il ne débat pas, il exécute. Il gère les urgences et transforme les signaux bruts en actions atomiques (Tâches) via un routage déterministe.",
+    desc: "Quand une demande arrive, les règles de travail orientent la tâche vers les personnes responsables.",
     icon: <Zap className="w-6 h-6 text-amber-600" />,
     color: "bg-amber-50 border-amber-200"
   },
   {
     title: "Rythmes (Homéostasie)",
-    desc: "La régulation par cycles (Hebdo, Mensuel, Annuel). Le corps nettoie les toxines (tâches mortes) et maintient l'équilibre.",
+    desc: "Au jardin, le groupe vérifie chaque semaine qui a arrosé et qui prendra la relève. Un imprévu peut conduire à réattribuer une tâche.",
     icon: <Clock className="w-6 h-6 text-blue-600" />,
     color: "bg-blue-50 border-blue-200"
   }
@@ -38,17 +38,17 @@ const BIOLOGICAL_FUNCTIONS = [
 const CIRCULATION = [
   {
     step: "1. Signal",
-    detail: "L'entrée brute (Email, API, Capteur). C'est du bruit.",
+    detail: "Samira signale son absence samedi.",
     icon: <Activity className="w-5 h-5 text-slate-400" />
   },
   {
     step: "2. Moteur",
-    detail: "SenTient déconstruit le sens. Le Workflow route l'info.",
+    detail: "Le groupe cherche une personne disponible.",
     icon: <GitPullRequest className="w-5 h-5 text-purple-500" />
   },
   {
     step: "3. Objet",
-    detail: "Création d'un Cas (Contenant) et de Tâches (Cellules).",
+    detail: "Jules accepte la tâche et confirme l’arrosage.",
     icon: <Box className="w-5 h-5 text-emerald-500" />
   }
 ];
@@ -74,7 +74,7 @@ export default function OrgoPage() {
 
         <div className="mt-8 bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-lg">
           <strong className="block text-emerald-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "Le corps ne cherche pas la vérité. Le corps cherche la survie — et c’est sa sagesse première."
@@ -101,16 +101,16 @@ export default function OrgoPage() {
       <section className="bg-slate-900 text-slate-300 p-8 rounded-2xl mb-16 border border-slate-700 shadow-xl">
         <div className="flex items-center gap-3 mb-6">
           <Lock className="w-6 h-6 text-emerald-400" />
-          <h2 className="text-2xl font-bold text-white">Le Serment de la Bulle</h2>
+          <h2 className="text-2xl font-bold text-white">Le travail sur le terrain</h2>
         </div>
         <p className="mb-6 leading-relaxed">
-          Orgo est conçu pour l’indépendance radicale. Vos données sensibles sont traitées localement par <strong>SenTient</strong>. Rien ne sort de la bulle sans votre ordre explicite. Si internet tombe, Orgo continue.
+          Orgo prévoit des modes de fonctionnement local. Les opérations disponibles hors ligne dépendent du profil de déploiement. Les échanges entre sites nécessitent une connexion.
         </p>
 
         {/* CIRCULATION DIAGRAM */}
         <div className="bg-slate-800 rounded-xl p-6 border border-slate-700/50">
           <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">
-            La Circulation Sanguine
+            Un samedi au jardin
           </h3>
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             {CIRCULATION.map((item, i) => (

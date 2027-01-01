@@ -83,7 +83,7 @@ export default function SwarmCraftPage() {
 
         <div className="mt-8 bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg">
           <strong className="block text-indigo-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "La conscience peut être un éclair. La mémoire est une constellation."

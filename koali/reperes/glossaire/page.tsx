@@ -19,7 +19,7 @@ const ANATOMY_TERMS = [
   {
     term: "Orgo",
     sub: "Le Corps",
-    def: "L'infrastructure et le système nerveux autonome. Il gère la survie, la sécurité et l'exécution des tâches.",
+    def: "Le corps de Koali. Orgo organise les dossiers, les tâches, leur attribution et leur suivi.",
     color: "text-emerald-600 bg-emerald-50 border-emerald-200",
     icon: <Shield className="w-4 h-4" />
   },
@@ -40,21 +40,21 @@ const ANATOMY_TERMS = [
   {
     term: "SenTient",
     sub: "Les Sens",
-    def: "L'interface d'entrée (Input). Il capture les signaux bruts du monde et les nettoie avant de les laisser entrer.",
+    def: "Projet expérimental qui propose des interprétations à partir de sources. Les personnes concernées peuvent les vérifier.",
     color: "text-sky-600 bg-sky-50 border-sky-200",
     icon: <Activity className="w-4 h-4" />
   },
   {
-    term: "Architect",
+    term: "SemantiK Architect",
     sub: "La Voix",
-    def: "L'interface de sortie (Output). C'est l'organe qui parle, écrit ou génère du code pour l'extérieur.",
+    def: "La voix de Koali. Le projet explore la formulation de connaissances structurées en plusieurs langues.",
     color: "text-orange-600 bg-orange-50 border-orange-200",
     icon: <Mic className="w-4 h-4" />
   },
   {
     term: "Âme Artificielle",
-    sub: "L'Éthique",
-    def: "La couche subtile. Elle colore la personnalité et aligne les actions sur des valeurs morales définies.",
+    sub: "La vie intérieure",
+    def: "Une recherche sur la simulation des croyances, des souvenirs et des réactions d’un personnage.",
     color: "text-rose-600 bg-rose-50 border-rose-200",
     icon: <Heart className="w-4 h-4" />
   }
@@ -62,8 +62,8 @@ const ANATOMY_TERMS = [
 
 const SUBSYSTEM_TERMS = [
   { term: "KonnectED", def: "Mémoire vivante. Apprentissage (Knowledge) et certification." },
-  { term: "Ethikos", def: "Gouvernance intérieure. Débats (Korum) et consultations." },
-  { term: "Kollective", def: "Jugement. Réputation (EkoH) et décision (Smart Vote)." },
+  { term: "ethiKos", def: "Gouvernance intérieure. Débats (Korum) et consultations." },
+  { term: "Kollective", def: "Jugement. Réputation (EkoH) et décision (SmartVote)." },
   { term: "KeenKonnect", def: "Tissu social. Gestion de projets (Konstruct) et fichiers." },
   { term: "Kreative", def: "Culture. Gestion du réseau (Kontact) et patrimoine." },
   { term: "EkoH", def: "La trace de réputation qui s'érode avec le temps (Decay)." },
@@ -92,7 +92,7 @@ export default function GlossairePage() {
 
         <div className="mt-8 bg-slate-50 border-l-4 border-slate-500 p-6 rounded-r-lg">
           <strong className="block text-slate-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "Nommer une chose, c'est lui donner une âme."
@@ -144,8 +144,8 @@ export default function GlossairePage() {
         <a href="/koali/reperes/faq/" className="text-slate-500 hover:text-slate-900 font-medium flex items-center gap-2 transition-colors">
           ← Voir la FAQ
         </a>
-        <a href="/koali/parcours/" className="text-indigo-600 hover:text-indigo-800 font-bold flex items-center gap-2 transition-colors">
-          Retour au Parcours →
+        <a href="/koali/reperes/pont-technique/" className="text-indigo-600 hover:text-indigo-800 font-bold flex items-center gap-2 transition-colors">
+          Du récit à la documentation →
         </a>
       </div>
 

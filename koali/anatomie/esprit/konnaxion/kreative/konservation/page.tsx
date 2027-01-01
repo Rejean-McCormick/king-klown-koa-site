@@ -62,7 +62,7 @@ export default function KonservationPage() {
 
         <div className="mt-8 bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-lg">
           <strong className="block text-amber-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "Un entrepôt se remplit jusqu'à craquer. Un musée choisit ce qui doit rester. Konservation est l'acte de choisir ce qui nous définit."

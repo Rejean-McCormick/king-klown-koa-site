@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: "Ethikos — La Chambre du Tiraillement",
+  title: "ethiKos — La Chambre du Tiraillement",
   description: "Le conflit civilisé. Débats structurés (Korum) et consultations (Konsultations).",
 };
 
@@ -38,10 +38,10 @@ const RITUAL_STEPS = [
   "2. Poser la stance (-3...+3)",
   "3. Argumenter en fils (Threads)",
   "4. Laisser l'expertise éclairer (Cohortes)",
-  "5. Attendre le verdict (Smart Vote)"
+  "5. Attendre le verdict (SmartVote)"
 ];
 
-export default function EthikosHubPage() {
+export default function ethiKosHubPage() {
   return (
     <main className="max-w-4xl mx-auto px-6 py-12">
 
@@ -52,18 +52,18 @@ export default function EthikosHubPage() {
             <Scale className="w-10 h-10 text-purple-700" />
           </div>
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-slate-900">
-            Ethikos
+            ethiKos
           </h1>
         </div>
 
         <p className="text-xl text-slate-600 max-w-3xl leading-relaxed">
           Il y a un endroit où l'on ne réagit plus par réflexe. Où l'on dit : "J'entends, je doute, je pèse".
-          Ethikos est la <strong>mécanique du discernement</strong>.
+          ethiKos est la <strong>mécanique du discernement</strong>.
         </p>
 
         <div className="mt-8 bg-purple-50 border-l-4 border-purple-500 p-6 rounded-r-lg">
           <strong className="block text-purple-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "La vertu n’est pas l’absence de contradiction. La vertu est l’art de traverser la contradiction sans perdre l’âme."
@@ -78,7 +78,7 @@ export default function EthikosHubPage() {
           <h2 className="text-2xl font-bold text-white">Le Tiraillement Intérieur</h2>
         </div>
         <p className="mb-6 leading-relaxed text-sm">
-          Dans l'humain, la conscience débat avant que le jugement ne tranche. Ethikos est cet espace de suspension. Il transforme le conflit (énergie brute) en débat (structure) pour éviter l'inondation.
+          Dans l'humain, la conscience débat avant que le jugement ne tranche. ethiKos est cet espace de suspension. Il transforme le conflit (énergie brute) en débat (structure) pour éviter l'inondation.
         </p>
         <div className="flex flex-wrap gap-3">
           <span className="px-3 py-1 rounded-full bg-slate-800 border border-slate-600 text-xs font-mono text-purple-300">Conscience</span>

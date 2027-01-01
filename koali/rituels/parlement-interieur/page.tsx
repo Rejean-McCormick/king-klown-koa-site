@@ -9,28 +9,28 @@ import {
 
 export const metadata = {
   title: "Le Parlement Intérieur — Le Rituel de Choix",
-  description: "Comment Koali décide. Convoquer les voix, instruire le dossier, trancher.",
+  description: "Un rituel pour décider ensemble. Convoquer les voix, instruire le dossier, trancher.",
 };
 
 const RITUAL_ACTS = [
   {
     step: "Acte 1 : Convocation",
-    organ: "Ethikos / Korum",
-    desc: "Le moment du doute. On admet le désaccord. On ouvre le débat et on laisse les voix (peur, ambition, raison) prendre position via des Stances.",
+    organ: "Les voix",
+    desc: "Le moment du doute. Le voisin qui rêve d’un verger veut de l’ombre pour les enfants. Celui qui défend le potager veut récolter dès cet été. Qui d’autre souhaite parler ?",
     icon: <Scale className="w-6 h-6 text-purple-600" />,
     color: "bg-purple-50 border-purple-200"
   },
   {
     step: "Acte 2 : Instruction",
-    organ: "KonnectED",
-    desc: "Le moment de vérité. L'émotion ne suffit pas. On interroge la mémoire : 'A-t-on la compétence ? A-t-on déjà échoué ici ?'.",
+    organ: "Les preuves",
+    desc: "On interroge la mémoire. Où l’eau est-elle montée l’hiver dernier ? La carte et les relevés éclairent le débat. L’humidité en août reste une inconnue.",
     icon: <BookOpen className="w-6 h-6 text-blue-600" />,
     color: "bg-blue-50 border-blue-200"
   },
   {
     step: "Acte 3 : Verdict",
-    organ: "Kollective / Smart Vote",
-    desc: "Le moment de trancher. On ne compte pas les mains, on pèse les âmes (EkoH). La décision tombe, elle devient loi et action.",
+    organ: "La décision",
+    desc: "Le moment de trancher. Selon les règles du groupe, les voisins décident d’essayer une planche de légumes. Ils conviennent de revoir le choix du verger après les mesures d’août.",
     icon: <Gavel className="w-6 h-6 text-amber-600" />,
     color: "bg-amber-50 border-amber-200"
   }
@@ -58,10 +58,10 @@ export default function ParlementInterieurPage() {
 
         <div className="mt-8 bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg">
           <strong className="block text-indigo-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Le jardin de quartier
           </strong>
           <p className="text-slate-800 italic">
-            "Décider seul, c'est être le tyran de soi-même. Décider ensemble, à l'intérieur de soi, c'est devenir souverain."
+            Avant de planter un arbre, écoute la personne qui a vu la terre disparaître sous l’eau.
           </p>
         </div>
       </div>
@@ -74,13 +74,13 @@ export default function ParlementInterieurPage() {
         </h2>
         <div className="grid md:grid-cols-3 gap-6">
           {RITUAL_ACTS.map((act) => (
-            <div key={act.step} className={`p-6 rounded-xl border ${act.color} hover:shadow-md transition-all`}>
+            <div key={act.step} className={`p-6 rounded-xl border ${act.color}`}>
               <div className="mb-4 bg-white p-3 rounded-full w-fit shadow-sm">
                 {act.icon}
               </div>
               <h3 className="font-bold text-slate-900 mb-1">{act.step}</h3>
               <div className="text-xs font-bold uppercase tracking-wider opacity-60 mb-3 text-slate-700">
-                via {act.organ}
+                {act.organ}
               </div>
               <p className="text-slate-700 text-sm leading-relaxed">
                 {act.desc}
@@ -97,18 +97,16 @@ export default function ParlementInterieurPage() {
           <h2 className="text-2xl font-bold text-white">Quand ouvrir le Parlement ?</h2>
         </div>
         <p className="mb-6 leading-relaxed">
-          Le Parlement coûte de l'énergie (Cognitive Load). Ne l'ouvrez pas pour des détails.
+          Le Parlement coûte de l’énergie. Garde-le pour les décisions qui engagent le groupe. Dans Konnaxion, les voisins peuvent consigner leur décision et ses raisons. Avec Orgo, ils organisent le travail à faire.
         </p>
         <div className="grid grid-cols-2 gap-8 text-sm text-center">
-          <div className="p-4 bg-slate-800 rounded-lg border border-slate-700 opacity-50">
-            <strong className="block text-slate-400 mb-1 uppercase tracking-wide">Refuser</strong>
-            Choisir la couleur d'un bouton.<br/>
-            (Laisser Orgo faire)
+          <div className="p-4 bg-slate-800 rounded-lg border border-slate-700">
+            <strong className="block text-slate-400 mb-1 uppercase tracking-wide">Un geste courant</strong>
+            Arroser les semis selon le calendrier convenu.
           </div>
           <div className="p-4 bg-indigo-900/40 rounded-lg border border-indigo-500/50">
-            <strong className="block text-indigo-300 mb-1 uppercase tracking-wide">Accepter</strong>
-            Accepter un projet risqué.<br/>
-            (Ouvrir Ethikos)
+            <strong className="block text-indigo-300 mb-1 uppercase tracking-wide">Un choix collectif</strong>
+            Réserver une partie du terrain aux arbres pour les vingt prochaines années.
           </div>
         </div>
       </section>

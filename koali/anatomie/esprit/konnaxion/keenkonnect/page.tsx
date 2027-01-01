@@ -54,7 +54,7 @@ export default function KeenKonnectPage() {
 
         <div className="mt-8 bg-teal-50 border-l-4 border-teal-500 p-6 rounded-r-lg">
           <strong className="block text-teal-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "Une idée seule est un fantôme. Une idée partagée devient un projet. Un projet réalisé devient une culture."
@@ -69,7 +69,7 @@ export default function KeenKonnectPage() {
           <h2 className="text-2xl font-bold text-white">De l'Intention à l'Action</h2>
         </div>
         <p className="mb-6 leading-relaxed">
-          Si <strong>Ethikos</strong> est le parlement (la parole) et <strong>Kollective</strong> est le juge (la décision), alors <strong>KeenKonnect</strong> est la main qui tient l'outil.
+          Si <strong>ethiKos</strong> est le parlement (la parole) et <strong>Kollective</strong> est le juge (la décision), alors <strong>KeenKonnect</strong> est la main qui tient l'outil.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 items-center justify-center mt-8 text-sm font-bold">
           <div className="px-4 py-2 bg-slate-800 rounded-lg border border-slate-600 text-slate-400">Intention (Kollective)</div>
@@ -128,7 +128,7 @@ export default function KeenKonnectPage() {
       {/* NAVIGATION FOOTER */}
       <div className="flex justify-between pt-10 border-t border-slate-200 mt-12">
         <a href="/koali/anatomie/esprit/konnaxion/kollective/smart-vote/" className="text-slate-500 hover:text-slate-900 font-medium flex items-center gap-2 transition-colors">
-          ← Retour à Smart Vote
+          ← Retour à SmartVote
         </a>
         <a href="/koali/anatomie/esprit/konnaxion/kreative/" className="text-pink-600 hover:text-pink-800 font-bold flex items-center gap-2 transition-colors">
           Aller vers Kreative (La Culture) →

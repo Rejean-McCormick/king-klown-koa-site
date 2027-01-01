@@ -53,7 +53,7 @@ export default function KreativePage() {
 
         <div className="mt-8 bg-pink-50 border-l-4 border-pink-500 p-6 rounded-r-lg">
           <strong className="block text-pink-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "Une machine a des pièces. Une tribu a des liens. Si tu oublies la culture, tu n'as plus qu'une usine."

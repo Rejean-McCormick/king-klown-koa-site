@@ -15,6 +15,7 @@ const publicFiles = [
   "site-copy-fr.js",
   "site-copy-en.js",
   "assets/koa-favicon.png",
+  "assets/koali-garden.webp",
   "assets/king-klown-atelier.webp",
   "assets/ksm-news-evidence.png",
   "assets/ksm-ekole.png",

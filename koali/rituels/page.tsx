@@ -15,7 +15,7 @@ export const metadata = {
 const RITUALS = [
   {
     title: "1. La Respiration du Sens",
-    subtitle: "L'Entrée (Input)",
+    subtitle: "L’écoute",
     desc: "Comment traiter l'information sans s'étouffer. Apprendre à inspirer le signal, le retenir pour le structurer, et expirer l'action.",
     href: "/koali/rituels/respiration-du-sens/",
     icon: <Wind className="w-6 h-6 text-sky-600" />,
@@ -23,7 +23,7 @@ const RITUALS = [
   },
   {
     title: "2. Le Parlement Intérieur",
-    subtitle: "Le Choix (Decision)",
+    subtitle: "Le choix",
     desc: "Comment trancher face à l'ambiguïté. Un rituel en trois actes pour convoquer les voix, instruire le dossier et poser un verdict.",
     href: "/koali/rituels/parlement-interieur/",
     icon: <Gavel className="w-6 h-6 text-purple-600" />,
@@ -47,13 +47,13 @@ export default function RituelsHubPage() {
         </div>
 
         <p className="text-xl text-slate-600 max-w-3xl leading-relaxed">
-          L'Anatomie décrit ce que le système <strong>est</strong>. Les Rituels décrivent ce que le système <strong>fait</strong>.
+          L’anatomie décrit les organes de Koali. Les rituels donnent un rythme à nos gestes. <strong>Écouter, puis choisir.</strong>{" "}
           Sans rituels, les organes s'atrophient. C'est l'hygiène de vie de Koali.
         </p>
 
         <div className="mt-8 bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg">
           <strong className="block text-indigo-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Le souffle de Koali
           </strong>
           <p className="text-slate-800 italic">
             "La machine est inerte. C'est le rite qui lui donne le souffle. Un système sans habitude n'est qu'un tas de ferraille."
@@ -65,21 +65,21 @@ export default function RituelsHubPage() {
       <section className="bg-slate-900 text-slate-300 p-8 rounded-2xl mb-16 border border-slate-700 shadow-xl">
         <div className="flex items-center gap-3 mb-6">
           <Heart className="w-6 h-6 text-rose-400" />
-          <h2 className="text-2xl font-bold text-white">Structure vs Vie</h2>
+          <h2 className="text-2xl font-bold text-white">Le jardin de quartier</h2>
         </div>
         <p className="mb-6 leading-relaxed">
-          Beaucoup d'organisations échouent non pas parce qu'elles manquent d'outils (Anatomie), mais parce qu'elles manquent de <strong>rythme</strong>.
+          Au printemps, les voisins hésitent entre un verger et un potager. L’un connaît la parcelle depuis vingt ans. L’autre vient d’y passer son premier hiver. <strong>Par où commencer ?</strong>
         </p>
         <div className="grid sm:grid-cols-2 gap-8 text-sm">
           <div className="p-4 bg-slate-800 rounded-lg border border-slate-600">
             <strong className="block text-slate-400 mb-2 uppercase tracking-wide">L'Anatomie</strong>
-            C'est l'espace. Les bases de données, les modules, les interfaces.<br/>
-            <em>"Où sont les choses ?"</em>
+            Un Kristal garde la carte, les relevés et les témoignages avec leurs sources.<br/>
+            <em>Que sait-on du terrain ?</em>
           </div>
           <div className="p-4 bg-rose-900/30 rounded-lg border border-rose-500/50">
             <strong className="block text-rose-300 mb-2 uppercase tracking-wide">Le Rituel</strong>
-            C'est le temps. Quand on ouvre, quand on ferme, quand on décide.<br/>
-            <em>"Quand fait-on les choses ?"</em>
+            Prendre le temps de vérifier les observations. Puis se réunir pour choisir ce qu’on essaiera ensemble.<br/>
+            <em>Quand décider ensemble ?</em>
           </div>
         </div>
       </section>
@@ -88,7 +88,7 @@ export default function RituelsHubPage() {
       <section className="mb-20">
         <h2 className="text-2xl font-bold text-slate-900 mb-8 flex items-center gap-2">
           <Repeat className="w-6 h-6 text-slate-700" />
-          Les 2 Piliers de la Pratique
+          Deux rituels à essayer
         </h2>
 
         <div className="grid gap-6">
@@ -121,8 +121,8 @@ export default function RituelsHubPage() {
 
       {/* NAVIGATION FOOTER */}
       <div className="flex justify-between pt-10 border-t border-slate-200 mt-12">
-        <a href="/koali/" className="text-slate-500 hover:text-slate-900 font-medium flex items-center gap-2 transition-colors">
-          ← Retour à l'Accueil Koali
+        <a href="/koali/original/" className="text-slate-500 hover:text-slate-900 font-medium flex items-center gap-2 transition-colors">
+          ← Retour à Koali
         </a>
         <a href="/koali/anatomie/" className="text-rose-600 hover:text-rose-800 font-bold flex items-center gap-2 transition-colors">
           Voir l'Anatomie (La Structure) →

@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: "Smart Vote — Le Jugement",
+  title: "SmartVote — Le Jugement",
   description: "Le Moteur de Décision. Consensus pondéré, vote quadratique et démocratie liquide pour éviter la tyrannie de la majorité.",
 };
 
@@ -55,21 +55,21 @@ export default function SmartVotePage() {
             <Vote className="w-10 h-10 text-indigo-700" />
           </div>
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-slate-900">
-            Smart Vote
+            SmartVote
           </h1>
         </div>
 
         <p className="text-xl text-slate-600 max-w-3xl leading-relaxed">
           La démocratie pure ("un homme, une voix") a un défaut : elle ignore la compétence.
-          Smart Vote est un moteur de <strong>consensus pondéré</strong> qui amplifie la pertinence.
+          SmartVote est un moteur de <strong>consensus pondéré</strong> qui amplifie la pertinence.
         </p>
 
         <div className="mt-8 bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg">
           <strong className="block text-indigo-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
-            "La foule est un bruit. Le jugement est une mélodie. Smart Vote est le chef d'orchestre qui baisse le volume du bruit pour entendre la mélodie."
+            "La foule est un bruit. Le jugement est une mélodie. SmartVote est le chef d'orchestre qui baisse le volume du bruit pour entendre la mélodie."
           </p>
         </div>
       </div>
@@ -81,7 +81,7 @@ export default function SmartVotePage() {
           <h2 className="text-2xl font-bold text-white">Le Calcul Intérieur</h2>
         </div>
         <p className="mb-4 leading-relaxed">
-          Dans ton propre cerveau, tu pratiques le Smart Vote tous les jours. Face à une décision médicale :
+          Dans ton propre cerveau, tu pratiques le SmartVote tous les jours. Face à une décision médicale :
         </p>
         <ul className="space-y-3 text-sm">
           <li className="flex gap-3">

@@ -60,7 +60,7 @@ export default function KonstructPage() {
 
         <div className="mt-8 bg-teal-50 border-l-4 border-teal-500 p-6 rounded-r-lg">
           <strong className="block text-teal-800 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Dans le récit
           </strong>
           <p className="text-slate-800 italic">
             "Une vision sans plan est une hallucination. Konstruct est l'échelle qui permet de descendre du nuage pour toucher le sol."

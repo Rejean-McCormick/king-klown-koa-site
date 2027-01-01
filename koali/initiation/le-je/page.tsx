@@ -16,7 +16,7 @@ export const metadata = {
 
 const NAVIGATION_MODES = [
   {
-    intent: "Quand tu veux que ça tienne (Survivre)",
+    intent: "Quand tu veux organiser l’action",
     action: "Descendre dans le Corps",
     organ: "Orgo",
     href: "/koali/anatomie/corps/orgo/",
@@ -24,7 +24,7 @@ const NAVIGATION_MODES = [
     color: "bg-emerald-50 border-emerald-100"
   },
   {
-    intent: "Quand tu veux décider (Juger)",
+    intent: "Quand tu veux délibérer ensemble",
     action: "Monter dans l'Esprit",
     organ: "Konnaxion",
     href: "/koali/anatomie/esprit/konnaxion/",
@@ -34,7 +34,7 @@ const NAVIGATION_MODES = [
   {
     intent: "Quand tu veux formuler (Dire)",
     action: "Prendre la Voix",
-    organ: "Architect",
+    organ: "SemantiK Architect",
     href: "/koali/anatomie/voix/architect/",
     icon: <Mic2 className="w-5 h-5 text-blue-600" />,
     color: "bg-blue-50 border-blue-100"
@@ -71,7 +71,7 @@ export default function LeJePage() {
 
         <div className="mt-8 bg-slate-900 text-slate-300 p-6 rounded-lg border-l-4 border-amber-500 shadow-xl">
           <strong className="block text-amber-500 font-bold uppercase tracking-widest text-xs mb-2">
-            Sceau de King Klown
+            Le fil du récit
           </strong>
           <p className="font-serif italic text-lg leading-relaxed">
             "Le Je n’est pas un roi. Le Je est une lumière.
@@ -89,13 +89,13 @@ export default function LeJePage() {
           </h2>
           <div className="prose prose-slate text-slate-600">
             <p>
-              Dans Koali, l'organisme (les serveurs, les bases de données, les modèles IA) tourne en permanence. C'est le corps biologique.
+              Quand tu quittes le jardin, la terre continue de boire la pluie. Tes notes restent là pour la personne qui viendra demain.
             </p>
             <p>
-              Toi, l'utilisateur, tu es le <strong>témoin</strong>. Tu allumes ta lampe de poche et tu éclaires une zone : tantôt l'éthique, tantôt l'action, tantôt la mémoire.
+              Tu allumes ta lampe de poche. Tu éclaires une zone. Tantôt la terre, tantôt les feuilles, tantôt la main qui a tracé le plan du jardin.
             </p>
             <p className="font-medium text-slate-900">
-              Le "Je" est un mode de lecture, pas l'objet lu.
+              Ta lumière laisse une part du jardin dans l’ombre. Que voit ton voisin de là où il se tient ?
             </p>
           </div>
         </div>
@@ -110,12 +110,12 @@ export default function LeJePage() {
               <span className="text-slate-500">Sommeil (Absence)</span>
             </li>
             <li className="flex items-center gap-3">
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-amber-400"></span>
               <span className="text-slate-900 font-bold">Focalisation (Le Je)</span>
             </li>
             <li className="flex items-center gap-3">
               <span className="w-2 h-2 rounded-full bg-slate-300"></span>
-              <span className="text-slate-500">Flow (Absorption)</span>
+              <span className="text-slate-500">Absorption</span>
             </li>
           </ul>
         </div>
@@ -167,7 +167,6 @@ export default function LeJePage() {
         <a href="/koali/initiation/" className="text-slate-500 hover:text-slate-900 font-medium flex items-center gap-2 transition-colors">
           ← Retour aux Axiomes
         </a>
-        {/* FIXED: 'une-journee' page was removed; redirecting to Rituals Index */}
         <a href="/koali/rituels/" className="text-amber-600 hover:text-amber-800 font-bold flex items-center gap-2 transition-colors">
           Voir les Rituels →
         </a>
