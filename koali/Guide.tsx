@@ -27,7 +27,13 @@ export function Guide({ french = false }: { french?: boolean }) {
   return (
     <main className="guide">
       <header className="hero">
-        <img src="/assets/koali-garden.webp" alt="" fetchPriority="high" />
+        <img
+          src="/assets/king-klown-atelier.webp"
+          alt={french ? "King Klown et ses collaborateurs examinent la carte du quartier." : "King Klown and his collaborators examine the neighbourhood map."}
+          width={1122}
+          height={1402}
+          fetchPriority="high"
+        />
         <div className="copy">
           <p className="eyebrow">{french ? "Univers King Klown" : "King Klown Universe"}</p>
           <h1>Koali</h1>
