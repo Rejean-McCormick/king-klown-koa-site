@@ -1,6 +1,16 @@
 "use strict";
 
 window.koaCopy = {
+  copied: "Lien copié",
+  copyFallback: "Copiez cette adresse",
+  sceneLink: "Voir la scène",
+  chainLink: "Voir le parcours",
+  relationLink: "Explorer la relation",
+  workshopLink: "Ouvrir l’atelier",
+  mapLink: "Voir la carte",
+  guideLink: "Lire le guide Koali",
+  bridgeLine: "« J’ai voté pour le chemin le plus court. Qui l’a déjà pris au printemps ? »",
+  resourcesLine: "« J’ai vu la vidéo. Qui a essayé la fiche en classe ? »",
   festivalSteps: [
     {
       label: "Titre publié",

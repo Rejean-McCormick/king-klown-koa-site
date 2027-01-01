@@ -18,7 +18,7 @@ export const metadata = {
 
 const CHAMBERS = [
   {
-    title: "1. KonnectED (La Mémoire)",
+    title: "1. KonnectED (La mémoire des apprentissages)",
     subtitle: "L'Hippocampe Social",
     desc: "Là où l'on apprend. Cartographier le savoir (Knowledge) et valider la compétence (CertifiKation).",
     href: "/koali/anatomie/esprit/konnaxion/konnected/",

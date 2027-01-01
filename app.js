@@ -6,18 +6,36 @@ const byId = (id) => document.getElementById(id);
 const sceneTabs = [...document.querySelectorAll("[data-scene]")];
 const announcement = byId("scene-announcement");
 
-function showScene(sceneId, moveFocus = false) {
-  for (const tab of sceneTabs) {
-    const active = tab.dataset.scene === sceneId;
-    tab.setAttribute("aria-selected", String(active));
-    tab.tabIndex = active ? 0 : -1;
-    byId(tab.getAttribute("aria-controls")).hidden = !active;
-    if (active && moveFocus) tab.focus();
+const share = byId("share-scene");
+const shareResult = byId("share-result");
+const address = byId("scene-address");
+const sceneSection = byId("scenes");
+const languageLink = document.querySelector(".language-switch a:not([aria-current])");
+const languagePage = languageLink.getAttribute("href");
+
+function showScene(tab, updateAddress = false) {
+  const panelId = tab.getAttribute("aria-controls");
+  for (const item of sceneTabs) {
+    const active = item === tab;
+    item.setAttribute("aria-selected", String(active));
+    item.tabIndex = active ? 0 : -1;
+    byId(item.getAttribute("aria-controls")).hidden = !active;
   }
+  const hash = "#" + panelId;
+  if (updateAddress && location.hash !== hash) history.pushState(null, "", hash);
+  languageLink.href = languagePage + hash;
+  shareResult.textContent = "";
+  address.hidden = true;
+}
+
+function restoreScene() {
+  const tab = sceneTabs.find(item => "#" + item.getAttribute("aria-controls") === location.hash);
+  showScene(tab || sceneTabs[0]);
+  if (tab) sceneSection.scrollIntoView({ behavior: "instant" });
 }
 
 sceneTabs.forEach((tab, index) => {
-  tab.addEventListener("click", () => showScene(tab.dataset.scene));
+  tab.addEventListener("click", () => showScene(tab, true));
   tab.addEventListener("keydown", (event) => {
     const shortcuts = {
       ArrowLeft: (index + sceneTabs.length - 1) % sceneTabs.length,
@@ -27,16 +45,40 @@ sceneTabs.forEach((tab, index) => {
     };
     if (!Object.hasOwn(shortcuts, event.key)) return;
     event.preventDefault();
-    showScene(sceneTabs[shortcuts[event.key]].dataset.scene, true);
+    const next = sceneTabs[shortcuts[event.key]];
+    showScene(next, true);
+    next.focus();
   });
 });
 
-for (const link of document.querySelectorAll("[data-open-scene]")) {
-  link.addEventListener("click", (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    showScene(link.dataset.openScene);
-  });
-}
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[data-open-scene]");
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const tab = sceneTabs.find(item => item.dataset.scene === link.dataset.openScene);
+  if (!tab) return;
+  event.preventDefault();
+  showScene(tab, true);
+  sceneSection.focus({ preventScroll: true });
+  sceneSection.scrollIntoView();
+});
+
+window.addEventListener("hashchange", restoreScene);
+restoreScene();
+
+share.hidden = false;
+share.addEventListener("click", async () => {
+  const tab = sceneTabs.find(item => item.getAttribute("aria-selected") === "true");
+  const link = new URL("#" + tab.getAttribute("aria-controls"), location.href).href;
+  try {
+    await navigator.clipboard.writeText(link);
+    shareResult.textContent = copy.copied;
+  } catch {
+    address.value = link;
+    address.hidden = false;
+    address.select();
+    shareResult.textContent = copy.copyFallback;
+  }
+});
 
 function bindStepper(name, steps, onStep = () => {}) {
   const button = byId(name + "-next");
@@ -83,6 +125,7 @@ function renderVote() {
   const [first, second] = view.values;
   const [firstChoice, secondChoice] = example.choices;
   byId("vote-title").textContent = example.title;
+  byId("line-smartvote").textContent = voteCase === "bridge" ? copy.bridgeLine : copy.resourcesLine;
   byId("vote-brief").textContent = example.brief;
   byId("vote-heading").textContent = heading;
   byId("vote-note").textContent = view.note || copy.voteLabels.defaultNote;
@@ -130,6 +173,20 @@ function normalized(text) {
   return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 }
 
+const sceneLinks = {
+  "FC-02": "festival",
+  "FC-07": "smartvote",
+  "FC-08": "decision",
+  "FC-10": "lecon",
+  "FC-11": "lecon",
+};
+const relatedPages = {
+  "FC-01": ["demos/explorateur.html#link/11", copy.relationLink],
+  "FC-16": [document.documentElement.lang === "en" ? "koali/en/" : "koali/", copy.guideLink],
+  "FC-17": ["demos/wormhole.html", copy.workshopLink],
+  "FC-22": ["https://koaliscenariomosaic.netlify.app/" + (document.documentElement.lang === "en" ? "en" : "fr") + "/worlds/", copy.mapLink],
+};
+
 function makeCard({ titre, resultat, outils, fc }) {
   const card = document.createElement("article");
   card.className = "tool-card";
@@ -141,7 +198,21 @@ function makeCard({ titre, resultat, outils, fc }) {
   const names = document.createElement("p");
   names.className = "tool-names";
   names.textContent = outils.join(" · ");
-  card.append(title, description, names);
+  const link = document.createElement("a");
+  link.className = "text-link";
+  if (sceneLinks[fc]) {
+    link.dataset.openScene = sceneLinks[fc];
+    link.href = "#scene-" + sceneLinks[fc];
+    link.textContent = copy.sceneLink;
+  } else if (relatedPages[fc]) {
+    [link.href, link.textContent] = relatedPages[fc];
+  } else {
+    const locale = document.documentElement.lang === "en" ? "" : "/fr";
+    link.href = "https://www.initkoa.org" + locale + "/ecosystem/functional-chains/" + fc;
+    link.textContent = copy.chainLink;
+  }
+  link.setAttribute("aria-label", link.textContent + " — " + titre);
+  card.append(title, description, names, link);
   return card;
 }
 

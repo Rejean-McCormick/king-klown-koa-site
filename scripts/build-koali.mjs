@@ -27,6 +27,7 @@ function documentFor(route, metadata, content) {
   const en = route === "/koali/en/";
   const home = en ? "/en.html" : "/";
   const language = en ? "/koali/" : "/koali/en/";
+  const guide = route === "/koali/" || en;
   const title = metadata.title.includes("Koali") ? metadata.title : metadata.title + " — Koali";
   return `<!doctype html>
 <html lang="${en ? "en" : "fr-CA"}">
@@ -36,6 +37,8 @@ function documentFor(route, metadata, content) {
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(metadata.description)}">
   <link rel="canonical" href="https://kk.uckk.org${route}">
+  ${guide ? `<link rel="alternate" hreflang="fr-CA" href="https://kk.uckk.org/koali/">
+  <link rel="alternate" hreflang="en" href="https://kk.uckk.org/koali/en/">` : ""}
   <link rel="icon" href="/assets/koa-favicon.png">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/koali/guide.css">
@@ -43,13 +46,13 @@ function documentFor(route, metadata, content) {
 <body class="koali">
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="${home}"><img src="/assets/koa-favicon.png" width="38" height="38" alt=""><span>kOA<small>King Klown</small></span></a>
+      <a class="brand" href="${home}"><img src="/assets/koa-favicon.png" width="38" height="38" alt=""><span>King Klown</span></a>
       <nav aria-label="${en ? "Guide" : "Guide Koali"}">
         <a href="${en ? "/koali/en/" : "/koali/"}">Koali</a>
         <a href="/koali/parcours/" hreflang="fr">${en ? "Paths (FR)" : "Parcours"}</a>
         <a href="/koali/anatomie/" hreflang="fr">${en ? "Anatomy (FR)" : "Anatomie"}</a>
         <a href="${wiki}${en ? "KK-en" : "KK-fr"}/">Omni-Wiki</a>
-        <a href="${language}" hreflang="${en ? "fr" : "en"}">${en ? "FR" : "EN"}</a>
+        <a href="${language}" hreflang="${en ? "fr" : "en"}">${en ? "FR" : guide ? "EN" : "Guide en anglais"}</a>
       </nav>
     </div>
   </header>

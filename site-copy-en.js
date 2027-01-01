@@ -1,4 +1,14 @@
 window.koaCopy = {
+  copied: "Link copied",
+  copyFallback: "Copy this address",
+  sceneLink: "View scene",
+  chainLink: "View workflow",
+  relationLink: "Explore the connection (FR)",
+  workshopLink: "Open workshop",
+  mapLink: "View map",
+  guideLink: "Read the Koali guide",
+  bridgeLine: "“I voted for the shortcut. Who’s tried it in the spring?”",
+  resourcesLine: "“I watched the video. Who’s tried the activity sheet in class?”",
   festivalSteps: [
     {
       label: "Published headline",

@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f2e8">
-  <meta name="description" content="King Klown présente le kOA Digital Ecosystem. Essayez ses scénarios et découvrez les outils pour connaître, choisir, agir et se souvenir.">
+  <meta name="description" content="King Klown vous invite à vérifier une information, suivre une décision et explorer les outils de kOA à travers cinq scènes interactives.">
+  <link rel="canonical" href="https://kk.uckk.org/">
   <title>King Klown présente le kOA Digital Ecosystem</title>
   <link rel="alternate" hreflang="fr-CA" href="index.html">
   <link rel="alternate" hreflang="en" href="en.html">
@@ -41,17 +42,31 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow rule">King Klown · kOA Digital Ecosystem</p>
-          <h1 id="titre">Des outils pour <em>agir ensemble.</em></h1>
-          <p class="hero-lead">Le <strong>kOA Digital Ecosystem</strong> réunit des applications qui aident une équipe à vérifier l’information, à prendre une décision et à suivre le travail qui en découle. L’équipe garde une trace du résultat pour son prochain projet.</p>
+          <h1 id="titre">J’ai une question <em>pour vous.</em></h1>
+          <p class="hero-lead">Je suis King Klown.</p>
+          <p class="hero-question">« Je suis entré trois fois au festival avec le même billet. Combien de personnes le journal a-t-il comptées ? »</p>
           <div class="hero-actions">
-            <a class="button primary" href="#parcours">Comment ça marche <span aria-hidden="true">↓</span></a>
-            <a class="button outline" href="#outils">Explorer les outils</a>
+            <a class="button primary" href="#scene-festival" data-open-scene="festival">Vérifier le chiffre du festival <span aria-hidden="true">→</span></a>
+            <a class="button outline" href="#scenes">Les cinq scènes</a>
           </div>
         </div>
         <figure class="hero-stage">
           <img src="assets/king-klown-atelier.webp" alt="King Klown et ses collaborateurs examinent ensemble une carte du quartier sur une table de travail." width="1122" height="1402" fetchpriority="high">
-          <figcaption><span class="ornament" aria-hidden="true">✦</span> King Klown <span class="caption-rule" aria-hidden="true"></span></figcaption>
+          <figcaption><a href="#king-klown"><span class="ornament" aria-hidden="true">✦</span> Qui est King Klown ? <span aria-hidden="true">↓</span></a></figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="identity" id="king-klown" aria-labelledby="identity-title">
+      <div class="wrap identity-inner">
+        <h2 id="identity-title">Qui est King Klown ?</h2>
+        <div>
+          <p>Réjean McCormick a créé King Klown pour donner un visage à une idée. Sur scène, le clown pose la question que tout le monde a oubliée. Dans la métaphysique de son auteur, il incarne la rupture qui fait naître la première différence au sein de l’univers.</p>
+          <div class="identity-links">
+            <a href="koali/mythos/king-klown/">Le personnage sur scène <span aria-hidden="true">→</span></a>
+            <a href="etherisme.html">L’Éthérisme cosmique <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -71,7 +86,7 @@
           <li><span class="cycle-mark" aria-hidden="true">↺</span><h3>Se souvenir</h3><p>L’an prochain, l’équipe retrouve le choix de la salle, la confirmation et les notes utiles pour recommencer.</p></li>
         </ol>
         <div class="cycle-actions">
-          <a class="button primary" href="#scenes" data-open-scene="decision">Essayer le suivi de la réservation <span aria-hidden="true">→</span></a>
+          <a class="button primary" href="#scene-decision" data-open-scene="decision">Essayer le suivi de la réservation <span aria-hidden="true">→</span></a>
           <a class="button outline" href="demos/explorateur.html#link/11" hreflang="fr">Explorer les relations</a>
         </div>
       </div>
@@ -82,9 +97,14 @@
         <div class="section-header stage-header">
           <div>
             <p class="eyebrow rule">Les outils en situation</p>
-            <h2 id="scenes-title">Essayez un cas concret.</h2>
+            <h2 id="scenes-title">Les scènes de King Klown</h2>
           </div>
-          <p>Suivez la réservation de l’atelier de la bibliothèque, ou choisissez une autre situation fictive. <a class="stage-back" href="#parcours">Revoir comment kOA fonctionne</a></p>
+          <p>Choisissez une situation fictive. À vous de vérifier, de comparer ou de décider. <a class="stage-back" href="#parcours">Revoir comment kOA fonctionne</a></p>
+        </div>
+        <div class="scene-toolbar">
+          <button type="button" class="share-scene" id="share-scene" hidden>Copier le lien de la scène</button>
+          <span id="share-result" role="status"></span>
+          <input id="scene-address" type="text" readonly hidden aria-label="Adresse de la scène">
         </div>
         <div class="scene-tabs" role="tablist" aria-label="Choisir une scène">
           <button type="button" id="tab-decision" role="tab" aria-selected="true" aria-controls="scene-decision" data-scene="decision">Suivre une décision</button>
@@ -97,6 +117,7 @@
           <div class="scene-copy">
             <p class="scene-status">Scénario · Vérifier une source</p>
             <h3>Le chiffre du festival</h3>
+            <p class="klown-line" id="line-festival">« Je suis entré trois fois avec le même billet. Le journal m’a compté combien de fois ? »</p>
             <p class="scene-brief">Vous travaillez au journal. Votre article annonce 420 visiteurs au festival. Un spectateur signale que son billet a été scanné trois fois. Vérifiez le rapport pour savoir ce que vous pouvez affirmer.</p>
             <div class="exercise" id="festival-exercise">
               <p class="exercise-label" id="festival-label">Titre publié</p>
@@ -115,6 +136,7 @@
           <div class="scene-copy">
             <p class="scene-status">Scénario · SmartVote</p>
             <h3 id="vote-title">Deux projets de pont.</h3>
+            <p class="klown-line" id="line-smartvote">« J’ai voté pour le chemin le plus court. Qui l’a déjà pris au printemps ? »</p>
             <p class="scene-brief" id="vote-brief">Vous faites partie d’un comité qui étudie deux tracés de pont. Comparez l’appui de l’ensemble des participants avec une lecture qui tient compte de l’expérience du terrain.</p>
             <div class="switcher vote-cases" role="group" aria-label="Situation SmartVote">
               <button type="button" data-vote-case="bridge" aria-pressed="true">Comparer des projets</button>
@@ -146,6 +168,7 @@
           <div class="scene-copy">
             <p class="scene-status">Scénario · Konnaxion et Orgo</p>
             <h3>La salle est-elle réservée&nbsp;?</h3>
+            <p class="klown-line" id="line-decision">« J’ai mon chapeau, mon discours et vingt invités. Et la salle, on l’a ? »</p>
             <p class="scene-brief">Votre association a approuvé un atelier gratuit à la bibliothèque. Avant de l’annoncer, vous devez savoir si la salle est confirmée. Ouvrez la tâche de réservation depuis la décision.</p>
             <div class="exercise">
               <p class="exercise-label" id="decision-label">Konnaxion · Décision</p>
@@ -169,6 +192,7 @@
           <div class="scene-copy">
             <p class="scene-status">Atelier · Workflow Studio</p>
             <h3>La table 17 attend.</h3>
+            <p class="klown-line" id="line-livraison">« La table 17 a le pied qui tremble. Faut-il déballer les 23 autres ? »</p>
             <p class="scene-brief">Vous coordonnez une livraison de 24 tables à la bibliothèque. Le camion est à quai, mais la table 17 doit être réinspectée. Choisissez si le camion peut partir et voyez quels préparatifs restent valides.</p>
             <div class="exercise">
               <p class="exercise-label">Le camion se présente</p>
@@ -195,6 +219,7 @@
           <div class="scene-copy">
             <p class="scene-status">Visite illustrée · Démo Ékole 3e année</p>
             <h3>Les invitations de Mila.</h3>
+            <p class="klown-line" id="line-lecon">« Moi, je lis “répartir les invitations”. Mila, elle, lit quoi ? »</p>
             <p class="scene-brief">Vous préparez une activité où l’élève aide Mila à organiser sa fête. Choisissez un point de vue pour retrouver la consigne côté élève, dans la préparation de l’enseignante ou sur la carte à imprimer.</p>
             <div class="exercise">
               <p class="exercise-label">Voir la consigne dans trois outils</p>

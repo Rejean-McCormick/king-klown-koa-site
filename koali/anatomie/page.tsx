@@ -29,7 +29,7 @@ const organs = [
   },
   {
     name: "Kristal",
-    role: "La mémoire",
+    role: "La mémoire des connaissances",
     description: "Une observation garde sa source, son contexte et son degré de validation. On peut la retrouver et la réexaminer.",
     href: "https://www.initkoa.org/technology/kristal",
     icon: Gem,
@@ -43,7 +43,7 @@ const organs = [
   },
   {
     name: "SwarmCraft",
-    role: "La mémoire narrative",
+    role: "La mémoire du récit",
     description: "Comment garder la continuité d’un récit, de son intention aux scènes qui le composent ?",
     href: "/koali/anatomie/memoire/swarmcraft/",
     icon: Gem,
