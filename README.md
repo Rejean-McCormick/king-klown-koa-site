@@ -55,7 +55,8 @@ The planned address is [kk.uckk.org](https://kk.uckk.org). Import this GitHub re
 ### Préparation locale avec Node.js / Local build with Node.js
 
 ```sh
-node scripts/build-site.mjs
+npm ci
+npm run build
 ```
 
 ## Structure

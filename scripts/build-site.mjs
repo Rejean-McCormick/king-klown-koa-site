@@ -1,6 +1,7 @@
 import { copyFileSync, existsSync, mkdirSync, realpathSync, rmSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildKoali } from "./build-koali.mjs";
 
 const root = realpathSync(fileURLToPath(new URL("../", import.meta.url)));
 const output = join(root, "dist");
@@ -36,4 +37,5 @@ for (const file of publicFiles) {
   copyFileSync(join(root, file), destination);
 }
 
-console.log(`Built ${publicFiles.length} public files in dist/.`);
+await buildKoali(root, output);
+console.log(`Built ${publicFiles.length} public files and the Koali guide in dist/.`);
