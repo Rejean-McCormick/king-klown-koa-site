@@ -63,11 +63,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex="0"]:focus
 h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; margin: 0; letter-spacing: -.045em; line-height: 1.02; }
 .hero h1 { font-size: clamp(3.25rem, 5.15vw, 5.1rem); margin: .22em 0 .28em; }
 .hero h1 em { display: block; color: var(--teal); font-weight: inherit; }
-.hero-lead { color: var(--muted); font-size: clamp(1.02rem, 1.45vw, 1.2rem); max-width: 495px; margin: 0 0 .45rem; }
+.hero-lead { color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.17rem); max-width: 54ch; margin: 0 0 1.7rem; }
 .hero-question {
   max-width: 28em;
-  font: italic clamp(1.35rem, 2.1vw, 1.85rem)/1.35 var(--serif);
-  margin: 0 0 1.7rem;
+  font: normal clamp(1.35rem, 1.85vw, 1.65rem)/1.33 var(--serif);
+  margin: 0 0 1.1rem;
 }
 .hero-stage figcaption a {
   display: inline-flex;
@@ -79,6 +79,61 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; margin: 0; letter-
 .hero-stage figcaption a::after { content: ''; position: absolute; inset: 0; }
 .hero-stage figcaption a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .hero-stage figcaption a:focus-visible { outline-color: var(--gold); }
+.game {
+  background: radial-gradient(ellipse at 95% 0%, #24534e 0%, transparent 65%), var(--stage);
+  color: var(--paper);
+}
+.game-intro {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  gap: 1.5rem 5vw;
+  align-items: start;
+}
+.game-intro h2 {
+  font-size: clamp(2.5rem, 4.7vw, 4.4rem);
+  text-wrap: balance;
+}
+.game-intro p {
+  max-width: 61ch;
+  margin: 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.23rem);
+  line-height: 1.65;
+}
+.game-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.4rem 5vw;
+  margin-top: 3rem;
+}
+.game-paths article {
+  border-top: 1px solid #97b4a466;
+  padding-top: 1.3rem;
+  display: flex;
+  flex-direction: column;
+}
+.game-paths h3 {
+  font-size: clamp(1.65rem, 2.4vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #f5d599;
+}
+.game-paths p {
+  color: #dce8e0;
+  max-width: 56ch;
+  margin: .85rem 0 1rem;
+}
+.game-paths a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  align-self: start;
+  margin-top: auto;
+  min-height: 44px;
+  font-size: .91rem;
+  font-weight: 650;
+  text-underline-offset: .28em;
+}
+.game-paths a:focus-visible { outline-color: var(--gold); }
 .identity {
   padding-block: clamp(2.4rem, 5vw, 4.5rem);
   background: #eee3d1;
@@ -266,6 +321,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; margin: 0; letter-
   .hero-copy { padding: 7px 0 0; }
   .hero h1 { font-size: clamp(2.8rem, 8.65vw, 4.55rem); }
   .hero-lead { margin-bottom: 1.2rem; }
+  .game-paths { margin-top: 2rem; gap: 1.5rem; }
   .hero-stage { width: 100%; max-width: 510px; }
   .hero-stage img { height: clamp(300px, 96vw, 490px); object-position: 50% 42%; }
   .cycle-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -275,7 +331,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; margin: 0; letter-
   .cycle-list h3 { font-size: 1.4rem; margin-top: .55rem; }
   .cycle-list p { font-size: .86rem; }
   .cycle-mark { width: 30px; height: 30px; font-size: .98rem; }
-  .identity-inner, .section-header, .scene-panel, .offstage-inner { grid-template-columns: 1fr; }
+  .game-intro, .game-paths, .identity-inner, .section-header, .scene-panel, .offstage-inner { grid-template-columns: 1fr; }
   .section-header { gap: 10px; }
   .scene-copy { padding: 23px; }
   .scene-visual { min-height: 215px; }
