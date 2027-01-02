@@ -4,44 +4,36 @@ import {
   Calculator,
   GitPullRequest,
   Target,
-  Database,
   ArrowRight
 } from 'lucide-react';
 
 export const metadata = {
   title: "SmartVote — Le Jugement",
-  description: "Le Moteur de Décision. Consensus pondéré, vote quadratique et démocratie liquide pour éviter la tyrannie de la majorité.",
+  description: "Comparer la participation et les avis éclairés avant une décision collective.",
 };
 
 const MECHANICS = [
   {
-    title: "1. Pondération EkoH",
-    subtitle: "Contextual Weighting",
-    desc: "Le vote n'est pas égalitaire, il est équitable. La voix de l'expert pèse plus lourd dans son domaine. Sur du code, le Senior vaut x5. Sur la couleur du logo, il vaut x1.",
+    title: "La participation",
+    subtitle: "Qui soutient quel projet ?",
+    desc: "Dans la première lecture, chaque participation compte autant. Le groupe voit comment les appuis se répartissent entre les deux tracés.",
     icon: <Scale className="w-5 h-5 text-indigo-600" />,
     color: "bg-indigo-50 border-indigo-200"
   },
   {
-    title: "2. Vote Quadratique",
-    subtitle: "Cost of Intensity",
-    desc: "Pour crier fort, il faut payer cher. Le coût du vote augmente au carré de son intensité. Cela force à choisir ses batailles et modère les extrêmes.",
+    title: "L’avis éclairé",
+    subtitle: "Que nous apprend le terrain ?",
+    desc: "La seconde lecture tient compte de l’expérience pertinente pour cette question. Les relevés de crue et les témoignages des riverains peuvent éclairer le choix.",
     icon: <Calculator className="w-5 h-5 text-rose-600" />,
     color: "bg-rose-50 border-rose-200"
   },
   {
-    title: "3. Démocratie Liquide",
-    subtitle: "Delegation Graph",
-    desc: "L'humilité systémique. 'Je ne sais pas, mais je fais confiance à Alice'. On peut déléguer son vote dynamiquement par domaine.",
+    title: "La décision",
+    subtitle: "Qui a le mandat de choisir ?",
+    desc: "Les personnes habilitées suivent la procédure du groupe. Elles peuvent demander une étude complémentaire avant de décider et consigner leurs raisons dans Konnaxion.",
     icon: <GitPullRequest className="w-5 h-5 text-emerald-600" />,
     color: "bg-emerald-50 border-emerald-200"
   }
-];
-
-const DATA_MODELS = [
-  "SmartVoteProposal (La Question)",
-  "SmartVoteCast (Le Bulletin)",
-  "VoteWeightConfig (La Règle du Jeu)",
-  "DelegationGraph (Le Réseau de Confiance)"
 ];
 
 export default function SmartVotePage() {
@@ -60,8 +52,7 @@ export default function SmartVotePage() {
         </div>
 
         <p className="text-xl text-slate-600 max-w-3xl leading-relaxed">
-          La démocratie pure ("un homme, une voix") a un défaut : elle ignore la compétence.
-          SmartVote est un moteur de <strong>consensus pondéré</strong> qui amplifie la pertinence.
+          Deux tracés pour un pont. Le plus court attire la majorité. Pourtant, les personnes qui connaissent les crues du printemps préfèrent le passage en amont. <strong>SmartVote</strong> permet de comparer ces deux lectures avant que le groupe décide.
         </p>
 
         <div className="mt-8 bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg">
@@ -69,42 +60,29 @@ export default function SmartVotePage() {
             Dans le récit
           </strong>
           <p className="text-slate-800 italic">
-            "La foule est un bruit. Le jugement est une mélodie. SmartVote est le chef d'orchestre qui baisse le volume du bruit pour entendre la mélodie."
+            « Quand la rivière monte, quel chemin reste ouvert ? » demande King Klown. Sur la carte, sa main suit le tracé. Sur la berge, sa botte retrouve la marque de la dernière crue.
           </p>
         </div>
       </div>
 
-      {/* HUMAN PARALLEL */}
       <section className="bg-slate-900 text-slate-300 p-8 rounded-2xl mb-16 border border-slate-700 shadow-xl">
         <div className="flex items-center gap-3 mb-6">
           <Target className="w-6 h-6 text-indigo-400" />
-          <h2 className="text-2xl font-bold text-white">Le Calcul Intérieur</h2>
+          <h2 className="text-2xl font-bold text-white">Deux lectures du même choix</h2>
         </div>
         <p className="mb-4 leading-relaxed">
-          Dans ton propre cerveau, tu pratiques le SmartVote tous les jours. Face à une décision médicale :
+          Dans cette simulation, 61 % des appuis vont au pont direct. Dans la lecture consultative qui tient compte de l’expérience du terrain, 57 % vont au pont en amont.
         </p>
-        <ul className="space-y-3 text-sm">
-          <li className="flex gap-3">
-            <span className="text-rose-400 font-bold">Emotion :</span>
-            <span>"J'ai peur" (Poids émotionnel fort, poids technique nul).</span>
-          </li>
-          <li className="flex gap-3">
-            <span className="text-emerald-400 font-bold">Médecin :</span>
-            <span>"Ceci est sans danger" (Poids technique très fort).</span>
-          </li>
-          <li className="flex gap-3">
-            <span className="text-slate-400 font-bold">Voisin :</span>
-            <span>"J'ai lu sur internet..." (Poids nul, filtré).</span>
-          </li>
-        </ul>
-        <p className="mt-6 text-indigo-200 italic text-sm">
-          Tu ne comptes pas les voix. Tu pèses la pertinence.
+        <p className="mb-6 leading-relaxed">
+          Quels accès risquent de disparaître sous l’eau ? La divergence invite le comité à examiner les raisons de chaque choix. La règle de décision appartient au groupe.
         </p>
+        <a href="/index.html#scene-smartvote" className="text-indigo-200 font-bold underline">
+          Comparer les deux tracés dans la scène de King Klown →
+        </a>
       </section>
 
-      {/* 3 MECHANICS GRID */}
       <section className="mb-20">
-        <h2 className="text-2xl font-bold text-slate-900 mb-8">Les 3 Mécaniques de Justice</h2>
+        <h2 className="text-2xl font-bold text-slate-900 mb-8">De la consultation à la décision</h2>
         <div className="grid gap-6">
           {MECHANICS.map((mech) => (
             <div key={mech.title} className={`flex gap-6 p-6 rounded-xl border ${mech.color} hover:shadow-sm transition-all`}>
@@ -125,28 +103,13 @@ export default function SmartVotePage() {
         </div>
       </section>
 
-      {/* DATA SKELETON */}
-      <section className="mb-16">
-        <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-          <Database className="w-5 h-5 text-slate-500" />
-          L'Ossature (Modèles)
-        </h2>
-        <div className="flex flex-wrap gap-3">
-          {DATA_MODELS.map((model, i) => (
-            <span key={i} className="px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-sm font-mono text-slate-600">
-              {model}
-            </span>
-          ))}
-        </div>
-      </section>
-
       {/* NAVIGATION FOOTER */}
       <div className="flex justify-between pt-10 border-t border-slate-200 mt-12">
         <a href="/koali/anatomie/esprit/konnaxion/kollective/ekoh/" className="text-amber-600 hover:text-amber-800 font-bold flex items-center gap-2 transition-colors">
           ← Retour à EkoH
         </a>
         <a href="/koali/anatomie/esprit/konnaxion/keenkonnect/" className="text-emerald-600 hover:text-emerald-800 font-bold flex items-center gap-2 transition-colors">
-          Passer à l'Action (KeenKonnect) →
+          Passer à l’action avec KeenKonnect →
         </a>
       </div>
 

@@ -10,22 +10,22 @@ import {
 
 export const metadata = {
   title: "Kollective Intelligence — Conscience & Jugement",
-  description: "L'endroit où l'on tranche. EkoH (Conscience) et SmartVote (Jugement).",
+  description: "Comment l’expérience de chacun éclaire la décision du groupe avec EkoH et SmartVote.",
 };
 
 const ORGANS = [
   {
     title: "EkoH (La Conscience)",
-    subtitle: "Mémoire Morale & Réputation",
-    desc: "Qui parle ? EkoH est la trace vivante de la fiabilité. Elle s'érode avec le temps (Decay) pour forcer la vertu active.",
+    subtitle: "Mémoire des contributions",
+    desc: "Qui a observé les crues ? EkoH aide à retrouver les contributions pertinentes pour comprendre le terrain.",
     href: "/koali/anatomie/esprit/konnaxion/kollective/ekoh/",
     icon: <Fingerprint className="w-6 h-6 text-amber-600" />,
     color: "bg-amber-50 border-amber-200"
   },
   {
     title: "SmartVote (Le Jugement)",
-    subtitle: "Décision & Consensus Pondéré",
-    desc: "Comment décider ? SmartVote utilise le poids d'EkoH pour trancher. Il cherche le consensus qualifié, pas la tyrannie de la majorité.",
+    subtitle: "Participation et avis éclairé",
+    desc: "SmartVote permet de comparer l’ensemble des appuis et une lecture consultative qui tient compte de l’expérience du terrain.",
     href: "/koali/anatomie/esprit/konnaxion/kollective/smart-vote/",
     icon: <Vote className="w-6 h-6 text-indigo-600" />,
     color: "bg-indigo-50 border-indigo-200"
@@ -48,8 +48,7 @@ export default function KollectiveHubPage() {
         </div>
 
         <p className="text-xl text-slate-600 max-w-3xl leading-relaxed">
-          Après le savoir (KonnectED) et le débat (ethiKos), il faut bien finir par <strong>trancher</strong>.
-          Kollective Intelligence est le siège du verdict.
+          Le village étudie deux tracés pour un pont. Après la recherche dans KonnectED et le débat dans ethiKos, les participants doivent choisir. <strong>Kollective Intelligence</strong> relie la mémoire des contributions au jugement du groupe.
         </p>
 
         <div className="mt-8 bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg">
@@ -66,7 +65,7 @@ export default function KollectiveHubPage() {
       <section className="mb-20">
         <h2 className="text-2xl font-bold text-slate-900 mb-8 flex items-center gap-2">
           <Brain className="w-6 h-6 text-slate-700" />
-          Les Deux Têtes du Verdict
+          Deux organes du jugement collectif
         </h2>
 
         <div className="grid md:grid-cols-2 gap-6">
@@ -101,24 +100,24 @@ export default function KollectiveHubPage() {
       <section className="bg-slate-900 text-slate-300 p-8 rounded-2xl mb-16 border border-slate-700 shadow-xl">
         <div className="flex items-center gap-3 mb-6">
           <Scale className="w-6 h-6 text-indigo-400" />
-          <h2 className="text-2xl font-bold text-white">Le Parallèle Humain</h2>
+          <h2 className="text-2xl font-bold text-white">Qui décide du tracé ?</h2>
         </div>
         <p className="mb-6 leading-relaxed">
-          Dans l'humain, le jugement n'est pas un calcul froid. Il est coloré par la mémoire ("cette source est fiable") et l'urgence de l'instant.
+          Une riveraine se souvient de la dernière crue. Un ingénieur connaît les contraintes de construction. Le groupe peut tenir compte de leurs observations et de celles des autres habitants avant de décider selon ses règles.
         </p>
         <ul className="space-y-4">
           <li className="flex items-start gap-3">
             <Activity className="w-5 h-5 text-amber-500 mt-0.5" />
             <div>
-              <strong className="block text-white text-sm">L'Expérience (EkoH)</strong>
-              <span className="text-slate-400 text-xs">"Je sais ce que tu as fait hier."</span>
+              <strong className="block text-white text-sm">L’expérience (EkoH)</strong>
+              <span className="text-slate-400 text-xs">« Qui a relevé la hauteur de l’eau au printemps ? »</span>
             </div>
           </li>
           <li className="flex items-start gap-3">
             <Gavel className="w-5 h-5 text-indigo-500 mt-0.5" />
             <div>
-              <strong className="block text-white text-sm">L'Acte (SmartVote)</strong>
-              <span className="text-slate-400 text-xs">"Je décide maintenant, avec le poids de ce savoir."</span>
+              <strong className="block text-white text-sm">La comparaison des avis (SmartVote)</strong>
+              <span className="text-slate-400 text-xs">« Que nous apprend l’écart entre les deux lectures des appuis ? »</span>
             </div>
           </li>
         </ul>

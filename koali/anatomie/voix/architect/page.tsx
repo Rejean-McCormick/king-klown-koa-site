@@ -133,8 +133,8 @@ export default function ArchitectPage() {
         <a href="/koali/anatomie/sens/sentient/" className="text-slate-500 hover:text-slate-900 font-medium flex items-center gap-2 transition-colors">
           ← Écouter (SenTient)
         </a>
-        <a href="https://www.initkoa.org/technology/kristal" className="text-indigo-600 hover:text-indigo-800 font-bold flex items-center gap-2 transition-colors">
-          Consulter les connaissances (Kristal) →
+        <a href="https://www.initkoa.org/technology/kristal" hrefLang="en" className="text-indigo-600 hover:text-indigo-800 font-bold flex items-center gap-2 transition-colors">
+          Consulter les connaissances (Kristal, EN) →
         </a>
       </div>
 

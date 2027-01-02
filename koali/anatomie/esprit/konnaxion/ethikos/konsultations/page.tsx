@@ -30,9 +30,9 @@ const SERVICES = [
     color: "bg-amber-50 border-amber-200"
   },
   {
-    title: "3. Le Vote Pondéré",
+    title: "3. La lecture des avis",
     role: "weighted_consultation_vote",
-    desc: "Voter avec sa conscience (EkoH). L'expertise peut éclairer le choix sans fermer la porte.",
+    desc: "La consultation recueille les avis de tous. Une seconde lecture peut mettre en lumière l’expérience pertinente pour la question posée.",
     icon: <Vote className="w-5 h-5 text-purple-600" />,
     color: "bg-purple-50 border-purple-200"
   },

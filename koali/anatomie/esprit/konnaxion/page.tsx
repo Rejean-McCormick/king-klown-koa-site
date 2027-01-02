@@ -34,9 +34,9 @@ const CHAMBERS = [
     color: "bg-purple-50 border-purple-200"
   },
   {
-    title: "3. Kollective (Le Verdict)",
+    title: "3. Kollective (Le jugement collectif)",
     subtitle: "Conscience & Jugement",
-    desc: "Là où l'on tranche. EkoH pèse la réputation et SmartVote soutient les procédures de vote du groupe.",
+    desc: "EkoH aide à reconnaître les contributions pertinentes. SmartVote permet de comparer les appuis avant que le groupe décide selon ses règles.",
     href: "/koali/anatomie/esprit/konnaxion/kollective/",
     icon: <Gavel className="w-6 h-6 text-amber-600" />,
     color: "bg-amber-50 border-amber-200"

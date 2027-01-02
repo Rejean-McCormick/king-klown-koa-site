@@ -411,10 +411,10 @@ export default function AmeArtificiellePage() {
       {/* FOOTER */}
       <div className="flex justify-between pt-10 border-t border-slate-200 mt-12">
         <a
-          href="https://www.initkoa.org/technology/kristal"
+          href="https://www.initkoa.org/technology/kristal" hrefLang="en"
           className="text-slate-500 hover:text-slate-900 font-medium flex items-center gap-2 transition-colors"
         >
-          ← Explorer la connaissance (Kristal)
+          ← Explorer la connaissance (Kristal, EN)
         </a>
 
         <a

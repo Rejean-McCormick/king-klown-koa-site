@@ -23,7 +23,7 @@ function showScene(tab, updateAddress = false) {
   }
   const hash = "#" + panelId;
   if (updateAddress && location.hash !== hash) history.pushState(null, "", hash);
-  languageLink.href = languagePage + hash;
+  languageLink.href = languagePage + location.hash;
   shareResult.textContent = "";
   address.hidden = true;
 }
@@ -180,11 +180,12 @@ const sceneLinks = {
   "FC-10": "lecon",
   "FC-11": "lecon",
 };
+const english = document.documentElement.lang === "en";
 const relatedPages = {
   "FC-01": ["demos/explorateur.html#link/11", copy.relationLink],
-  "FC-16": [document.documentElement.lang === "en" ? "koali/en/" : "koali/", copy.guideLink],
-  "FC-17": ["demos/wormhole.html", copy.workshopLink],
-  "FC-22": ["https://koaliscenariomosaic.netlify.app/" + (document.documentElement.lang === "en" ? "en" : "fr") + "/worlds/", copy.mapLink],
+  "FC-16": [english ? "koali/en/" : "koali/", copy.guideLink],
+  "FC-17": ["demos/wormhole.html?lang=" + (english ? "en" : "fr"), copy.workshopLink],
+  "FC-22": ["https://koaliscenariomosaic.netlify.app/" + (english ? "en" : "fr") + "/worlds/", copy.mapLink],
 };
 
 function makeCard({ titre, resultat, outils, fc }) {
@@ -207,10 +208,11 @@ function makeCard({ titre, resultat, outils, fc }) {
   } else if (relatedPages[fc]) {
     [link.href, link.textContent] = relatedPages[fc];
   } else {
-    const locale = document.documentElement.lang === "en" ? "" : "/fr";
+    const locale = english ? "" : "/fr";
     link.href = "https://www.initkoa.org" + locale + "/ecosystem/functional-chains/" + fc;
     link.textContent = copy.chainLink;
   }
+  if (english && fc === "FC-01") link.hreflang = "fr";
   link.setAttribute("aria-label", link.textContent + " — " + titre);
   card.append(title, description, names, link);
   return card;

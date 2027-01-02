@@ -63,10 +63,11 @@ const ANATOMY_TERMS = [
 const SUBSYSTEM_TERMS = [
   { term: "KonnectED", def: "Mémoire vivante. Apprentissage (Knowledge) et certification." },
   { term: "ethiKos", def: "Gouvernance intérieure. Débats (Korum) et consultations." },
-  { term: "Kollective", def: "Jugement. Réputation (EkoH) et décision (SmartVote)." },
+  { term: "Kollective", def: "Le jugement collectif. Le groupe s’appuie sur la mémoire des contributions et la comparaison des avis pour décider." },
   { term: "KeenKonnect", def: "Tissu social. Gestion de projets (Konstruct) et fichiers." },
   { term: "Kreative", def: "Culture. Gestion du réseau (Kontact) et patrimoine." },
-  { term: "EkoH", def: "La trace de réputation qui s'érode avec le temps (Decay)." },
+  { term: "EkoH", def: "La mémoire de l’expérience. EkoH aide à repérer les contributions pertinentes pour une question précise." },
+  { term: "SmartVote", def: "Deux lectures des appuis. La participation de tous et l’avis consultatif qui tient compte de l’expérience pertinente." },
   { term: "King Klown", def: "Le persona narratif qui guide l'utilisateur dans le mythe." }
 ];
 

@@ -16,7 +16,7 @@ export const metadata = {
 
 const FEATURES = [
   {
-    title: "L'Échelle de Stance (-3...+3)",
+    title: "L’échelle des positions (−3 à +3)",
     desc: "L'humain n'est pas binaire. Korum interdit le 'Oui/Non'. On choisit une nuance : 'Plutôt pour (+1)', 'Absolument contre (-3)', 'Neutre (0)'.",
     icon: <BarChart className="w-5 h-5 text-indigo-600" />,
     color: "bg-indigo-50 border-indigo-200"
@@ -28,8 +28,8 @@ const FEATURES = [
     color: "bg-blue-50 border-blue-200"
   },
   {
-    title: "Cohorte d'Experts",
-    desc: "Une lampe posée sur la compétence. Une fois 12 experts (EkoH) atteints, leur avis est mis en lumière sans masquer la foule.",
+    title: "Les savoirs du terrain",
+    desc: "Une riveraine connaît les crues. Un ingénieur connaît les matériaux. Les contributions repérées avec EkoH donnent au groupe des pistes à approfondir.",
     icon: <Users className="w-5 h-5 text-amber-600" />,
     color: "bg-amber-50 border-amber-200"
   },
@@ -84,7 +84,7 @@ export default function KorumPage() {
           <h2 className="text-2xl font-bold text-white">La Forge du Désaccord</h2>
         </div>
         <p className="mb-6 leading-relaxed">
-          Korum n'est pas le tribunal (ça c'est SmartVote). Korum est l'espace de <strong>suspension</strong> avant le verdict. C'est là où l'on accepte de ne pas savoir encore, de changer d'avis, de nuancer sa position sans se trahir.
+          Korum est l’espace de <strong>suspension</strong> avant la décision. On peut y changer d’avis et nuancer sa position. Le groupe peut ensuite comparer les appuis dans SmartVote avant de choisir selon ses règles.
         </p>
         <div className="grid grid-cols-7 text-center text-xs font-mono font-bold mt-8 gap-1">
           <div className="p-2 bg-rose-900/50 text-rose-300 rounded">-3</div>
@@ -95,7 +95,7 @@ export default function KorumPage() {
           <div className="p-2 bg-emerald-800/50 text-emerald-300 rounded">+2</div>
           <div className="p-2 bg-emerald-900/50 text-emerald-300 rounded">+3</div>
         </div>
-        <p className="text-center text-xs text-slate-500 mt-2 uppercase tracking-widest">Échelle de Stance</p>
+        <p className="text-center text-xs text-slate-500 mt-2 uppercase tracking-widest">Échelle des positions</p>
       </section>
 
       {/* FEATURES GRID */}

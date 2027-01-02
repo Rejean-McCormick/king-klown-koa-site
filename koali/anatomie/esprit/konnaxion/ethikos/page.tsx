@@ -38,7 +38,7 @@ const RITUAL_STEPS = [
   "2. Poser la stance (-3...+3)",
   "3. Argumenter en fils (Threads)",
   "4. Laisser l'expertise éclairer (Cohortes)",
-  "5. Attendre le verdict (SmartVote)"
+  "5. Comparer les avis (SmartVote) et décider ensemble"
 ];
 
 export default function ethiKosHubPage() {

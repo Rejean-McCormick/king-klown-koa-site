@@ -270,7 +270,7 @@ button.trial{background:#e0f1dc;color:#0c5b48;border-color:#b8d6c5}button.trial:
 <body>
 <header>
   <div class="wrap head">
-  <a class="brand" href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label="Open Wormhole" title="Wormhole" style="color:inherit;text-decoration:none"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><path d="M5 18h4C18 18 14 7 23 7h6M9 18C18 18 14 29 23 29h6" stroke="#88e3c1" stroke-width="3" fill="none"/><circle cx="6" cy="18" r="4" fill="#fff"/><rect x="23" y="3" width="8" height="8" rx="2" fill="#dff589"/><rect x="23" y="25" width="8" height="8" rx="2" fill="#88e3c1"/></svg>
+  <a class="brand" href="./wormhole.html?lang=en" target="_blank" rel="noopener noreferrer" aria-label="Open Wormhole" title="Wormhole" style="color:inherit;text-decoration:none"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><path d="M5 18h4C18 18 14 7 23 7h6M9 18C18 18 14 29 23 29h6" stroke="#88e3c1" stroke-width="3" fill="none"/><circle cx="6" cy="18" r="4" fill="#fff"/><rect x="23" y="3" width="8" height="8" rx="2" fill="#dff589"/><rect x="23" y="25" width="8" height="8" rx="2" fill="#88e3c1"/></svg>
     kOA <span>Workflow Studio</span></a>
   <nav id="nav" aria-label="Workspace"></nav>
   <div class="actions"><button type="button" id="orkestra-return" data-a="orkestra-return" hidden>Return to OrKestra</button><button data-a="help" aria-label="Quick guide">?</button><button data-a="files" class="bright">Files ↗</button></div>
@@ -888,8 +888,8 @@ for(const r of JOURNEYS){
 const style500=document.createElement('style');style500.textContent=JOURNEY_CSS;document.head.appendChild(style500);
 if(window.top===window.self){
  const logo=document.querySelector('header .brand');
- if(logo&&!logo.closest('a')&&!logo.querySelector('a')&&!document.querySelector('header a[href*="127.0.0.1:47653"]')){
-  const jump=document.createElement('a');jump.href='http://127.0.0.1:47653/';jump.target='_blank';jump.rel='noopener';jump.title='Wormhole';
+ if(logo&&!logo.closest('a')&&!logo.querySelector('a')&&!document.querySelector('header a.j-brand')){
+  const jump=document.createElement('a');jump.href='./wormhole.html?lang=en';jump.target='_blank';jump.rel='noopener';jump.title='Wormhole';
   jump.className='j-brand';logo.before(jump);jump.append(logo)
  }
 }

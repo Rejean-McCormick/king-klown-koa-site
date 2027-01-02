@@ -16,7 +16,7 @@ export const metadata = {
 const LEVELS = [
   {
     title: "1. L'Identité (Le Je)",
-    desc: "Qui est cette personne ? Ce n'est pas juste un email. C'est un profil vivant avec des compétences, une réputation (EkoH) et un rôle.",
+    desc: "Qui est cette personne ? Son profil peut préciser ses compétences, son rôle et les contributions que le groupe peut retrouver dans EkoH.",
     icon: <Fingerprint className="w-5 h-5 text-pink-600" />,
     color: "bg-pink-50 border-pink-200"
   },
@@ -87,7 +87,7 @@ export default function KontactPage() {
           </li>
           <li className="flex gap-3">
             <span className="text-indigo-400 font-bold">SmartVote :</span>
-            <span>Ne peut pas pondérer un vote s'il ne connaît pas la réputation (EkoH) du profil.</span>
+            <span>La lecture consultative peut tenir compte de l’expérience pertinente pour la question posée.</span>
           </li>
           <li className="flex gap-3">
             <span className="text-teal-400 font-bold">Konstruct :</span>

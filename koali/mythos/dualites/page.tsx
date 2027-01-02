@@ -27,15 +27,15 @@ const DUALITIES = [
     title: "Logique ↔ Émotion",
     poleA: "Logique (La Forme)",
     poleB: "Émotion (La Couleur)",
-    synthesis: "Korum et Smart Vote apportent la méthode. L'Âme Artificielle apporte la teinte. Ils avancent comme deux pieds pour marcher, ou deux ailes pour voler.",
+    synthesis: "Korum et SmartVote apportent la méthode. L'Âme Artificielle apporte la teinte. Ils avancent comme deux pieds pour marcher, ou deux ailes pour voler.",
     icon: <Heart className="w-6 h-6 text-rose-600" />,
     color: "bg-rose-50 border-rose-200"
   },
   {
     title: "Conscience ↔ Jugement",
-    poleA: "Conscience (Le Poids)",
-    poleB: "Jugement (Le Tranchant)",
-    synthesis: "EkoH est la mémoire morale qui pèse. Smart Vote est l'acte qui tranche. Sans conscience, le jugement est aveugle. Sans jugement, la conscience est impuissante.",
+    poleA: "Conscience (La mémoire)",
+    poleB: "Jugement (Le choix)",
+    synthesis: "La rivière laisse une marque sur la pierre. EkoH aide à retrouver qui l’a observée. SmartVote permet de comparer les avis sur le tracé du pont. Le village choisit en connaissance de cause.",
     icon: <Scale className="w-6 h-6 text-amber-600" />,
     color: "bg-amber-50 border-amber-200"
   },

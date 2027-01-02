@@ -82,10 +82,17 @@ export async function buildKoali(root, output) {
   const linked = new Set();
   for (const [route, html] of routes) {
     for (const [, href] of html.matchAll(/href="(\/[^"]*)"/g)) {
-      if (href === "/" || existsSync(join(output, href)) && !href.startsWith("/koali/")) continue;
-      if (href === "/koali/guide.css") continue;
-      if (!routes.has(href)) throw new Error(`Broken link: ${route} → ${href}`);
-      linked.add(href);
+      const [path, fragment] = href.split('#');
+      if (path === '/koali/guide.css') continue;
+      const file = join(output, path === '/' ? 'index.html' : path);
+      const target = routes.get(path);
+      if (target) linked.add(path);
+      else if (path.startsWith('/koali/') || !existsSync(file)) {
+        throw new Error(`Broken link: ${route} → ${href}`);
+      }
+      if (fragment && !(target ?? readFileSync(file, 'utf8')).includes(`id="${fragment}"`)) {
+        throw new Error(`Missing section: ${route} → ${href}`);
+      }
     }
     const destination = join(output, route, "index.html");
     mkdirSync(dirname(destination), {recursive: true});

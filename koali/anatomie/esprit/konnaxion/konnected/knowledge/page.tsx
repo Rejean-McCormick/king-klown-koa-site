@@ -143,8 +143,8 @@ export default function KnowledgePage() {
         </p>
         <ul className="list-disc pl-5 space-y-2 text-slate-700 mb-6">
           <li>L'esprit débat sur du vide (ethiKos).</li>
-          <li>La conscience pèse des intuitions sans matière (EkoH).</li>
-          <li>Le jugement tranche sans apprendre (SmartVote).</li>
+          <li>Les participants peinent à situer les contributions dans leur contexte (EkoH).</li>
+          <li>Le groupe peut comparer les avis, mais il lui manque des éléments pour décider (SmartVote).</li>
         </ul>
         <p className="font-medium text-slate-800">
           Knowledge est la "terre" du parlement intérieur.

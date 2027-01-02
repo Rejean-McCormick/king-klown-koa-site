@@ -160,7 +160,7 @@ export default function CertifikationPage() {
           ← Apprendre (Knowledge)
         </a>
         <a href="/koali/anatomie/esprit/konnaxion/kollective/ekoh/" className="text-amber-600 hover:text-amber-800 font-bold flex items-center gap-2 transition-colors">
-          Bâtir sa Réputation (EkoH) →
+          Reconnaître les contributions avec EkoH →
         </a>
       </div>
 
