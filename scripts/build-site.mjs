@@ -8,6 +8,13 @@ const output = join(root, "dist");
 const publicFiles = [
   "index.html",
   "en.html",
+  "kin-city.html",
+  "kin-city-en.html",
+  "assets/kin-city/ville.webp",
+  "assets/kin-city/place.webp",
+  "assets/kin-city/observatoire.webp",
+  "assets/kin-city/biblio.webp",
+  "assets/kin-city/avenue.webp",
   "etherisme.html",
   "etherism.html",
   "etherisme.css",

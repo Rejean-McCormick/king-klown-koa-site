@@ -365,3 +365,119 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; margin: 0; letter-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* Kin City */
+.kin-feature,
+.kin-intro,
+.kin-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.4rem, 4vw, 3.5rem);
+}
+
+.kin-feature {
+  align-items: center;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.kin-feature h2,
+.kin-intro h1 {
+  font-size: clamp(3rem, 6vw, 5.4rem);
+  margin: .2em 0 .35em;
+}
+
+.kin-feature p:not(.eyebrow),
+.kin-intro p:not(.eyebrow) {
+  max-width: 58ch;
+  margin: 0 0 1.3rem;
+  font-size: clamp(1rem, 1.45vw, 1.15rem);
+  color: var(--muted);
+}
+
+.kin-feature img,
+.kin-gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.kin-feature > a,
+.kin-gallery a {
+  display: block;
+  border-radius: 5px;
+  outline-offset: 5px;
+}
+
+.kin-feature > a:hover,
+.kin-gallery a:hover {
+  outline: 2px solid var(--teal);
+}
+
+.kin-city .site-header nav [aria-current="page"] {
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+.kin-intro {
+  align-items: center;
+  padding-block: clamp(2.5rem, 5vw, 4rem) 1.5rem;
+}
+
+.kin-intro p.kin-note:not(.eyebrow) {
+  font-size: .92rem;
+  margin: 0;
+}
+
+.kin-gallery {
+  gap: 2rem clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.kin-gallery figure {
+  margin: 0;
+}
+
+.kin-gallery figure:first-child {
+  grid-column: 1 / -1;
+}
+
+.kin-gallery figcaption {
+  margin-top: 1rem;
+  max-width: 64ch;
+}
+
+.kin-gallery h2 {
+  font-size: clamp(1.6rem, 2.45vw, 2.2rem);
+}
+
+.kin-gallery p {
+  color: var(--muted);
+  margin: .5rem 0 0;
+}
+
+.kin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  padding-block: 2.5rem 3.5rem;
+}
+
+.kin-city .site-footer a {
+  text-underline-offset: .25em;
+}
+
+@media (max-width: 720px) {
+  .kin-feature,
+  .kin-intro,
+  .kin-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .kin-intro h1 {
+    margin-bottom: 0;
+  }
+
+  .kin-feature > a {
+    order: 1;
+  }
+}

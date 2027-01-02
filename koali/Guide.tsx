@@ -95,7 +95,7 @@ export function Guide({ french = false }: { french?: boolean }) {
         <a href="/koali/initiation/le-je/" hrefLang="fr">{french ? "La place du « Je »" : "The role of the individual (FR)"}</a>
         <a href="/koali/reperes/" hrefLang="fr">{french ? "Glossaire et repères" : "Glossary and references (FR)"}</a>
         <a href="https://www.initkoa.org/play">{french ? "Voir et écouter (EN)" : "Watch & listen"}</a>
-        <a href="https://www.initkoa.org/infrastructures/kin-city">{french ? "Kin City (EN)" : "Kin City"}</a>
+        <a href={french ? "/kin-city.html" : "/kin-city-en.html"}>Kin City</a>
         <a href="https://www.initkoa.org/learning-and-culture#king-klown">{french ? "Apprentissage et culture (EN)" : "Learning & culture"}</a>
       </nav>
     </main>
